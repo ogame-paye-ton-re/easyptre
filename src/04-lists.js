@@ -144,7 +144,7 @@ function deletePlayerFromList(playerId, type) {
             GM_setValue(ptreAGRPlayerListJSON, targetJSON);
         }
 
-        return 'Player ' + pseudo + ' was removed from ' + type + ' list';
+        return 'Player ' + escapeHTML(pseudo) + ' was removed from ' + type + ' list';
     } else {
         return 'Player is not part of ' + type + ' list';
     }

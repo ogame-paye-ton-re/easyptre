@@ -30,6 +30,7 @@ const ptreGlobalPTRESyncTimeout = 4*60*60; // Global sync (all data, both ways) 
 const ptreMenuGlobalSyncTimeout = 15*60; // Global sync when opening the menu (Overview)
 const ptreGlobalSyncRetryDelay = 15*60; // Min delay before retrying a failed Global sync
 const ptreMinSyncCooldown = 60; // Min delay between 2 automatic syncs of the same kind
+const ptreGalaxyTeamDataSyncCooldown = 5*60; // Min delay since the last Team data sync before syncing again when opening the galaxy page
 const ptreSyncPullTeamData = ['dnp', 'hot', 'galaxy_events', 'live', 'universe']; // Team data pulled by syncWithPTRE()
 const ptreGarbageCollectionTimeout = 24*60*60;
 const ptreInactiveUniverseFullPurgeDays = 365; // Other universes: all keys (except TK) are deleted after this inactivity
@@ -300,10 +301,10 @@ if (modeEasyPTRE == "ingame") {
         // Not needed if a Global sync is starting (it gets the same data)
         if (globalSyncDue) {
             consoleDebug("[INIT] Team data sync skipped (Global sync starting)");
-        } else if (getConfig('teamKey') != '' && getIGCurrentTS() > (getConfig('lastTeamDataSync') + ptreMinSyncCooldown)) {
+        } else if (getConfig('teamKey') != '' && getIGCurrentTS() > (getConfig('lastTeamDataSync') + ptreGalaxyTeamDataSyncCooldown)) {
             syncWithPTRE({pull: ptreSyncPullTeamData});
         } else {
-            consoleDebug("[INIT] Team data sync skipped (" + ptreMinSyncCooldown + "-sec cooldown)");
+            consoleDebug("[INIT] Team data sync skipped (" + ptreGalaxyTeamDataSyncCooldown + "-sec cooldown)");
         }
     } else if (/component=messages/.test(location.href)) {
         // Message page: Add PTRE send SR button

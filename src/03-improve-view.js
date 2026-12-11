@@ -409,8 +409,6 @@ function improveAGRSpyTable(mutationList, observer) {
                     }
                 }
             }
-        } else {
-            displayPTREPopUpMessage(ptreMissingTKMessage, 'error');
         }
     }
 }

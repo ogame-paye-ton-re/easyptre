@@ -525,13 +525,18 @@ async function globalPTRESync(mode = "auto") {
     }
     if (currentTime < getConfig('lastGlobalSyncAttempt') + ptreMinSyncCooldown) {
         consoleDebug("[SYNC] Global sync skipped (" + ptreMinSyncCooldown + "-sec cooldown)");
-        updateHtmlById("ptreLastGlobalSyncMessageField", "Global sync skipped (" + ptreMinSyncCooldown + "-sec cooldown)");
+        if (mode == 'manual') {
+            displayPTREPopUpMessage("Global sync skipped (" + ptreMinSyncCooldown + "-sec cooldown)", 'warning');
+        }
         return;
     }
     setConfig('lastGlobalSyncAttempt', currentTime);
-    updateHtmlById("ptreLastGlobalSyncMessageField", "Loading...");
 
-    await updateDataFromEmpireMoonPage();
+    // Phalanx result is only displayed if it failed (the sync toast displays the global result)
+    const phalanxResult = await updateDataFromEmpireMoonPage();
+    if (mode == 'manual' && !phalanxResult.ok) {
+        displayPTREPopUpMessage(phalanxResult.message, phalanxResult.type);
+    }
 
     const reponseDecode = await syncWithPTRE({push: ['phalanx', 'targets'], pull: ptreSyncPullTeamData.concat(['targets']), mode: mode});
     const success = (reponseDecode && reponseDecode.code == 1);
@@ -539,7 +544,6 @@ async function globalPTRESync(mode = "auto") {
         setConfig('lastGlobalSync', currentTime);
         updateHtmlById("ptreLastGlobalSyncField", getLastUpdateLabel(currentTime));
     }
-    updateHtmlById("ptreLastGlobalSyncMessageField", reponseDecode ? reponseDecode.message_debug : "PTRE not reachable");
     var tempDuration = Date.now() - startMiliTS;
     addToLogs("[SYNC] Global Sync " + (success ? "done" : "failed") + " (Mode: " + mode + ". Duration: " + round(tempDuration) + " ms)");
 }

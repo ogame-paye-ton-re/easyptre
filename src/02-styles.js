@@ -176,6 +176,11 @@ GM_addStyle(`
 .ptreButton {
     cursor: pointer;
 }
+.ptreButton.ptreButtonBusy {
+    cursor: progress;
+    opacity: 0.6;
+    pointer-events: none;
+}
 .ptreList {
     margin: 4px 0 4px 20px;
     padding: 0;
@@ -290,15 +295,6 @@ ul.ptreList {
     cursor: pointer;
     padding: 4px 8px;
     min-width: 0;
-}
-#messageDivInPanel {
-    min-height: 0;
-    padding: 4px 10px 2px 10px;
-    font-size: 9pt;
-    text-align: center;
-}
-#messageDivInPanel:empty {
-    display: none;
 }
 #ptreMainBody {
     display: flex;

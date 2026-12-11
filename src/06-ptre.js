@@ -113,7 +113,6 @@ function processGalaxyUpdates(galaxy, system, newSystemInfos, additionnalSSInfos
                 } else {
                     // Something went wrong
                     displayGalaxyMiniMessage(reponseDecode.message);
-                    displayPTREPopUpMessage(reponseDecode.message, 'error');
                     addToLogs('[GALA PUSH] ' + reponseDecode.message);
                 }
             })
@@ -139,7 +138,6 @@ function processPlayerActivities(galaxy, system, activityTab) {
                 ptreGalaxyActivityCount = ptreGalaxyActivityCount + reponseDecode.activity_count;
                 updateHtmlById('ptreGalaxyActivityCount', ptreGalaxyActivityCount);
             } else {
-                displayPTREPopUpMessage(reponseDecode.message, 'error');
                 addToLogs('[ACTI PUSH] ' + reponseDecode.message);
             }
         })
@@ -427,7 +425,7 @@ function getOrionInfos(coordsList, onDone) {
 // Sync API v2 (api_sync_data_v2.php): one endpoint for every data sync
 //   push: data sent to PTRE ('phalanx', 'targets')
 //   pull: data asked to PTRE ('dnp', 'hot', 'galaxy_events', 'targets', 'live', 'universe')
-//   mode: 'manual' displays errors in pop-ups
+//   mode: 'manual' displays the result in a toast ('auto': errors in logs only)
 // Callers (profiles displayed in PTRE adminzone/sync_v2.php, keep in sync):
 //   - Global sync:    push phalanx + targets, pull ptreSyncPullTeamData + targets
 //   - Team data:      pull ptreSyncPullTeamData (galaxy page, Live Update when a DNP was added)
@@ -462,11 +460,6 @@ function syncWithPTRE({push = [], pull = [], mode = 'auto'} = {}) {
 
     // Team data are up to date when every Team data type is pulled (galaxy page, Live Update or Global sync)
     const syncsTeamData = ptreSyncPullTeamData.every(type => pull.includes(type));
-    const displaySyncMessage = function(message) {
-        if (syncsTeamData) {
-            updateHtmlById("ptreLastTeamDataSyncMessageField", message);
-        }
-    };
 
     return ptreRequest(urlPTRESyncDataV2, {params: params, body: body})
         .then(function(reponseDecode) {
@@ -477,13 +470,11 @@ function syncWithPTRE({push = [], pull = [], mode = 'auto'} = {}) {
                     setConfig('lastTeamDataSync', currentTime);
                     updateHtmlById("ptreLastTeamDataSyncField", getLastUpdateLabel(currentTime));
                 }
-                const message = reponseDecode.message_debug + (privateTargetsCount > 0 ? ' (' + privateTargetsCount + ' private targets not sent)' : '');
-                displayMessageInSettings(message);
-                displaySyncMessage(message);
+                if (mode == 'manual') {
+                    displayPTREPopUpMessage(reponseDecode.message_debug + (privateTargetsCount > 0 ? ' (' + privateTargetsCount + ' private targets not sent)' : ''), 'success');
+                }
             } else {
                 addToLogs('[SYNC] ' + reponseDecode.message_debug);
-                displayMessageInSettings(reponseDecode.message_debug);
-                displaySyncMessage(reponseDecode.message_debug);
                 if (mode == 'manual') {
                     displayPTREPopUpMessage(reponseDecode.message_debug, 'error');
                 }
@@ -491,8 +482,7 @@ function syncWithPTRE({push = [], pull = [], mode = 'auto'} = {}) {
             return reponseDecode;
         })
         .catch(function(error) {
-            displayMessageInSettings(getPTRERequestErrorLabel(error));
-            displaySyncMessage(getPTRERequestErrorLabel(error));
+            // Already logged by ptreRequest
             if (mode == 'manual') {
                 displayPTREPopUpMessage(getPTRERequestErrorLabel(error), 'error');
             }
@@ -602,9 +592,18 @@ function syncTargets(mode = 'auto') {
 
 // Get Account Info as JSON
 // Update Phalanx
-function updateDataFromEmpireMoonPage() {
+// mode: 'manual' displays the result in a toast
+// Returns a Promise of {ok, type, message}
+function updateDataFromEmpireMoonPage(mode = 'auto') {
     consoleDebug("[EMPIRE] Fetching Account Info (moons)");
     const currentTime = getIGCurrentTS();
+    // type: toast type ('success' | 'warning' | 'error')
+    const done = function(type, message) {
+        if (mode == 'manual') {
+            displayPTREPopUpMessage(message, type);
+        }
+        return {ok: type == 'success', type: type, message: message};
+    };
     return fetch('https://' + window.location.host + '/game/index.php?page=componentOnly&component=externaldataexport&action=accountInfo&asJson=1', {
         headers: { 'X-Requested-With': 'XMLHttpRequest' }
     })
@@ -613,9 +612,8 @@ function updateDataFromEmpireMoonPage() {
         var moons = data.moons;
         if (!moons || Object.keys(moons).length === 0) {
             addToLogs('[EMPIRE] No moons found in Account Info');
-            displayMessageInSettings('No phalanx data found in Account Info');
             updateHtmlById("ptreEmpireMoonLastRefreshField", 'No phalanx data found in Account Info');
-            return;
+            return done('warning', 'No phalanx data found in Account Info');
         }
 
         var newPhalanxList = [];
@@ -650,17 +648,16 @@ function updateDataFromEmpireMoonPage() {
             updateHtmlById("ptreEmpireMoonLastRefreshField", getLastUpdateLabel(currentTime));
 
             addToLogs('[EMPIRE] Updated ' + newPhalanxList.length + ' phalanx (min: ' + levelMin + ' | max: ' + levelMax + ')');
-            displayMessageInSettings('Phalanx updated: ' + newPhalanxList.length + ' moons (min: ' + levelMin + ' | max: ' + levelMax + ')');
+            return done('success', 'Phalanx updated: ' + newPhalanxList.length + ' moons (min: ' + levelMin + ' | max: ' + levelMax + ')');
         } else {
             addToLogs('[EMPIRE] No phalanx found in Account Info response');
-            displayMessageInSettings('No phalanx data found in Account Info');
             updateHtmlById("ptreEmpireMoonLastRefreshField", 'No phalanx data found in Account Info');
+            return done('warning', 'No phalanx data found in Account Info');
         }
     })
     .catch(function(error) {
         console.error("[EasyPTRE] Can't fetch account info ", error);
-        displayMessageInSettings('Failed to fetch Account Info');
         updateHtmlById("ptreEmpireMoonLastRefreshField", 'Failed to fetch Account Info');
+        return done('error', 'Failed to fetch Account Info');
     });
 }
-

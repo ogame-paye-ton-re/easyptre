@@ -15,6 +15,9 @@ This file is also displayed ingame (EasyPTRE menu > Changelog): it is converted 
 ### Changed
 - Reduce toast notifications
 
+### Fixed
+- Team name is reset when the Team Key is removed or changed
+
 ## [0.23.2] - 2026-12-05
 
 ### Added

@@ -36,10 +36,6 @@ function getMainPanelNavItems() {
 // navKey: see getMainPanelNavItems() (or null)
 function setupMainBox(title, navKey) {
     if (!document.getElementById('ptreMainWrapper')) {
-        var defaultMessageDivInPanel = "";
-        if (!isValidTeamKey(getConfig('teamKey'))) {
-            defaultMessageDivInPanel = ptreMissingTKMessage;
-        }
         const navItems = getMainPanelNavItems();
 
         var html = '<div id="ptreMainBox">';
@@ -52,7 +48,6 @@ function setupMainBox(title, navKey) {
         html += '<div id="ptreMainClose" class="button btn_blue ptreHeaderBtn" title="Close (Escape)">&#10005;<span class="ptreHeaderBtnLabel"> Close</span></div>';
         html += '</div>';
         html += '</div>';
-        html += '<div id="messageDivInPanel" class="ptreWarning">' + defaultMessageDivInPanel + '</div>';
         html += '</div>';
         html += '<div id="ptreMainBody">';
         html += '<div id="ptreMainContent"></div>';
@@ -351,9 +346,9 @@ function displayOverview() {
         {label: 'Do Not Probe list:', description: 'Added via galaxy', value: count(dnpCount)},
     ];
     const syncRows = [
-        {label: 'Last Global Sync:', description: 'All data (phalanx, targets, Team data), both ways<br><span id="ptreLastGlobalSyncMessageField" class="ptreWarning"></span>',
+        {label: 'Last Global Sync:', description: 'All data (phalanx, targets, Team data), both ways',
             value: '<span id="ptreLastGlobalSyncField">' + getLastUpdateLabel(getConfig('lastGlobalSync')) + '</span>'},
-        {label: 'Last Team Data Sync:', description: 'Hot Spy reports, Do Not Probe list, Galaxy events (galaxy page, Live Update, Global Sync)<br><span id="ptreLastTeamDataSyncMessageField" class="ptreWarning"></span>',
+        {label: 'Last Team Data Sync:', description: 'Hot Spy reports, Do Not Probe list, Galaxy events (galaxy page, Live Update, Global Sync)',
             value: '<span id="ptreLastTeamDataSyncField">' + getLastUpdateLabel(getConfig('lastTeamDataSync')) + '</span>'},
         {label: 'Lifeforms researchs update:', description: '<a href="/game/index.php?page=ingame&component=fleetdispatch">Fleet menu to update</a>. Synced to <a href="https://ptre.chez.gg/?page=lifeforms_researchs" target="_blank">PTRE Lifeforms Researchs</a>',
             value: '<span id="ptreLastTechnosRefreshField">' + getLastUpdateLabel(getConfig('lastTechnosRefresh')) + '</span>'},
@@ -373,9 +368,19 @@ function displayOverview() {
 
     document.getElementById('ptreMainContent').innerHTML = divOV;
 
-    // Action: Sync data to PTRE
+    // Action: Sync data to PTRE (button disabled until the sync is done)
     document.getElementById('synctDataWithPTRE').addEventListener("click", function (event) {
-        globalPTRESync('manual');
+        const button = this;
+        if (button.classList.contains('ptreButtonBusy')) {
+            return;
+        }
+        const label = button.innerHTML;
+        button.classList.add('ptreButtonBusy');
+        button.innerHTML = 'SYNCING...';
+        globalPTRESync('manual').finally(function() {
+            button.classList.remove('ptreButtonBusy');
+            button.innerHTML = label;
+        });
     });
 
     // Action: Display Galaxy Tracking
@@ -482,15 +487,17 @@ function saveTeamKeyFromInput(input) {
     const newTK = input.value;
     const description = document.getElementById('ptreTKDescription');
     if (newTK == '' || isValidTeamKey(newTK)) {
+        // Team name belongs to the previous Team Key: back to default until the next sync
+        if (newTK != getConfig('teamKey')) {
+            setConfig('teamName', getConfigField('teamName').default);
+        }
         setConfig('teamKey', newTK);
-        displayMessageInSettings(newTK == '' ? 'Team Key removed' : 'Team Key Format OK');
         if (description) {
             description.innerHTML = getTeamKeyDescription(newTK);
         }
         flashMenuSaveIcon();
         showSavedMark(input);
     } else {
-        displayMessageInSettings('Wrong Team Key Format');
         if (description) {
             description.innerHTML = '<span class="ptreError">Wrong Team Key Format: not saved</span><br><span class="ptreSmall ptreError">Looks like: TM-????-????-????-????</span>';
         }
@@ -763,7 +770,7 @@ function displayAGRTargetsList() {
     Array.from(document.getElementsByClassName('sharedTargetStatus')).forEach(function(target) {
         target.addEventListener("click", function (event) {
             var status = toogleTargetPrivateStatus(target.dataset.playerId);
-            displayMessageInSettings('Target is now ' + status);
+            displayPTREPopUpMessage('Target is now ' + status, 'info');
         });
     });
     // Action: Player Infos + Delete
@@ -773,7 +780,7 @@ function displayAGRTargetsList() {
         });
         document.getElementById('removePlayerFromListBySettings_'+PlayerCheck.id).addEventListener("click", function (event) {
             var mess = deletePlayerFromList(PlayerCheck.id, "AGR");
-            displayMessageInSettings(mess);
+            displayPTREPopUpMessage(mess, 'success');
             document.getElementById('rawPLayer_'+PlayerCheck.id).remove();
         });
     });
@@ -834,7 +841,7 @@ function displayPTRETargetsList() {
         if (PlayerCheck.ptreTarget) {
             document.getElementById('removePlayerFromListBySettings_'+PlayerCheck.id).addEventListener("click", function (event) {
                 var mess = deletePlayerFromList(PlayerCheck.id, "PTRE");
-                displayMessageInSettings(mess);
+                displayPTREPopUpMessage(mess, 'success');
                 document.getElementById('rawPLayer_'+PlayerCheck.id).remove();
             });
         }
@@ -918,7 +925,7 @@ function displaySharedData() {
     if (document.getElementById('refreshEmpireMoonDataButton')) {
         document.getElementById('refreshEmpireMoonDataButton').addEventListener("click", function (event) {
             document.getElementById('refreshEmpireMoonDataButton').remove();
-            updateDataFromEmpireMoonPage();
+            updateDataFromEmpireMoonPage('manual');
         });
     }
 }
@@ -1145,15 +1152,6 @@ function displayConfigImport(importData) {
 
 function displayUpdateVersionMessage(message) {
     updateHtmlById('ptreUpdateVersionMessage', message);
-}
-
-function displayMessageInSettings(message) {
-    const mess = document.getElementById('messageDivInPanel');
-    if (mess) {
-        mess.innerHTML = message;
-    } else {
-        displayPTREPopUpMessage(message);
-    }
 }
 
 function closePTREMenu() {
