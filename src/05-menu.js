@@ -339,7 +339,7 @@ function displayOverview() {
     });
     const count = value => '<span class="ptreSuccess">' + value + '</span>';
     const teamRows = [
-        {label: 'Team Name:', description: '<a href="https://ptre.chez.gg/" target="_blank">Manage Team on ptre.chez.gg</a>', value: count(escapeHTML(getConfig('teamName') || '???'))},
+        {label: 'Team Name:', description: '<a href="https://ptre.chez.gg/" target="_blank">Manage Team on ptre.chez.gg</a>', value: '<span id="ptreTeamNameField" class="ptreSuccess">' + escapeHTML(getConfig('teamName') || '???') + '</span>'},
         {label: 'Phalanx:', description: 'Last Update: <span id="ptreEmpireMoonLastRefreshField">' + getLastUpdateLabel(getConfig('empireMoonLastRefresh')) + '</span>', value: count(phalanxCountTotal)},
         {label: 'Hot Targets list:', description: 'Recent spy reports', value: count(hotCount)},
         {label: 'Galaxy Events:', description: 'Changes non-listed in public API but detected by your Team', value: count(galaEventsCount)},
@@ -434,7 +434,8 @@ function getTeamKeyDescription(teamKey) {
     if (!isValidTeamKey(teamKey)) {
         return '<span class="ptreError">Invalid PTRE TEAM KEY</span>' + hint;
     }
-    return 'Team Name: <span class="ptreSmall ptreSuccess">' + escapeHTML(getConfig('teamName') || '???') + '</span>';
+    // Same ID as in Overview (never displayed together): refreshed when a sync returns the Team name
+    return 'Team Name: <span id="ptreTeamNameField" class="ptreSmall ptreSuccess">' + escapeHTML(getConfig('teamName') || '???') + '</span>';
 }
 
 // Settings auto save: one input (data-config="<config field>"), saved when changed
@@ -488,7 +489,8 @@ function saveTeamKeyFromInput(input) {
     const description = document.getElementById('ptreTKDescription');
     if (newTK == '' || isValidTeamKey(newTK)) {
         // Team name belongs to the previous Team Key: back to default until the next sync
-        if (newTK != getConfig('teamKey')) {
+        const changed = (newTK != getConfig('teamKey'));
+        if (changed) {
             setConfig('teamName', getConfigField('teamName').default);
         }
         setConfig('teamKey', newTK);
@@ -497,6 +499,10 @@ function saveTeamKeyFromInput(input) {
         }
         flashMenuSaveIcon();
         showSavedMark(input);
+        // New Team Key: get the Team name and Team data now (result displayed in a toast)
+        if (changed && newTK != '') {
+            syncWithPTRE({pull: ptreSyncPullTeamData, mode: 'manual'});
+        }
     } else {
         if (description) {
             description.innerHTML = '<span class="ptreError">Wrong Team Key Format: not saved</span><br><span class="ptreSmall ptreError">Looks like: TM-????-????-????-????</span>';

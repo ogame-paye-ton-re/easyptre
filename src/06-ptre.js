@@ -428,7 +428,7 @@ function getOrionInfos(coordsList, onDone) {
 //   mode: 'manual' displays the result in a toast ('auto': errors in logs only)
 // Callers (profiles displayed in PTRE adminzone/sync_v2.php, keep in sync):
 //   - Global sync:    push phalanx + targets, pull ptreSyncPullTeamData + targets
-//   - Team data:      pull ptreSyncPullTeamData (galaxy page, Live Update when a DNP was added)
+//   - Team data:      pull ptreSyncPullTeamData (galaxy page, Live Update when a DNP was added, new Team Key saved)
 //   - Targets sync:   push targets, pull targets
 //   - Phalanx update: push phalanx
 // ----------------------------------------
@@ -522,6 +522,7 @@ function applySyncedData(reponseDecode, currentTime) {
     const data = reponseDecode.data || {};
     if (reponseDecode.team_name) {
         setConfig('teamName', reponseDecode.team_name);
+        updateHtmlById('ptreTeamNameField', escapeHTML(reponseDecode.team_name));
     }
 
     // Highlighted players: Hot and DNP (DNP has priority). A type not pulled keeps its local entries

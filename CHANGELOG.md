@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 This file is also displayed ingame (EasyPTRE menu > Changelog): it is converted at build time by `scripts/changelog-to-html.js`.
 
-## [Unreleased]
+## [0.23.3] - 2026-12-11
 
 ### Added
 - Orion: cache Orion results (30 minutes)
@@ -16,7 +16,7 @@ This file is also displayed ingame (EasyPTRE menu > Changelog): it is converted 
 - Reduce toast notifications
 
 ### Fixed
-- Team name is reset when the Team Key is removed or changed
+- Team name is reset when the Team Key is removed or changed, and displayed as soon as a new Team Key is saved
 
 ## [0.23.2] - 2026-12-05
 
