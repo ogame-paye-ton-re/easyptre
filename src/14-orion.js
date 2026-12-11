@@ -8,6 +8,7 @@
 const ptreOrionInfos = {};
 const ptreOrionPendingCoords = new Set();
 let ptreOrionCurrentTab = null;
+let ptreOrionCacheLoaded = false;
 
 // Tab name (data-tab of the tabs bar) => container displayed in #orionContent
 const ptreOrionTabs = {
@@ -244,6 +245,12 @@ function getOrionLinkCoords(link) {
 // Fetches PTRE infos of new anomaly coords links (once per link), then adds a PTRE button on links with infos
 // place(link, btn) inserts the button, it returns false when it can not be done yet (retried on next call)
 function addOrionInfosButtons(links, place) {
+    if (!ptreOrionCacheLoaded) {
+        ptreOrionCacheLoaded = true;
+        const cached = readOrionCache();
+        Object.assign(ptreOrionInfos, cached);
+        consoleDebug("[ORION] Cache: " + Object.keys(cached).length + " anomalies loaded");
+    }
     const coordsToFetch = [];
     links.forEach(link => {
         if (link.dataset.ptreOrion) {
@@ -260,6 +267,10 @@ function addOrionInfosButtons(links, place) {
             coordsToFetch.push(anomaly);
         }
     });
+    // Cache keeps only the anomalies displayed on the tabs
+    if (ptreOrionCurrentTab === 'missions' || ptreOrionCurrentTab === 'scanner') {
+        setOrionCacheTab(ptreOrionCurrentTab, links.map(link => link.dataset.ptreOrion).filter(Boolean));
+    }
     links.forEach(link => {
         const coords = link.dataset.ptreOrion;
         if (!coords || !ptreOrionInfos[coords] || link.dataset.ptreOrionButton) {
@@ -274,10 +285,101 @@ function addOrionInfosButtons(links, place) {
         getOrionInfos(coordsToFetch, function (anomalies) {
             coordsToFetch.forEach(c => ptreOrionPendingCoords.delete(c.galaxy + ':' + c.system + ':' + c.position));
             Object.assign(ptreOrionInfos, anomalies);
+            if (Object.keys(anomalies).length > 0) {
+                saveOrionCache(anomalies);
+            }
             // Tab may have been switched meanwhile: improve the displayed one
             improveOrionActiveTab();
         });
     }
+}
+
+// ----------------------------------------
+// Local cache of PTRE anomalies infos (one GM key per universe: ptreOrionCache)
+// Goal: no PTRE call when the player refreshes the page again and again (missions follow-up)
+// {key, tabs: {missions: [coords], scanner: [coords]}, anomalies: {"g:s:p": {ts, html, summary}}}
+// - only anomalies displayed on the missions / scanner tabs are kept (tabs: coords last displayed on each tab)
+// - PTRE answer is computed per anomaly, so cached per coords: only missing coords are asked
+// - entries expire after ptreOrionCacheDuration (ts: Unix TS), everything is reset when another request parameter changes (key)
+// - Team Key is not in the key: the whole cache is deleted when the Team Key changes (setConfigs / importUniverseConfig)
+// ----------------------------------------
+
+// Request parameters changing the PTRE answer, except coords and Team Key
+function getOrionCacheKey() {
+    return [GM_info.script.version, currentPlayerID, getConfig('orionMilitaryTop'), getConfig('orionSystemRange')].join('|');
+}
+
+// Stored cache without expired entries (empty cache if missing or done with other parameters)
+function readOrionCacheObject() {
+    const key = getOrionCacheKey();
+    const cache = GM_getValue(ptreOrionCache, null);
+    if (!cache || typeof cache !== 'object' || !cache.anomalies) {
+        return {key: key, tabs: {}, anomalies: {}};
+    }
+    if (cache.key !== key) {
+        GM_deleteValue(ptreOrionCache);
+        consoleDebug("[ORION] Cache reset: request parameters changed");
+        return {key: key, tabs: {}, anomalies: {}};
+    }
+    const minTS = getCurrentUnixTS() - ptreOrionCacheDuration;
+    const anomalies = {};
+    Object.keys(cache.anomalies).forEach(coords => {
+        if (cache.anomalies[coords] && cache.anomalies[coords].ts > minTS) {
+            anomalies[coords] = cache.anomalies[coords];
+        }
+    });
+    return {key: key, tabs: cache.tabs || {}, anomalies: anomalies};
+}
+
+// Not expired anomalies: {"g:s:p": {ts, html, summary}}
+function readOrionCache() {
+    return readOrionCacheObject().anomalies;
+}
+
+// Only anomalies still displayed on a tab are written
+function writeOrionCache(cache) {
+    const displayed = new Set(Object.values(cache.tabs).flat());
+    const kept = Object.entries(cache.anomalies).filter(([coords]) => displayed.has(coords))
+        .sort((a, b) => b[1].ts - a[1].ts).slice(0, ptreOrionCacheMaxEntries);
+    cache.anomalies = Object.fromEntries(kept);
+    GM_setValue(ptreOrionCache, cache);
+}
+
+// Coords displayed on a tab (missions / scanner): anomalies no longer displayed are removed (written only when changed)
+function setOrionCacheTab(tab, coordsList) {
+    const cache = readOrionCacheObject();
+    const list = Array.from(new Set(coordsList)).sort();
+    if (JSON.stringify(cache.tabs[tab] || []) === JSON.stringify(list)) {
+        return;
+    }
+    cache.tabs[tab] = list;
+    writeOrionCache(cache);
+    consoleDebug("[ORION] Cache: " + tab + " tab displays " + list.length + " anomalies, " + Object.keys(cache.anomalies).length + " cached");
+}
+
+// Adds anomalies received from PTRE ({"g:s:p": {html, summary}}): stored cache is read just before writing (other tabs)
+function saveOrionCache(anomalies) {
+    const cache = readOrionCacheObject();
+    const now = getCurrentUnixTS();
+    Object.keys(anomalies).forEach(coords => {
+        cache.anomalies[coords] = {ts: now, html: anomalies[coords].html, summary: anomalies[coords].summary};
+    });
+    writeOrionCache(cache);
+}
+
+// Planets changes seen in a galaxy (galaxy page): PTRE answer may change for its anomalies (Team galaxy data)
+function clearOrionCacheGalaxy(galaxy) {
+    const cache = GM_getValue(ptreOrionCache, null);
+    if (!cache || typeof cache !== 'object' || !cache.anomalies) {
+        return;
+    }
+    const removed = Object.keys(cache.anomalies).filter(coords => coords.split(':')[0] === String(galaxy));
+    if (removed.length === 0) {
+        return;
+    }
+    removed.forEach(coords => delete cache.anomalies[coords]);
+    GM_setValue(ptreOrionCache, cache);
+    consoleDebug("[ORION] Cache: " + removed.length + " anomalies of galaxy " + galaxy + " removed (galaxy changes)");
 }
 
 function createOrionInfosButton(coords) {

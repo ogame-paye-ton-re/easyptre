@@ -89,6 +89,7 @@ function setConfig(name, value) {
 // Fields removed from ptreConfigSchema are deleted at the same time
 function setConfigs(values) {
     const config = readStoredConfig();
+    const teamKeyBefore = config.teamKey;
     let changed = false;
     Object.keys(config).forEach(function(name) {
         if (!ptreConfigFields[name]) {
@@ -109,6 +110,10 @@ function setConfigs(values) {
     });
     if (changed) {
         GM_setValue(ptreConfig, config);
+    }
+    // Orion cache depends on the Team Key (team galaxy data)
+    if (Object.prototype.hasOwnProperty.call(values, 'teamKey') && config.teamKey !== teamKeyBefore) {
+        GM_deleteValue(ptreOrionCache);
     }
 }
 
@@ -281,6 +286,8 @@ function importUniverseConfig(uniKey, config) {
     const prefix = 'ptre-' + uniKey + '-';
     GM_setValue(prefix + ptreConfigKeySuffix, sanitizeConfig(config));
     GM_setValue(prefix + ptreConfigVersionKeySuffix, ptreConfigVersionCurrent);
+    // Team Key may have changed
+    GM_deleteValue(prefix + ptreOrionCacheKeySuffix);
     // Universe not migrated yet: its old keys would never be migrated
     getLegacyConfigKeys(prefix, GM_listValues()).forEach(key => GM_deleteValue(key));
     if (prefix === ptrePerUniKeysPrefix) {
@@ -457,6 +464,14 @@ function runGarbageCollection() {
             addToLogs('[GC] ' + uniKey + ' inactive for ' + inactiveDays + ' days: removed ' + keysToDelete.length + ' ' + label + (configStripped ? ', config reset' : ''));
         }
     });
+
+    // ----------------------------------------
+    // Orion cache of the current universe: removed when every entry is expired
+    // ----------------------------------------
+    if (GM_getValue(ptreOrionCache, null) !== null && Object.keys(readOrionCache()).length === 0) {
+        GM_deleteValue(ptreOrionCache);
+        consoleDebug("[GC] Orion cache expired: removed");
+    }
 
     // ----------------------------------------
     // Current universe activity: real activity date is now known

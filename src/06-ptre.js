@@ -69,6 +69,8 @@ function processGalaxyUpdates(galaxy, system, newSystemInfos, additionnalSSInfos
     if (updatedPositions > 0) {
         // Save current System to storage
         updateSystemV2(galaxy, system, newSystemInfos);
+        // Orion anomalies of this galaxy: next visit asks PTRE again (planets changes are pushed below)
+        clearOrionCacheGalaxy(galaxy);
         // Push to PTRE
         const jsonSystemObj = {};
         newSystemToPush.forEach(function(jsonPos) {

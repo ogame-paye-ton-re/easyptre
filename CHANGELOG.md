@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 This file is also displayed ingame (EasyPTRE menu > Changelog): it is converted at build time by `scripts/changelog-to-html.js`.
 
+## [Unreleased]
+
+### Added
+- Orion: cache Orion results (30 minutes), no PTRE call when refreshing the missions or scanner tab
+
 ## [0.23.2] - 2026-12-05
 
 ### Added

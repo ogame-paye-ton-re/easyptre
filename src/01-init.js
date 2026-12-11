@@ -145,6 +145,10 @@ const ptreGalaxyData = ptrePerUniKeysPrefix + "GalaxyDataG"; // Object
 const ptreBuddiesList = ptrePerUniKeysPrefix + "BuddiesList";
 const ptreGalaxyEventsPos = ptrePerUniKeysPrefix + "GalaxyEventsPos"; // Array
 const ptreHighlightedPlayers = ptrePerUniKeysPrefix + "HighlightedPlayers"; // Object
+const ptreOrionCacheKeySuffix = "OrionCache";
+const ptreOrionCache = ptrePerUniKeysPrefix + ptreOrionCacheKeySuffix; // Object, PTRE infos of Orion anomalies (see 14-orion.js)
+const ptreOrionCacheDuration = 30*60; // Unix seconds
+const ptreOrionCacheMaxEntries = 50;
 
 // ----------------------------------------
 // Per-universe configuration
