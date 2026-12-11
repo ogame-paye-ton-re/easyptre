@@ -10,7 +10,10 @@ This file is also displayed ingame (EasyPTRE menu > Changelog): it is converted 
 ## [Unreleased]
 
 ### Added
-- Orion: cache Orion results (30 minutes), no PTRE call when refreshing the missions or scanner tab
+- Orion: cache Orion results (30 minutes)
+
+### Changed
+- Reduce toast notifications
 
 ## [0.23.2] - 2026-12-05
 

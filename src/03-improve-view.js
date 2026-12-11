@@ -282,8 +282,7 @@ function improvePageFleet() {
     }
     consoleDebug("[FLEET] Techs JSON length: " + techJSON.length + " (sample: " + techJSON.slice(0, 120) + ")");
     GM_setValue(ptreTechnosJSON, techJSON);
-    var tempMessage = 'Saving Lifeforms researches: <a href="https://ptre.chez.gg/?page=lifeforms_researchs" target="_blank">Display on PTRE</a>';
-    displayPTREPopUpMessage(tempMessage, 'success');
+    consoleDebug("[FLEET] Lifeforms researches saved");
     // Update last check TS (IG for cooldown, Unix companion for cross-context display on PTRE website)
     setConfigs({lastTechnosRefresh: currentTime, lastTechnosRefreshUnix: getCurrentUnixTS()});
     updateHtmlById("ptreLastTechnosRefreshField", getLastUpdateLabel(currentTime));
@@ -340,7 +339,7 @@ function improvePageBuddies() {
     const dataJSON = JSON.stringify(playerIds);
     GM_setValue(ptreBuddiesList, dataJSON);
     setConfig('buddiesListLastRefresh', currentTime);
-    displayPTREPopUpMessage('Saving buddies list (for Friends & Phalanx)', 'success');
+    consoleDebug("[BUDDIES] Buddies list saved (" + playerIds.length + " players)");
 }
 
 // Orion page: tabs are loaded without page reload, the displayed one is improved on each content change (see 14-orion.js)
