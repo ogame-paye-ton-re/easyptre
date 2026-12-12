@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /*
     Converts CHANGELOG.md (Keep a Changelog format) to HTML for the ingame changelog.
-    Usage: node scripts/changelog-to-html.js CHANGELOG.md
+    Usage: node scripts/changelog-to-html.js CHANGELOG.md [maxVersions]
+    maxVersions: only the last released versions are displayed ([Unreleased] is not counted), full changelog on GitHub
     Prints a JS declaration: const ptreChangelogHTML = "...";
 
     Supported Markdown (keep CHANGELOG.md simple):
@@ -15,8 +16,9 @@
 const fs = require('fs');
 
 const file = process.argv[2];
+const maxVersions = Number(process.argv[3] || 0);
 if (!file) {
-    console.error('Usage: node scripts/changelog-to-html.js CHANGELOG.md');
+    console.error('Usage: node scripts/changelog-to-html.js CHANGELOG.md [maxVersions]');
     process.exit(1);
 }
 
@@ -69,7 +71,14 @@ if (versions.length === 0) {
 // Render (a separator is added when the minor version changes)
 let html = '';
 let previousMinor = null;
-versions.filter(v => v.lines.length > 0).forEach(function(v) {
+let released = 0;
+versions.filter(v => v.lines.length > 0).filter(function(v) {
+    if (v.name.toLowerCase() === 'unreleased') {
+        return true;
+    }
+    released++;
+    return !maxVersions || released <= maxVersions;
+}).forEach(function(v) {
     const isUnreleased = v.name.toLowerCase() === 'unreleased';
     const minor = isUnreleased ? 'unreleased' : v.name.split('.').slice(0, 2).join('.');
     if (previousMinor !== null && minor !== previousMinor) {

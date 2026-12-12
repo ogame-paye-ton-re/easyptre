@@ -264,10 +264,10 @@ function parseConfigImport(text) {
     try {
         data = JSON.parse(text);
     } catch (e) {
-        throw new Error('Invalid file: this is not a JSON file.');
+        throw new Error(t('maint.import.notJson'));
     }
     if (!data || data.tool !== ptreToolName || data.type !== 'config' || !data.universes || typeof data.universes !== 'object') {
-        throw new Error('Invalid file: this is not an EasyPTRE configuration export.');
+        throw new Error(t('maint.import.notConfigExport'));
     }
     const universes = {};
     Object.keys(data.universes).forEach(function(uniKey) {
@@ -277,7 +277,7 @@ function parseConfigImport(text) {
         }
     });
     if (Object.keys(universes).length === 0) {
-        throw new Error('Invalid file: no universe configuration found.');
+        throw new Error(t('maint.import.noUniverse'));
     }
     const global = {};
     const panelPosition = data.global ? data.global.mainPanelPosition : null;

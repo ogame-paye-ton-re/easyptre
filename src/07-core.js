@@ -237,7 +237,7 @@ function improveGalaxyTable() {
                     btn.className = 'ptreGalaxyActionBtn';
                     btn.style.border = getGalaxyPosBorderStyle(newSystemToStore[pos].playerId, galaEventDetected, highlightedPlayersList, currentTime);
                     // Display button
-                    btn.innerHTML = '<a class="tooltip" title="PTRE actions"><img id="ptreActionPos-' + galaxy + ":" + system + ":" + pos + '" style="cursor:pointer;" class="mouseSwitch" src="' + imgPTREOK + '" height="' + imgSize + 'px" width="' + imgSize + 'px"></a>';
+                    btn.innerHTML = '<a class="tooltip" title="' + t('core.galaxy.actionsTitle') + '"><img id="ptreActionPos-' + galaxy + ":" + system + ":" + pos + '" style="cursor:pointer;" class="mouseSwitch" src="' + imgPTREOK + '" height="' + imgSize + 'px" width="' + imgSize + 'px"></a>';
                     cellPlayerName.appendChild(btn);
                     // Add action
                     btn.addEventListener('click', function (event) {
@@ -339,7 +339,7 @@ function updateLastAvailableVersion(force = false) {
                 if (result.status == 200) {
                     const versionMatch = result.responseText.match(/@version\s+(\S+)/);
                     if (!versionMatch) {
-                        displayUpdateVersionMessage('<span class="ptreError">Cant read last version</span>');
+                        displayUpdateVersionMessage('<span class="ptreError">' + t('core.update.cantReadVersion') + '</span>');
                         consoleDebug('[OPENJS] Cant find @version in meta file');
                         return;
                     }
@@ -350,14 +350,14 @@ function updateLastAvailableVersion(force = false) {
                     GM_setValue(ptreLastAvailableVersionRefresh, currentUnixTS);
                     refreshMenuButton();
                     if (isNewerVersion(availableVersion, GM_info.script.version)) {
-                        displayUpdateVersionMessage('<span class="ptreError">New version '+ availableVersion + ' is available. You need to update <a href="https://openuserjs.org/scripts/GeGe_GM/EasyPTRE" target="_blank">EasyPTRE</a> version.</span>');
-                        displayPTREPopUpMessage("New EasyPTRE version available. Please update it.", 'warning');
+                        displayUpdateVersionMessage('<span class="ptreError">' + t('core.update.newVersion', {version: escapeHTML(availableVersion), url: ptreUpdateUrl}) + '</span>');
+                        displayPTREPopUpMessage(t('core.update.newVersionToast'), 'warning');
                         consoleDebug('[OPENJS] Version ' + availableVersion + ' is available');
                     } else {
-                        displayUpdateVersionMessage('<span class="ptreSuccess">EasyPTRE is up to date</span>');
+                        displayUpdateVersionMessage('<span class="ptreSuccess">' + t('core.update.upToDate') + '</span>');
                     }
                 } else {
-                    displayUpdateVersionMessage('<span class="ptreError">Error ' + result.status + ' (' + result.statusText + ')</span>');
+                    displayUpdateVersionMessage('<span class="ptreError">' + t('core.update.httpError', {status: result.status, statusText: escapeHTML(result.statusText)}) + '</span>');
                     consoleDebug('[OPENJS] Error while checking script version: ' + result.status + ' (' + result.statusText + ')');
                 }
             }
@@ -458,7 +458,7 @@ function checkForPTREUpdate() {
                         // Is update needed?
                         if (reponseDecode.update == 1) {
                             consoleDebug("[LIVE] Update needed!");
-                            displayPTREPopUpMessage("New update available");
+                            displayPTREPopUpMessage(t('core.liveUpdate.available'));
                             addToLogs("[LIVE] New update available");
                             setTimeout(() => syncWithPTRE({pull: ptreSyncPullTeamData}), 100);
                         } else {
@@ -523,7 +523,7 @@ async function globalPTRESync(mode = "auto") {
     if (currentTime < getConfig('lastGlobalSyncAttempt') + ptreMinSyncCooldown) {
         consoleDebug("[SYNC] Global sync skipped (" + ptreMinSyncCooldown + "-sec cooldown)");
         if (mode == 'manual') {
-            displayPTREPopUpMessage("Global sync skipped (" + ptreMinSyncCooldown + "-sec cooldown)", 'warning');
+            displayPTREPopUpMessage(t('core.sync.skipped', {seconds: ptreMinSyncCooldown}), 'warning');
         }
         return;
     }

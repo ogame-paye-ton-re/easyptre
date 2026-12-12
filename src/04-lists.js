@@ -83,7 +83,7 @@ function refreshPhalanxStorage(moonIdNew, coordsNew, phalanxLevelNew, syncToPTRE
 
     if (needToSave) {
         GM_setValue(ptreDataToSync, JSON.stringify(dataList));
-        displayPTREPopUpMessage("Phalanx updated", 'success');
+        displayPTREPopUpMessage(t('lists.phalanx.updated'), 'success');
         consoleDebug("[PHALANX] 1 phalanx updated");
         if (syncToPTRE === true) {
             setTimeout(() => syncWithPTRE({push: ['phalanx']}), ptreDataSharingDelay);
@@ -144,9 +144,9 @@ function deletePlayerFromList(playerId, type) {
             GM_setValue(ptreAGRPlayerListJSON, targetJSON);
         }
 
-        return 'Player ' + escapeHTML(pseudo) + ' was removed from ' + type + ' list';
+        return t('lists.player.removed', {player: escapeHTML(pseudo), list: type});
     } else {
-        return 'Player is not part of ' + type + ' list';
+        return t('lists.player.notInList', {list: type});
     }
 }
 
@@ -168,7 +168,7 @@ function addPlayerToList(playerId, playerPseudo, type) {
             targetList = JSON.parse(targetJSON);
         }
         if (type == 'PTRE' && targetList.length >= ptreTargetListMaxSize) {
-            return [0, type + ' targets list is full, please remove a target'];
+            return [0, t('lists.player.listFull', {list: type})];
         } else {
             // Add player to list
             var player = {id: playerId, pseudo: playerPseudo};
@@ -185,10 +185,10 @@ function addPlayerToList(playerId, playerPseudo, type) {
                 ret_code = 1;
             }
             consoleDebug('[LIST] [' + type + '] Player ' + playerPseudo + ' has been added to ' + type + ' list');
-            return [ret_code, 'Player has been added to ' + type + ' list'];
+            return [ret_code, t('lists.player.added', {list: type})];
         }
     } else {
-        return [0, 'Player is already in ' + type + ' list'];
+        return [0, t('lists.player.alreadyInList', {list: type})];
     }
 }
 
@@ -211,14 +211,14 @@ function toogleTargetPrivateStatus(playerId) {
         });
         if (idASup != -1) {
             targetList.splice(idASup, 1);
-            status = 'shareable (sync to share)';
+            status = t('lists.privateStatus.shareable');
             consoleDebug("[LIST] [AGR] Deleting private player (" + idASup + "): " + playerId);
         }
     }
     if (idASup == -1) {
         var player = {id: playerId};
         targetList.push(player);
-        status = 'private';
+        status = t('lists.privateStatus.private');
         consoleDebug("[LIST] [AGR] Adding private player " + playerId);
     }
     // Save new list
@@ -348,7 +348,7 @@ function updateLocalAGRList() {
         });
     }
     if (count > 0) {
-        displayPTREPopUpMessage(count + ' targets added to AGR list', 'success');
+        displayPTREPopUpMessage(t('lists.agr.targetsAdded', {count: count}), 'success');
         console.log("[EasyPTRE] [LIST] [AGR] " + count + " targets added to AGR list");
     }
 }

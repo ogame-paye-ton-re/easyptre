@@ -22,9 +22,13 @@ echo "// ****************************************" >> $OUTPUT
 echo "" >> $OUTPUT
 
 echo "Generating ingame changelog from CHANGELOG.md..."
-node ../scripts/changelog-to-html.js ../CHANGELOG.md >> $OUTPUT || { echo "ERROR: Changelog generation failed"; exit 1; }
+node ../scripts/changelog-to-html.js ../CHANGELOG.md 10 >> $OUTPUT || { echo "ERROR: Changelog generation failed"; exit 1; }
+
+echo "Checking and generating translations from i18n/*.json..."
+node ../scripts/i18n-to-js.js ../i18n . >> $OUTPUT || { echo "ERROR: Translations generation failed"; exit 1; }
 
 cat \
+    00-i18n.js \
     01-init.js \
     02-styles.js \
     03-improve-view.js \

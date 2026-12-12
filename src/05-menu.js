@@ -3,29 +3,30 @@
 // ****************************************
 
 // Main panel navigation: [navKey, icon, label, function] (null = separator)
+// Debug views (Galaxy, Logs, TM Keys) stay in English
 function getMainPanelNavItems() {
     const items = [
-        ['Overview', '&#127760;', 'Overview', displayOverview],
-        ['Settings', '&#9881;', 'Settings', displaySettings],
+        ['Overview', '&#127760;', t('nav.overview'), displayOverview],
+        ['Settings', '&#9881;', t('nav.settings'), displaySettings],
         null,
-        ['GalaxyEvents', '&#128225;', 'Galaxy Events', getGEEInfosFromGala],
-        ['FightEvents', '&#9876;', 'Fight Events', getFightEventsFromXPD],
-        ['FriendsPhalanx', '&#128101;', 'Friends & Phalanx', getPhalanxInfosFromGala],
-        ['Data', '&#9733;', 'Shared Data', displaySharedData],
-        ['PTRETargets', '&#9992;', 'PTRE Targets', displayPTRETargetsList],
+        ['GalaxyEvents', '&#128225;', t('nav.galaxyEvents'), getGEEInfosFromGala],
+        ['FightEvents', '&#9876;', t('nav.fightEvents'), getFightEventsFromXPD],
+        ['FriendsPhalanx', '&#128101;', t('nav.friendsPhalanx'), getPhalanxInfosFromGala],
+        ['Data', '&#9733;', t('nav.sharedData'), displaySharedData],
+        ['PTRETargets', '&#9992;', t('nav.ptreTargets'), displayPTRETargetsList],
     ];
     if (isAGREnabled()) {
-        items.push(['AGRTargets', '&#9992;', 'AGR Targets', displayAGRTargetsList]);
+        items.push(['AGRTargets', '&#9992;', t('nav.agrTargets'), displayAGRTargetsList]);
     }
     items.push(
-        ['SharedNotes', '&#128221;', 'Shared Notes', displayAllSharedNotes],
+        ['SharedNotes', '&#128221;', t('nav.sharedNotes'), displayAllSharedNotes],
         null,
-        ['Help', '&#10067;', 'Help', displayHelp],
-        ['ToolsCompatibility', '&#129513;', 'Tools Compat', displayToolsCompatibility],
-        ['Changelog', '&#128221;', 'Changelog', displayChangelog],
+        ['Help', '&#10067;', t('nav.help'), displayHelp],
+        ['ToolsCompatibility', '&#129513;', t('nav.toolsCompat'), displayToolsCompatibility],
+        ['Changelog', '&#128221;', t('nav.changelog'), displayChangelog],
         null,
         ['Galaxy', '&#128506;', 'Galaxy', displayGalaxyTracking],
-        ['Updates', '&#128640;', 'Updates', displayUpdateBox],
+        ['Updates', '&#128640;', t('nav.updates'), displayUpdateBox],
         ['Logs', '&#128220;', 'Logs', displayLogs],
         ['TMKeys', '&#128273;', 'TM Keys', displayTamperMonkeyKeys]
     );
@@ -40,12 +41,12 @@ function setupMainBox(title, navKey) {
 
         var html = '<div id="ptreMainBox">';
         html += '<div id="ptreMainHeader">';
-        html += '<div id="ptreMainHeaderTop" title="Drag to move, double-click to reset position">';
+        html += '<div id="ptreMainHeaderTop" title="' + t('menu.header.dragTitle') + '">';
         html += '<span id="ptreMainTitle"></span>';
         html += '<div id="ptreMainHeaderButtons">';
-        html += '<div id="ptreMainPrevious" class="button btn_blue ptreHeaderBtn" title="Previous view" style="display:none;">&#8592;<span class="ptreHeaderBtnLabel"> Previous</span></div>';
-        html += '<div id="ptreMainRefresh" class="button btn_blue ptreHeaderBtn" title="Refresh view">&#8635;<span class="ptreHeaderBtnLabel"> Refresh View</span></div>';
-        html += '<div id="ptreMainClose" class="button btn_blue ptreHeaderBtn" title="Close (Escape)">&#10005;<span class="ptreHeaderBtnLabel"> Close</span></div>';
+        html += '<div id="ptreMainPrevious" class="button btn_blue ptreHeaderBtn" title="' + t('menu.header.previousTitle') + '" style="display:none;">&#8592;<span class="ptreHeaderBtnLabel"> ' + t('menu.header.previous') + '</span></div>';
+        html += '<div id="ptreMainRefresh" class="button btn_blue ptreHeaderBtn" title="' + t('menu.header.refreshTitle') + '">&#8635;<span class="ptreHeaderBtnLabel"> ' + t('menu.header.refresh') + '</span></div>';
+        html += '<div id="ptreMainClose" class="button btn_blue ptreHeaderBtn" title="' + t('menu.header.closeTitle') + '">&#10005;<span class="ptreHeaderBtnLabel"> ' + t('menu.header.close') + '</span></div>';
         html += '</div>';
         html += '</div>';
         html += '</div>';
@@ -61,7 +62,7 @@ function setupMainBox(title, navKey) {
         });
         html += '</div></div>';
         html += '<div id="ptreMainFooter">';
-        html += '<div id="ptreMainFooterLeft"><a href="https://ptre.chez.gg/" target="_blank">PTRE website</a>&nbsp;|&nbsp;<a href="https://discord.gg/WsJGC9G" target="_blank">Discord</a>&nbsp;|&nbsp;<a href="https://ko-fi.com/ptreforogame" target="_blank">Donate</a></div>';
+        html += '<div id="ptreMainFooterLeft"><a href="https://ptre.chez.gg/" target="_blank">' + t('menu.footer.website') + '</a>&nbsp;|&nbsp;<a href="https://discord.gg/WsJGC9G" target="_blank">Discord</a>&nbsp;|&nbsp;<a href="https://ko-fi.com/ptreforogame" target="_blank">' + t('menu.footer.donate') + '</a></div>';
         html += '<div id="ptreMainFooterRight"><span class="ptreBold">EasyPTRE v' + GM_info.script.version + '</span></div>';
         html += '</div>';
         html += '<div id="ptreMainFooterMsg"><span id="ptreUpdateVersionMessage"></span></div>';
@@ -188,7 +189,7 @@ function onMainPanelKeyDown(event) {
 function displaySettings() {
     const currentTime = getIGCurrentTS();
     ptreCurrentView = displaySettings;
-    setupMainBox('EasyPTRE Settings', 'Settings');
+    setupMainBox(t('settings.title'), 'Settings');
 
     var ptreStoredTK = getConfig('teamKey');
 
@@ -206,12 +207,22 @@ function displaySettings() {
     var orionHelperOn = getConfig('enableOrionHelper');
 
     // Every input with data-config="<config field>" is saved automatically when changed (see saveSettingFromInput)
-    const configLabel = name => getConfigField(name).label + ':';
+    // Settings labels are translated (config.<name>), ptreConfigSchema labels stay in English (debug views)
+    const configLabel = name => t('settings.label', {label: t('config.' + name)});
     const configRange = name => getConfigField(name).min + '-' + getConfigField(name).max;
     const configNumberInput = (name, extra = '') => '<input data-config="' + name + '" type="number" min="' + getConfigField(name).min + '" max="' + getConfigField(name).max
         + '" style="width:60px;" value="' + getConfig(name) + '"' + extra + ' />';
     const checkbox = (name, extra = '') => '<input data-config="' + name + '" type="checkbox"' + (getConfig(name) ? ' checked' : '') + extra + ' />';
     const small = (text, className = '') => '<span class="ptreSmall' + (className ? ' ' + className : '') + '">' + text + '</span>';
+
+    // Language (per browser, not a per-universe config: no data-config)
+    const languageSetting = getPTRELanguageSetting();
+    const languageOption = (value, label) => '<option value="' + value + '"' + (value === languageSetting ? ' selected' : '') + '>' + label + '</option>';
+    const languageRows = [
+        {label: t('settings.language.label'), description: t('settings.language.desc'),
+            value: '<select id="ptreLanguageSelect">' + languageOption('auto', t('settings.language.auto', {language: ptreI18nData[getAutoPTRELanguage()]['language.name']}))
+                + Object.keys(ptreI18nData).map(code => languageOption(code, ptreI18nData[code]['language.name'])).join('') + '</select>'},
+    ];
 
     // Team
     const teamRows = [
@@ -221,55 +232,63 @@ function displaySettings() {
     // Features
     const featureRows = [];
     if (isAGROn) {
-        featureRows.push({label: configLabel('improveAGRSpyTable'), description: !improveAGRTableOn ? small('Recommended: ON.', 'ptreWarning') : '',
+        featureRows.push({label: configLabel('improveAGRSpyTable'), description: !improveAGRTableOn ? small(t('settings.recommendedOn'), 'ptreWarning') : '',
             value: checkbox('improveAGRSpyTable')});
     }
     featureRows.push({label: configLabel('addBuddiesToFriendsAndPhalanx'),
-        description: 'List is not shared, nor stored by PTRE. <a href="/game/index.php?page=ingame&component=buddies">Update</a>.<br>(Last Refresh: ' + getLastUpdateLabel(getConfig('buddiesListLastRefresh')) + ')'
-            + (!buddiesOn ? '<br>' + small('Recommended: ON.', 'ptreWarning') : ''),
+        description: t('settings.features.buddiesDesc', {url: '/game/index.php?page=ingame&component=buddies', date: getLastUpdateLabel(getConfig('buddiesListLastRefresh'))})
+            + (!buddiesOn ? '<br>' + small(t('settings.recommendedOn'), 'ptreWarning') : ''),
         value: checkbox('addBuddiesToFriendsAndPhalanx')});
     featureRows.push({label: configLabel('enableGalaxyPopup'),
-        description: 'Add a PTRE icon close to players in galaxy view.'
-            + (!galaxyPopupOn ? '<br>' + small('Recommended: ON.', 'ptreWarning') : '')
-            + (MinerModeOn ? '<br>' + small('Disable Miner Mode if you want to enable it.', 'ptreWarning') : ''),
+        description: t('settings.features.galaxyPopupDesc')
+            + (!galaxyPopupOn ? '<br>' + small(t('settings.recommendedOn'), 'ptreWarning') : '')
+            + (MinerModeOn ? '<br>' + small(t('settings.features.galaxyPopupMinerMode'), 'ptreWarning') : ''),
         value: checkbox('enableGalaxyPopup', MinerModeOn ? ' disabled' : '')});
-    featureRows.push({label: configLabel('toggleEventsOverview'), description: 'Works well with option "Always show events" set to "Hide".',
+    featureRows.push({label: configLabel('toggleEventsOverview'), description: t('settings.features.toggleEventsDesc'),
         value: checkbox('toggleEventsOverview')});
-    featureRows.push({label: configLabel('enableSimulatorHelper'), description: 'Combat simulator: keep only one ship type of your loaded fleet, with a chosen amount (e.g. for Orion anomaly waves).',
+    featureRows.push({label: configLabel('enableSimulatorHelper'), description: t('settings.features.simulatorHelperDesc'),
         value: checkbox('enableSimulatorHelper')});
 
     // Orion
     const orionRows = [
-        {label: configLabel('orionMilitaryTop'), description: 'Show players of the universe military top X (' + configRange('orionMilitaryTop') + ').',
+        {label: configLabel('orionMilitaryTop'), description: t('settings.orion.militaryTopDesc', {range: configRange('orionMilitaryTop')}),
             value: configNumberInput('orionMilitaryTop')},
-        {label: configLabel('orionSystemRange'), description: '... located within Y systems around the anomaly (' + configRange('orionSystemRange') + ').',
+        {label: configLabel('orionSystemRange'), description: t('settings.orion.systemRangeDesc', {range: configRange('orionSystemRange')}),
             value: configNumberInput('orionSystemRange')},
-        {label: configLabel('enableOrionHelper'), description: 'Gains optimization: MSU per Lithium badge on scanner results, transporters needed on delivery missions.',
+        {label: configLabel('enableOrionHelper'), description: t('settings.orion.helperDesc'),
             value: checkbox('enableOrionHelper')},
-        {label: configLabel('orionMsuTarget'), description: 'MSU per Lithium badge colors (' + configRange('orionMsuTarget') + '): '
-            + small('above target', 'ptreSuccess') + ', ' + small('above 75% of target', 'ptreWarning') + ', ' + small('below', 'ptreError') + '.'
-            + (!orionHelperOn ? '<br>' + small('Enable Orion Helper to use it.', 'ptreWarning') : ''),
+        {label: configLabel('orionMsuTarget'), description: t('settings.orion.msuTargetDesc', {range: configRange('orionMsuTarget'), above: small(t('settings.orion.msuAbove'), 'ptreSuccess'),
+                near: small(t('settings.orion.msuNear'), 'ptreWarning'), below: small(t('settings.orion.msuBelow'), 'ptreError')})
+            + (!orionHelperOn ? '<br>' + small(t('settings.orion.msuNeedsHelper'), 'ptreWarning') : ''),
             value: configNumberInput('orionMsuTarget', orionHelperOn ? '' : ' disabled')},
     ];
 
     // Advanced
     const advancedRows = [
-        {label: configLabel('enableBetaMode'), description: small('No Beta feature, at the moment. Previous one: Galaxy Pop-up (jan 2026).', 'ptreSuccess'),
+        {label: configLabel('enableBetaMode'), description: small(t('settings.advanced.betaDesc'), 'ptreSuccess'),
             value: checkbox('enableBetaMode')},
-        {label: configLabel('enableConsoleDebug'), description: 'Displays debug information in the console.',
+        {label: configLabel('enableConsoleDebug'), description: t('settings.advanced.debugDesc'),
             value: checkbox('enableConsoleDebug')},
         {label: configLabel('enableMinerMode'),
-            description: 'If you do not want every UX improvements, but you still want to help your Team.<br>This will disable some active features (Galaxy Toolbar, Galaxy pop-up).'
-                + (MinerModeOn ? '<br>' + small('Recommended: OFF.', 'ptreWarning') : ''),
+            description: t('settings.advanced.minerModeDesc')
+                + (MinerModeOn ? '<br>' + small(t('settings.recommendedOff'), 'ptreWarning') : ''),
             value: checkbox('enableMinerMode')},
     ];
 
-    var divPTRE = ptreSection('Team', ptreInfoTable(teamRows), small('Settings are saved automatically (some of them apply on next page load)'));
-    divPTRE += ptreSection('Features', ptreInfoTable(featureRows));
-    divPTRE += ptreSection('Orion', ptreInfoTable(orionRows));
-    divPTRE += ptreSection('Advanced', ptreInfoTable(advancedRows));
+    var divPTRE = ptreSection(t('settings.language.title'), ptreInfoTable(languageRows));
+    divPTRE += ptreSection(t('settings.team.title'), ptreInfoTable(teamRows), small(t('settings.autoSave')));
+    divPTRE += ptreSection(t('settings.features.title'), ptreInfoTable(featureRows));
+    divPTRE += ptreSection(t('settings.orion.title'), ptreInfoTable(orionRows));
+    divPTRE += ptreSection(t('settings.advanced.title'), ptreInfoTable(advancedRows));
 
     document.getElementById('ptreMainContent').innerHTML = divPTRE;
+
+    // Language: the main panel is rebuilt to translate its navigation (page elements are translated on next page load)
+    document.getElementById('ptreLanguageSelect').addEventListener('change', function() {
+        setPTRELanguageSetting(this.value);
+        closePTREMenu();
+        displaySettings();
+    });
 
     // Team Key field: value set as text (not as HTML), displayed in clear on click
     const tkInput = document.getElementById('ptreTK');
@@ -294,7 +313,7 @@ function displayOverview() {
     const currentTime = getIGCurrentTS();
     const currentUnixTS = getCurrentUnixTS();
     ptreCurrentView = displayOverview;
-    setupMainBox('EasyPTRE Overview', 'Overview');
+    setupMainBox(t('overview.title'), 'Overview');
 
     // Shared data
     var dataJSON = '';
@@ -339,37 +358,37 @@ function displayOverview() {
     });
     const count = value => '<span class="ptreSuccess">' + value + '</span>';
     const teamRows = [
-        {label: 'Team Name:', description: '<a href="https://ptre.chez.gg/" target="_blank">Manage Team on ptre.chez.gg</a>', value: '<span id="ptreTeamNameField" class="ptreSuccess">' + escapeHTML(getConfig('teamName') || '???') + '</span>'},
-        {label: 'Phalanx:', description: 'Last Update: <span id="ptreEmpireMoonLastRefreshField">' + getLastUpdateLabel(getConfig('empireMoonLastRefresh')) + '</span>', value: count(phalanxCountTotal)},
-        {label: 'Hot Targets list:', description: 'Recent spy reports', value: count(hotCount)},
-        {label: 'Galaxy Events:', description: 'Changes non-listed in public API but detected by your Team', value: count(galaEventsCount)},
-        {label: 'Do Not Probe list:', description: 'Added via galaxy', value: count(dnpCount)},
+        {label: t('overview.team.name'), description: t('overview.team.nameDesc', {url: 'https://ptre.chez.gg/'}), value: '<span id="ptreTeamNameField" class="ptreSuccess">' + escapeHTML(getConfig('teamName') || '???') + '</span>'},
+        {label: t('overview.team.phalanx'), description: t('overview.team.phalanxDesc', {date: '<span id="ptreEmpireMoonLastRefreshField">' + getLastUpdateLabel(getConfig('empireMoonLastRefresh')) + '</span>'}), value: count(phalanxCountTotal)},
+        {label: t('overview.team.hot'), description: t('overview.team.hotDesc'), value: count(hotCount)},
+        {label: t('overview.team.galaxyEvents'), description: t('overview.team.galaxyEventsDesc'), value: count(galaEventsCount)},
+        {label: t('overview.team.dnp'), description: t('overview.team.dnpDesc'), value: count(dnpCount)},
     ];
     const syncRows = [
-        {label: 'Last Global Sync:', description: 'All data (phalanx, targets, Team data), both ways',
+        {label: t('overview.sync.global'), description: t('overview.sync.globalDesc'),
             value: '<span id="ptreLastGlobalSyncField">' + getLastUpdateLabel(getConfig('lastGlobalSync')) + '</span>'},
-        {label: 'Last Team Data Sync:', description: 'Hot Spy reports, Do Not Probe list, Galaxy events (galaxy page, Live Update, Global Sync)',
+        {label: t('overview.sync.teamData'), description: t('overview.sync.teamDataDesc'),
             value: '<span id="ptreLastTeamDataSyncField">' + getLastUpdateLabel(getConfig('lastTeamDataSync')) + '</span>'},
-        {label: 'Lifeforms researchs update:', description: '<a href="/game/index.php?page=ingame&component=fleetdispatch">Fleet menu to update</a>. Synced to <a href="https://ptre.chez.gg/?page=lifeforms_researchs" target="_blank">PTRE Lifeforms Researchs</a>',
+        {label: t('overview.sync.lifeforms'), description: t('overview.sync.lifeformsDesc', {fleetUrl: '/game/index.php?page=ingame&component=fleetdispatch', ptreUrl: 'https://ptre.chez.gg/?page=lifeforms_researchs'}),
             value: '<span id="ptreLastTechnosRefreshField">' + getLastUpdateLabel(getConfig('lastTechnosRefresh')) + '</span>'},
     ];
     const toolRows = [
-        {label: 'Detected tool:', description: 'Other tools running', value: toolComment || '-'},
+        {label: t('overview.tools.detected'), description: t('overview.tools.detectedDesc'), value: toolComment || '-'},
     ];
     var divOV = '';
     const currentError = getCurrentError();
     if (currentError != '') {
-        divOV += ptreMessageBlock('error', '<span class="ptreBold">ERROR:</span> ' + escapeHTML(currentError)
-            + '<br><span class="ptreSmall">Removed by the next successful sync or when the Team Key is changed.</span>');
+        divOV += ptreMessageBlock('error', t('overview.error', {error: escapeHTML(currentError)})
+            + '<br><span class="ptreSmall">' + t('overview.errorDesc') + '</span>');
     }
-    divOV += ptreSection('Team', ptreInfoTable(teamRows), ptreButton('synctDataWithPTRE', '&#8635; SYNC DATA'));
-    divOV += ptreSection('Synchronization', ptreInfoTable(syncRows));
-    divOV += ptreSection('Tools', ptreInfoTable(toolRows));
+    divOV += ptreSection(t('overview.team.title'), ptreInfoTable(teamRows), ptreButton('synctDataWithPTRE', '&#8635; ' + t('overview.syncButton')));
+    divOV += ptreSection(t('overview.sync.title'), ptreInfoTable(syncRows));
+    divOV += ptreSection(t('overview.tools.title'), ptreInfoTable(toolRows));
 
     // Update version message in footer
     var lastAvailableVersion = GM_getValue(ptreLastAvailableVersion, -1);
     if (lastAvailableVersion != -1 && isNewerVersion(lastAvailableVersion, GM_info.script.version)) {
-        displayUpdateVersionMessage('<span class="ptreError">New version '+ lastAvailableVersion + ' is available. Update <a href="https://openuserjs.org/scripts/GeGe_GM/EasyPTRE" target="_blank">EasyPTRE</a>.</span>');
+        displayUpdateVersionMessage('<span class="ptreError">' + t('core.update.newVersion', {version: escapeHTML(lastAvailableVersion), url: ptreUpdateUrl}) + '</span>');
     }
 
     document.getElementById('ptreMainContent').innerHTML = divOV;
@@ -382,7 +401,7 @@ function displayOverview() {
         }
         const label = button.innerHTML;
         button.classList.add('ptreButtonBusy');
-        button.innerHTML = 'SYNCING...';
+        button.innerHTML = t('overview.syncing');
         globalPTRESync('manual').finally(function() {
             button.classList.remove('ptreButtonBusy');
             button.innerHTML = label;
@@ -433,15 +452,15 @@ function displayOverview() {
 
 // Team Key description in settings (format check and Team name)
 function getTeamKeyDescription(teamKey) {
-    const hint = '<br><span class="ptreSmall ptreError">Looks like: TM-????-????-????-????</span>';
+    const hint = '<br><span class="ptreSmall ptreError">' + t('settings.teamKey.format') + '</span>';
     if (teamKey == '') {
-        return '<span class="ptreError">Add your PTRE TEAM KEY</span>' + hint;
+        return '<span class="ptreError">' + t('settings.teamKey.missing') + '</span>' + hint;
     }
     if (!isValidTeamKey(teamKey)) {
-        return '<span class="ptreError">Invalid PTRE TEAM KEY</span>' + hint;
+        return '<span class="ptreError">' + t('settings.teamKey.invalid') + '</span>' + hint;
     }
     // Same ID as in Overview (never displayed together): refreshed when a sync returns the Team name
-    return 'Team Name: <span id="ptreTeamNameField" class="ptreSmall ptreSuccess">' + escapeHTML(getConfig('teamName') || '???') + '</span>';
+    return t('settings.teamKey.teamName') + ' <span id="ptreTeamNameField" class="ptreSmall ptreSuccess">' + escapeHTML(getConfig('teamName') || '???') + '</span>';
 }
 
 // Settings auto save: one input (data-config="<config field>"), saved when changed
@@ -512,7 +531,7 @@ function saveTeamKeyFromInput(input) {
         }
     } else {
         if (description) {
-            description.innerHTML = '<span class="ptreError">Wrong Team Key Format: not saved</span><br><span class="ptreSmall ptreError">Looks like: TM-????-????-????-????</span>';
+            description.innerHTML = '<span class="ptreError">' + t('settings.teamKey.wrongFormat') + '</span><br><span class="ptreSmall ptreError">' + t('settings.teamKey.format') + '</span>';
         }
     }
 }
@@ -544,66 +563,56 @@ function flashMenuSaveIcon() {
 
 function displayHelp() {
     ptreCurrentView = displayHelp;
-    setupMainBox('Help', 'Help');
-    var content = '<div class="ptreCategoryTitle">Purpose</div>EasyPTRE works as a side-car of AGR in order to enable PTRE basic features. Once configured, you will be able to: <br>- Push and share spy reports<br>- Push counter spy messages as acivities<br>- Track targets galaxy activities and check results on PTRE website<br>- Track galaxy events (new moons, etc)<br>- Display player top fleet from PTRE<br>- Sync targets list with your Team';
-    content+= '<div class="ptreCategoryTitle">Team Key setting</div>To use it, you need to create a Team on <a href="https://ptre.chez.gg?page=team" target="_blank">PTRE website</a> and add Team Key to EasyPTRE settings.<br>PTRE Team Key should look like: TM-XXXX-XXXX-XXXX-XXXX. Create your Team or ask your teammates for it.';
-    content+= '<div class="ptreCategoryTitle">Spy report push</div>You can push spy reports from the messages page or when opening a spy report. Spy report will be shared to your Team and over Discord (if <a href="https://ptre.chez.gg/?page=discord_integration" target="_blank">configuration</a> is done).';
-    content+= '<div class="ptreCategoryTitle">Galaxy tracking</div>EasyPTRE will track galaxy modifications (new moon, destroyed planet, etc) when you browse it and send data to your PTRE Team.<br>You can also enable notifications on Discord (type "!ptre !gala") or check all events on the <a href="https://ptre.chez.gg/?page=galaxy_event_explorer" target="_blank">Galaxy Event Explorer</a>.<br>This feature is disabled if you use OGL or OGI, as it is directly integrated to those tools.';
-    content+= '<div class="ptreCategoryTitle">Lifeforms Researchs synchronization</div>EasyPTRE will save your LF researchs so you never have to manually enter thme into simulator when using PTRE links. <a href="https://ptre.chez.gg/?page=lifeforms_researchs" target="_blank">Details here</a>.';
-    content+= '<div class="ptreCategoryTitle">Activity sharing</div>EasyPTRE will send targets activities from galaxy and counter-spy messages from Inbox.<br>It allows you to check activity table and what your opponent is doing.<br>This feature is disabled if you use OGL or OGI, as it is directly integrated to those tools.';
-    content+= '<div class="ptreCategoryTitle">Target lists</div>EasyPTRE targets lists determines players that will be activity-tracked when exploring the galaxy. ';
-    content+= 'EasyPTRE manages two targets lists that works at same time (both lists are tracked):<br>- AGR target list: it is based on you AGR left pannel: Target, To attack, Watch, Miner. It ignores Friends and traders. To update this list, open your AGR target pannels<br>- PTRE target list: this list containes targets shared by your team';
-    content+= '<br>You can sync your target lists with your teammates (you may ignore some of your targets in order to NOT share them with friends and keep it to yourself).';
-    content+= '<br>Common targets list (for your PTRE Team) can be configured <a href="https://ptre.chez.gg/?page=players_list" target="_blank">on PTRE players list page</a>.';
-    content+= '<div class="ptreCategoryTitle">Need more help?</div>You can get some help on <a href="https://discord.gg/WsJGC9G" target="_blank">Discord</a>, come and ask us.';
-
+    setupMainBox(t('help.title'), 'Help');
+    // Full guide on the PTRE website (languages of the website: fr, en, es)
+    const guideUrl = 'https://ptre.chez.gg/?page=easyptre_help&lang=' + (['fr', 'en', 'es'].includes(ptreLang) ? ptreLang : 'en');
+    var content = ptreSection(t('help.purposeTitle'), t('help.purpose'), ptreButton('ptreHelpGuideButton', t('help.guideButton')));
+    content += ptreSection(t('help.teamKeyTitle'), t('help.teamKey', {url: 'https://ptre.chez.gg/?page=team'}));
+    content += ptreSection(t('help.moreTitle'), t('help.more', {url: 'https://discord.gg/WsJGC9G'}));
     document.getElementById('ptreMainContent').innerHTML = content;
+    document.getElementById('ptreHelpGuideButton').addEventListener('click', function() {
+        window.open(guideUrl, '_blank');
+    });
 }
 
 function displayChangelog() {
     ptreCurrentView = displayChangelog;
-    setupMainBox('Changelog', 'Changelog');
-    // ptreChangelogHTML is generated at build time from CHANGELOG.md (see build.sh)
-    var content = '<div class="ptreCategoryTitle">Versions:</div>' + ptreChangelogHTML;
-    content += '<div><hr></div><a href="https://github.com/ogame-paye-ton-re/easyptre/blob/master/CHANGELOG.md" target="_blank">Full changelog on GitHub</a>';
+    setupMainBox(t('changelog.title'), 'Changelog');
+    // ptreChangelogHTML is generated at build time from CHANGELOG.md (see build.sh): last versions only, in English
+    var content = '<div class="ptreCategoryTitle">' + t('changelog.lastVersions') + '</div>' + ptreChangelogHTML;
+    content += '<div><hr></div><a href="https://github.com/ogame-paye-ton-re/easyptre/blob/master/CHANGELOG.md" target="_blank">' + t('changelog.fullLink') + '</a>';
     document.getElementById('ptreMainContent').innerHTML = content;
 }
 
 function displayUpdateBox() {
     ptreCurrentView = displayUpdateBox;
-    setupMainBox('EasyPTRE Updates', 'Updates');
-    var content = ptreSection('Check for updates', 'Last check: ' + getUnixTSLabel(GM_getValue(ptreLastAvailableVersionRefresh, 0)), ptreButton('forceCheckVersionButton', 'CHECK VERSION NOW'));
-    content += ptreSection('Automatic updates', 'Tampermonkey should automatically update EasyPTRE when an update is available. It may take some time to be triggered, though.');
-    content += ptreSection('Manual update', 'If you want to proceed to a manual update here is how to:<ol class="ptreList">'
-        + '<li>Click on Tampermonkey Extension in the top right corner of your browser</li>'
-        + '<li>Click on "Dashboard"</li>'
-        + '<li>Click on "Installed Userscripts" tab</li>'
-        + '<li>Select "EasyPTRE" checkbox</li>'
-        + '<li>From the dropdown menu called "Please choose an option", select "Trigger Update"</li>'
-        + '<li>Press "Start"</li>'
-        + '<li>(optionnal) If TamperMonkey proposes "Overwrite", validate it</li>'
-        + '<li>Update should be done</li>'
+    setupMainBox(t('updates.title'), 'Updates');
+    var content = ptreSection(t('updates.check.title'), t('updates.check.lastCheck', {date: getUnixTSLabel(GM_getValue(ptreLastAvailableVersionRefresh, 0))}),
+        ptreButton('forceCheckVersionButton', t('updates.check.button')));
+    content += ptreSection(t('updates.auto.title'), t('updates.auto.text'));
+    content += ptreSection(t('updates.manual.title'), t('updates.manual.intro') + '<ol class="ptreList">'
+        + ['step1', 'step2', 'step3', 'step4', 'step5', 'step6', 'step7'].map(step => '<li>' + t('updates.manual.' + step) + '</li>').join('')
         + '</ol>');
     document.getElementById('ptreMainContent').innerHTML = content;
     document.getElementById('forceCheckVersionButton').addEventListener('click', function() {
-        displayUpdateVersionMessage("Checking...");
+        displayUpdateVersionMessage(t('updates.check.checking'));
         updateLastAvailableVersion(true);
     });
 }
 
 function displayToolsCompatibility() {
     ptreCurrentView = displayToolsCompatibility;
-    setupMainBox('Tools Compatibility', 'ToolsCompatibility');
+    setupMainBox(t('compat.title'), 'ToolsCompatibility');
     var content = '';
     if (isOGLEnabled() || isOGIEnabled()) {
-        content += ptreMessageBlock('warning', 'OGLight or OGInfinity is enabled: some EasyPTRE features are disabled to leave priority to your favorite tool, OGL / OGI. Please also add your PTRE TeamKey into OGL / OGI.'
-            + '<br><br>EasyPTRE is still managing some tasks like:<ul class="ptreList"><li>Galaxy Event Explorer Infos (in galaxy view)</li><li>Lifeforms/combat researchs sync (for PTRE spy reports)</li><li>Phalanx infos sharing (in galaxy view or Discord)</li></ul>');
+        content += ptreMessageBlock('warning', t('compat.oglOgi') + '<br><br>' + t('compat.oglOgiStill') + '<ul class="ptreList"><li>' + t('compat.oglOgiTask1') + '</li><li>'
+            + t('compat.oglOgiTask2') + '</li><li>' + t('compat.oglOgiTask3') + '</li></ul>');
     }
     if (isAGREnabled()) {
-        content += ptreMessageBlock('warning', 'AGR is enabled. Your AGR target list can be synced to PTRE');
+        content += ptreMessageBlock('warning', t('compat.agr'));
     }
     if (content == '') {
-        content = ptreMessageBlock('info', 'No other tool detected (AGR / OGLight / OGInfinity): every EasyPTRE feature is enabled.');
+        content = ptreMessageBlock('info', t('compat.none'));
     }
 
     document.getElementById('ptreMainContent').innerHTML = content;
@@ -734,7 +743,7 @@ function displayGalaxyTracking() {
 
 function displayAGRTargetsList() {
     ptreCurrentView = displayAGRTargetsList;
-    setupMainBox('AGR Targets', 'AGRTargets');
+    setupMainBox(t('nav.agrTargets'), 'AGRTargets');
 
     var isAGROn = false;
     if (isAGREnabled()) {
@@ -745,7 +754,7 @@ function displayAGRTargetsList() {
     var targetList = [];
     var listHtml;
     if (!isAGROn) {
-        listHtml = ptreMessageBlock('error', 'AGR is not enabled.');
+        listHtml = ptreMessageBlock('error', t('targets.agr.disabled'));
     } else {
         const targetJSON = GM_getValue(ptreAGRPlayerListJSON, '');
         if (targetJSON != '') {
@@ -756,18 +765,19 @@ function displayAGRTargetsList() {
             const checked = privateTargetIds.has(String(PlayerCheck.id)) ? ' checked' : '';
             return {id: 'rawPLayer_' + PlayerCheck.id, cells: [
                 PlayerCheck.pseudo,
-                {html: ptreButton('btnGetPlayerInfos' + PlayerCheck.id, 'FLEET'), align: 'center'},
-                {html: '<a href="' + buildPTRELinkToPlayer(PlayerCheck.id) + '" target="_blank">Profile</a>', align: 'center'},
+                {html: ptreButton('btnGetPlayerInfos' + PlayerCheck.id, t('targets.fleetButton')), align: 'center'},
+                {html: '<a href="' + buildPTRELinkToPlayer(PlayerCheck.id) + '" target="_blank">' + t('targets.profileLink') + '</a>', align: 'center'},
                 {html: '<input class="sharedTargetStatus" id="ptrePrivateTarget_' + PlayerCheck.id + '" data-player-id="' + PlayerCheck.id + '" type="checkbox"' + checked + '>', align: 'center'},
                 {html: '<a class="tooltip" id="removePlayerFromListBySettings_' + PlayerCheck.id + '" style="cursor:pointer;"><img class="mouseSwitch" src="' + imgSupPlayer + '" height="12" width="12"></a>', align: 'center'},
             ]};
         });
-        listHtml = '<span class="ptreSmall">This list is based on your AGR list (' + targetList.length + ' targets)</span><br><br>'
-            + ptreTable(rows, {header: ['Player Name', 'Fleet Infos', 'PTRE Profile', 'Keep Private', 'Remove Target'], empty: '<span class="ptreWarning">No AGR target.</span>'});
+        listHtml = '<span class="ptreSmall">' + t('targets.agr.desc', {count: targetList.length}) + '</span><br><br>'
+            + ptreTable(rows, {header: [t('targets.header.player'), t('targets.header.fleet'), t('targets.header.profile'), t('targets.header.private'), t('targets.header.remove')],
+                empty: '<span class="ptreWarning">' + t('targets.agr.empty') + '</span>'});
     }
     var content = '<div id="targetsListDiv">';
-    content += ptreSection('AGR Target List', '<a href="https://ptre.chez.gg/?country=' + country + '&univers=' + universe + '&page=players_list" target="_blank">Manage list on PTRE website</a><br><br>' + listHtml,
-        ptreButton('reloadLocalList', '&#8635; RELOAD LOCAL LIST') + ptreButton('synctTargetsWithPTRE', '&#8635; SYNC TARGETS'));
+    content += ptreSection(t('targets.agr.title'), t('targets.manageLink', {url: 'https://ptre.chez.gg/?country=' + country + '&univers=' + universe + '&page=players_list'}) + '<br><br>' + listHtml,
+        ptreButton('reloadLocalList', '&#8635; ' + t('targets.reloadButton')) + ptreButton('synctTargetsWithPTRE', '&#8635; ' + t('targets.syncButton')));
     content += '</div>';
     document.getElementById('ptreMainContent').innerHTML = content;
 
@@ -783,7 +793,7 @@ function displayAGRTargetsList() {
     Array.from(document.getElementsByClassName('sharedTargetStatus')).forEach(function(target) {
         target.addEventListener("click", function (event) {
             var status = toogleTargetPrivateStatus(target.dataset.playerId);
-            displayPTREPopUpMessage('Target is now ' + status, 'info');
+            displayPTREPopUpMessage(t('targets.privateStatusChanged', {status: status}), 'info');
         });
     });
     // Action: Player Infos + Delete
@@ -801,7 +811,7 @@ function displayAGRTargetsList() {
 
 function displayPTRETargetsList() {
     ptreCurrentView = displayPTRETargetsList;
-    setupMainBox('PTRE Targets', 'PTRETargets');
+    setupMainBox(t('nav.ptreTargets'), 'PTRETargets');
 
     var targetListPTRE = [];
     const targetJSON = GM_getValue(ptrePTREPlayerListJSON, '');
@@ -823,18 +833,19 @@ function displayPTRETargetsList() {
     const rows = displayedTargets.map(function(PlayerCheck) {
         return {id: 'rawPLayer_' + PlayerCheck.id, cells: [
             PlayerCheck.pseudo,
-            {html: PlayerCheck.hot ? '<span class="ptreSuccess" title="Recently spied and shared to PTRE by your Team">HOT</span>' : 'Target', align: 'center'},
-            {html: ptreButton('btnGetPlayerInfos' + PlayerCheck.id, 'FLEET'), align: 'center'},
-            {html: '<a href="' + buildPTRELinkToPlayer(PlayerCheck.id) + '" target="_blank">Profile</a>', align: 'center'},
+            {html: PlayerCheck.hot ? '<span class="ptreSuccess" title="' + t('targets.ptre.hotTitle') + '">' + t('targets.ptre.hot') + '</span>' : t('targets.ptre.target'), align: 'center'},
+            {html: ptreButton('btnGetPlayerInfos' + PlayerCheck.id, t('targets.fleetButton')), align: 'center'},
+            {html: '<a href="' + buildPTRELinkToPlayer(PlayerCheck.id) + '" target="_blank">' + t('targets.profileLink') + '</a>', align: 'center'},
             {html: PlayerCheck.ptreTarget ? '<a class="tooltip" id="removePlayerFromListBySettings_' + PlayerCheck.id + '" style="cursor:pointer;"><img class="mouseSwitch" src="' + imgSupPlayer + '" height="12" width="12"></a>' : '-', align: 'center'},
         ]};
     });
     var content = '<div id="targetsListDiv">';
-    content += ptreSection('PTRE Team Target List',
-        '<a href="https://ptre.chez.gg/?country=' + country + '&univers=' + universe + '&page=players_list" target="_blank">Manage list on PTRE website</a><br>'
-        + '<span class="ptreSmall">Common list with your Team (' + targetListPTRE.length + ' targets, ' + hotTargets.length + ' <span class="ptreSuccess">HOT</span>: recently spied by your Team)</span><br><br>'
-        + ptreTable(rows, {header: ['Player Name', 'Type', 'Fleet Infos', 'PTRE Profile', 'Remove Target'], empty: '<span class="ptreWarning">No PTRE target: sync targets to get your Team list.</span>'}),
-        ptreButton('reloadLocalList', '&#8635; RELOAD LOCAL LIST') + ptreButton('synctTargetsWithPTRE', '&#8635; SYNC TARGETS'));
+    content += ptreSection(t('targets.ptre.title'),
+        t('targets.manageLink', {url: 'https://ptre.chez.gg/?country=' + country + '&univers=' + universe + '&page=players_list'}) + '<br>'
+        + '<span class="ptreSmall">' + t('targets.ptre.desc', {targets: targetListPTRE.length, hot: hotTargets.length}) + '</span><br><br>'
+        + ptreTable(rows, {header: [t('targets.header.player'), t('targets.header.type'), t('targets.header.fleet'), t('targets.header.profile'), t('targets.header.remove')],
+            empty: '<span class="ptreWarning">' + t('targets.ptre.empty') + '</span>'}),
+        ptreButton('reloadLocalList', '&#8635; ' + t('targets.reloadButton')) + ptreButton('synctTargetsWithPTRE', '&#8635; ' + t('targets.syncButton')));
     content += '</div>';
     document.getElementById('ptreMainContent').innerHTML = content;
 
@@ -863,7 +874,7 @@ function displayPTRETargetsList() {
 
 function displaySharedData() {
     ptreCurrentView = displaySharedData;
-    setupMainBox('Shared Data', 'Data');
+    setupMainBox(t('nav.sharedData'), 'Data');
     const currentTime = getIGCurrentTS();
     var dataList = [];
     const dataJSON = GM_getValue(ptreDataToSync, '');
@@ -885,32 +896,32 @@ function displaySharedData() {
         {html: elem.coords + 'L', align: 'center'},
         {html: elem.val == -1 ? '<span class="ptreWarning">???</span>' : elem.val, align: 'center'},
     ]);
-    var phalanxColumn = ptreTable(phalanxRows, {header: ['Coords', 'Level'], empty: '<span class="ptreWarning">No phalanx</span>'});
-    phalanxColumn += 'Total: ' + phalanxList.length + ' phalanx<br><span class="ptreSmall">Empty: ' + missingPhalanx + '</span><br><br>';
+    var phalanxColumn = ptreTable(phalanxRows, {header: [t('data.phalanx.coords'), t('data.phalanx.level')], empty: '<span class="ptreWarning">' + t('data.phalanx.none') + '</span>'});
+    phalanxColumn += t('data.phalanx.total', {count: phalanxList.length}) + '<br><span class="ptreSmall">' + t('data.phalanx.empty', {count: missingPhalanx}) + '</span><br><br>';
     phalanxColumn += '<a href="https://ptre.chez.gg/?page=phalanx_debug" target="_blank">Phalanx Debug</a><br><br>';
-    phalanxColumn += ptreButton('refreshEmpireMoonDataButton', '&#8635; UPDATE') + '<br><span id="ptreEmpireMoonLastRefreshField">' + getLastUpdateLabel(getConfig('empireMoonLastRefresh')) + '</span>';
+    phalanxColumn += ptreButton('refreshEmpireMoonDataButton', '&#8635; ' + t('data.phalanx.updateButton')) + '<br><span id="ptreEmpireMoonLastRefreshField">' + getLastUpdateLabel(getConfig('empireMoonLastRefresh')) + '</span>';
 
     // Hot targets
     const hotRows = Object.values(highlightedPlayersList).filter(elem => elem.status == "hot").map(elem => [{html: elem.name, align: 'center'}]);
-    const hotColumn = ptreTable(hotRows, {header: ['Player'], empty: '-'}) + '<span class="ptreSuccess">Players recently spied</span>';
+    const hotColumn = ptreTable(hotRows, {header: [t('data.player')], empty: '-'}) + '<span class="ptreSuccess">' + t('data.hot.desc') + '</span>';
 
     // Do Not Probe
     const dnpRows = Object.values(highlightedPlayersList).filter(elem => elem.status == "dnp").map(elem => [
         {html: elem.name, align: 'center'},
-        {html: Math.round((elem.ts - currentTime) / 60) + ' min', align: 'center'},
+        {html: t('data.dnp.minutes', {minutes: Math.round((elem.ts - currentTime) / 60)}), align: 'center'},
     ]);
-    const dnpColumn = ptreTable(dnpRows, {header: ['Player', 'Duration'], empty: '-'}) + '<span class="ptreError">Do not probe those players</span><br>This feature requires Live Update';
+    const dnpColumn = ptreTable(dnpRows, {header: [t('data.player'), t('data.dnp.duration')], empty: '-'}) + '<span class="ptreError">' + t('data.dnp.desc') + '</span><br>' + t('data.dnp.liveUpdate');
 
     // Galaxy events
-    const eventsColumn = 'Galaxy Events count:<br><span class="ptreSuccess">' + galaEventsList.length + '</span><br><br>'
-        + 'You may display events in<br>the <span class="ptreSuccess">PTRE toolbar</span><br><br>(<a href="/game/index.php?page=ingame&component=galaxy">on galaxy page</a>)';
+    const eventsColumn = t('data.events.count') + '<br><span class="ptreSuccess">' + galaEventsList.length + '</span><br><br>'
+        + t('data.events.desc', {url: '/game/index.php?page=ingame&component=galaxy'});
 
     const column = (title, html) => '<div class="ptreColumn"><div class="ptreSubTitle">' + title + '</div>' + html + '</div>';
-    var content = ptreSection('Synced data', '<div class="ptreColumns">'
-        + column('Phalanx', phalanxColumn)
-        + column('Hot Targets', hotColumn)
-        + column('Do Not Probe', dnpColumn)
-        + column('Recent Galaxy Events', eventsColumn)
+    var content = ptreSection(t('data.title'), '<div class="ptreColumns">'
+        + column(t('data.phalanx.title'), phalanxColumn)
+        + column(t('data.hot.title'), hotColumn)
+        + column(t('data.dnp.title'), dnpColumn)
+        + column(t('data.events.title'), eventsColumn)
         + '</div>');
 
     if (getConfig('enableConsoleDebug')) {
@@ -966,7 +977,7 @@ function validatePurgeGalaxyTracking() {
 
 function displayAllSharedNotes() {
     ptreCurrentView = displayAllSharedNotes;
-    setupMainBox('Shared Notes', 'SharedNotes');
+    setupMainBox(t('nav.sharedNotes'), 'SharedNotes');
 
     const TKey = getConfig('teamKey');
     if (TKey == '') {

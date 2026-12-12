@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         EasyPTRE
 // @namespace    https://openuserjs.org/users/GeGe_GM
-// @version      0.24.0
+// @version      0.25.0
 // @description  Plugin to use PTRE's features with AGR / OGL / OGI. Check https://ptre.chez.gg/
 // @author       GeGe_GM
 // @license      MIT
@@ -26,11 +26,74 @@
 // ==/UserScript==
 
 // ****************************************
-// Build date: sam. 12 déc. 2026 17:32:29 CET
+// Build date: sam. 12 déc. 2026 21:01:34 CET
 // ****************************************
 
 // Generated from CHANGELOG.md by scripts/changelog-to-html.js
-const ptreChangelogHTML = "<div class=\"ptreSubTitle\">0.24.0 (2026-12-12)</div>- [Changed] Rework error notifications: EasyPTRE menu displays &quot;ERROR&quot; (details in Overview) or &quot;UPDATE ME&quot; (no alert anymore without Team Key)<div><hr></div><div class=\"ptreSubTitle\">0.23.3 (2026-12-11)</div>- [Added] Orion: cache Orion results (30 minutes)<br>- [Changed] Reduce toast notifications<br>- [Fixed] Team name is reset when the Team Key is removed or changed, and displayed as soon as a new Team Key is saved<div class=\"ptreSubTitle\">0.23.2 (2026-12-05)</div>- [Added] Orion scanner: sort missions by MSU/Li or by MSU, and display delivery missions first (in the scanner tab)<br>- [Changed] Settings: saved automatically, no more SAVE button<br>- [Changed] Settings: rework Orion parameters<div class=\"ptreSubTitle\">0.23.1 (2026-12-04)</div>- [Added] Orion scanner and missions: danger badge on each anomaly (military top players in the system or within the systems range), hover or click it to display the anomaly details<br>- [Added] Orion: allies (yourself, your alliance members and your PTRE Team members with shared phalanx) are ignored in the danger level<div class=\"ptreSubTitle\">0.23.0 (2026-12-04)</div>- [Added] Menu: Previous button, to go back to the previous view<br>- [Changed] Sync: rework sync mechanism<br>- [Changed] PTRE Targets: Hot targets (recently spied by the Team) are listed with PTRE targets<div><hr></div><div class=\"ptreSubTitle\">0.22.1 (2026-12-03)</div>- [Added] Orion missions: transporters needed on delivery missions (Small and Large Cargo)<br>- [Added] Combat simulator (anomaly waves): EasyPTRE Orion Helper box, to keep only one ship type of your loaded fleet with a chosen amount<br>- [Changed] Orion: tab detection refactored, every tab is handled without page reload<br>- [Fixed] Orion scanner: MSU/Li badge tooltips were not always displayed<div class=\"ptreSubTitle\">0.22.0 (2026-12-01)</div>- [Added] Orion scanner: MSU per Lithium badge on each mission, colored according to a target set in the settings (default: 20, 0 = disabled)<br>- [Added] Configuration export / import<br>- [Added] Logs export<br>- [Changed] Configuration of each universe is now stored in a single key (<code>ptre-&lt;country&gt;-&lt;universe&gt;-Config</code>). It is migrated automatically the first time each universe is played with this version<br>- [Fixed] Orion: PTRE button was also displayed on our own coords on missions tab, it is now only displayed on the anomaly coords<div><hr></div><div class=\"ptreSubTitle\">0.21.1 (2026-11-25)</div>- [Changed] Galaxy toolbar: more compact, stats on their own line, pop-up legend displayed on hover or click<br>- [Fixed] OGInfinity was sometimes detected too late on the galaxy page: activities and galaxy events were sent by both EasyPTRE and OGI<div class=\"ptreSubTitle\">0.21.0 (2026-11-22)</div>- [Changed] Redesigned EasyPTRE panel: cleaner layout, adapts to small screens, can be moved (drag the title, double-click to reset), closes with Escape<br>- [Changed] New notifications: colored by type (success, warning, error), can be closed, stay displayed while hovered<br>- [Changed] Galaxy toolbar, galaxy pop-up and Orion pop-up redesigned with the same look<div><hr></div><div class=\"ptreSubTitle\">0.20.0 (2026-11-22)</div>- [Added] Inactive universes are automatically cleaned: galaxy data after 7 days of inactivity, every key (except Team Key) after 1 year<br>- [Added] TM Keys menu: option to also delete the Team Key when purging a universe<br>- [Added] Changelog is now available on <a href=\"https://github.com/ogame-paye-ton-re/easyptre/blob/master/CHANGELOG.md\" target=\"_blank\">GitHub</a><br>- [Changed] All calls to PTRE now use a single HTTP client: an error message is displayed instead of an endless &quot;Loading...&quot; when PTRE cannot be reached<br>- [Changed] Galaxy storage is written after 2 seconds of inactivity instead of after each system<br>- [Changed] Live check is paused while the OGame tab is hidden<br>- [Changed] Notifications: each message is removed independently<br>- [Removed] jQuery library<br>- [Removed] OGame V12 compatibility code<div><hr></div><div class=\"ptreSubTitle\">0.19.1 (2026-11-06)</div>- [Fixed] Orion: PTRE button moved to the lithium cost cell on scanner page<div class=\"ptreSubTitle\">0.19.0 (2026-11-06)</div>- [Added] Orion: PTRE button on scanner and missions anomalies, showing players of the system and the military top X within Y systems (settings)<div><hr></div><div class=\"ptreSubTitle\">0.18.1 (2026-11-05)</div>- [Fixed] Lifeform researches not saved anymore from fleet page (OGame changed the fleet API tooltip format)<div class=\"ptreSubTitle\">0.18.0 (2026-08-06)</div>- [Added] Integrate Fight Events module from <a href=\"https://www.expedetector.eu\" target=\"_blank\">Expedetector.eu</a><div><hr></div><div class=\"ptreSubTitle\">0.17.1 (2026-08-06)</div>- [Fixed] Missing menu reload for GEE and F&amp;P<div class=\"ptreSubTitle\">0.17.0 (2026-08-02)</div>- [Added] Full rework of the Galaxy Events Explorer (GEE)<br>- [Changed] Integrate Friends &amp; Phalanx to main menu<br>- [Changed] Rework menu icons<div><hr></div><div class=\"ptreSubTitle\">0.16.0 (2026-07-28)</div>- [Changed] Phalanx list sorted by coordinates<br>- [Fixed] OGame V13 compatibility (should still work on V12)<br>- [Fixed] Lifeform researches are now auto-injected into the simulator when you open a PTRE spy report link (from Discord / Website)<div><hr></div><div class=\"ptreSubTitle\">0.15.1 (2026-04-05)</div>- [Changed] Add pop-up button legend<br>- [Fixed] Disable galaxy pop-up button when no Team Key<div class=\"ptreSubTitle\">0.15.0 (2026-03-29)</div>- [Added] Ingame notes menu<br>- [Added] Improve Phalanx update (all at once)<br>- [Added] Move galaxy pop-up feature from Beta to release<br>- [Added] Setting to disable galaxy pop-up<br>- [Added] Tampermonkey Keys management menu<br>- [Changed] Refacto menus and design<br>- [Fixed] Galaxy pop-up conflict with OGLight<div><hr></div><div class=\"ptreSubTitle\">0.14.3 (2026-03-25)</div>- [Fixed] Add openuserjs.org to connect list<div class=\"ptreSubTitle\">0.14.2 (2026-03-22)</div>- [Added] In-memory cache during galaxy browsing<br>- [Added] Little alert when Team Key is missing or EasyPTRE is not up-to-date<br>- [Fixed] Timestamp management<br>- [Fixed] Several code cleaning and optimizations<div class=\"ptreSubTitle\">0.14.0 (2026-01-13)</div>- [Changed] Global code refacto and polish<div><hr></div><div class=\"ptreSubTitle\">0.13.3 (2026-01-13)</div>- [Fixed] Several bugfix and polish<div class=\"ptreSubTitle\">0.13.0 (2026-01-07)</div>- [Added] Sync galaxy events and recent targets from PTRE<br>- [Added] Highlight galaxy events and targets in galaxy view (beta)<br>- [Added] Improve galaxy pop-up (beta)<br>- [Added] Send debris fields alongside activities<br>- [Changed] Improve galaxy info storage<div><hr></div><div class=\"ptreSubTitle\">0.12.2 (2026-01-03)</div>- [Added] Ingame shared notes, linked to targets (beta)<div class=\"ptreSubTitle\">0.12.0 (2026-01-02)</div>- [Added] Improve galaxy view with recent targets highlighting and ranks (beta)<br>- [Added] Do Not Probe feature (beta)<br>- [Added] Setting: Toggle events on Overview page<br>- [Added] Setting: Miner mode (if you want to help your Team without every UX improvements)<br>- [Added] Setting: Beta mode (to get Tech Preview features in advance)<br>- [Added] Logs system (for debug)<br>- [Changed] Refacto targets display<br>- [Changed] A lot of background improvements<div><hr></div><div class=\"ptreSubTitle\">0.11.4 (2025-10-21)</div>- [Fixed] Phalanx purge and update<div class=\"ptreSubTitle\">0.11.3 (2025-10-20)</div>- [Added] Manual update procedure<br>- [Changed] Improve update visibility<div class=\"ptreSubTitle\">0.11.2 (2024-11-10)</div>- [Fixed] Galaxy pushs<div class=\"ptreSubTitle\">0.11.1 (2024-10-23)</div>- [Added] Buddies in Friends &amp; Phalanx feature<br>- [Added] Filters in Friends &amp; Phalanx feature<div class=\"ptreSubTitle\">0.11.0 (2024-10-21)</div>- [Added] Friends &amp; Phalanx feature<div><hr></div><div class=\"ptreSubTitle\">0.10.4 (2024-10-19)</div>- [Added] Changelog feature<br>- [Fixed] Some minor CSS issues<div class=\"ptreSubTitle\">0.10.3 (2024-10-18)</div>- [Added] Manage moon ID and relocation related to phalanx sharing<br>- [Changed] Rework global design<div class=\"ptreSubTitle\">0.10.2 (2024-10-17)</div>- [Fixed] Counter-spy timestamp after V12 update<div class=\"ptreSubTitle\">0.10.1 (2024-09-16)</div>- [Added] Allow removing Team Key from settings<div class=\"ptreSubTitle\">0.10.0 (2024-09-09)</div>- [Added] Galaxy events tracking and sharing (same feature as OGL/OGI but for AGR)<br>- [Added] Share Phalanx level with PTRE Team (AGR/OGL/OGI)<br>- [Added] PTRE Toolbar in galaxy view (AGR/OGL/OGI)<br>- [Added] New button to fetch events from Galaxy Event Explorer (AGR/OGL/OGI)<br>- [Added] New button to fetch closest friend Phalanx (AGR/OGL/OGI)<br>- [Added] Save lifeform researches to PTRE in order to send them from website to simulator (AGR/OGL/OGI)<br>- [Changed] Rework buttons and UI<div><hr></div><div class=\"ptreSubTitle\">0.8.0 (2024-06-28)</div>- [Added] Send counter spy messages as activities<br>- [Fixed] AGR spy table customization (following message page rework)<br>- [Fixed] Send spy report button in message page (following message page rework)<div><hr></div><div class=\"ptreSubTitle\">0.7.6 (2024-01-09)</div>- [Added] Import AGR custom lists to PTRE tracking list (in addition of basic lists)<br>- [Changed] Improve notification system (keep 5 sec history)<div class=\"ptreSubTitle\">0.7.5 (2023-12-25)</div>- [Added] Display target top fleet directly into EasyPTRE panel<br>- [Added] Help menu<div class=\"ptreSubTitle\">0.7.4 (2023-11-30)</div>- [Added] Sync AGR/PTRE targets list with teammates via PTRE (non-mandatory)<br>- [Added] Private targets list management system (in order to not share)<br>- [Added] Debug mode option<br>- [Added] Script will check, once a day, for updates and display a label<br>- [Fixed] Pushing activities when refreshing same system<br>- [Fixed] Remove AGR &quot;Traders&quot; from targets lists (&quot;Friends&quot; were already removed)<br>- [Fixed] Galaxy page detection (depending on from where player clicks)<br>- [Fixed] Add scrollbar to targets list<br>- [Fixed] Move EasyPTRE panel to right side in order to not overlap with AGR";
+const ptreChangelogHTML = "<div class=\"ptreSubTitle\">Unreleased (next version)</div>- [Added] EasyPTRE in Brazilian Portuguese (Auto on Brazilian and Portuguese servers)<br>- [Added] EasyPTRE in Spanish (Auto on Spanish and Latin American servers)<div><hr></div><div class=\"ptreSubTitle\">0.25.0 (2026-12-12)</div>- [Added] EasyPTRE in French: language in Settings (Auto: OGame language, English by default)<br>- [Changed] Help: the full guide is on the PTRE website (EasyPTRE guide button)<br>- [Changed] Changelog: only the last 10 versions ingame (full changelog on GitHub)<br>- [Changed] Shorter and clearer texts<div><hr></div><div class=\"ptreSubTitle\">0.24.0 (2026-12-12)</div>- [Changed] Rework error notifications: EasyPTRE menu displays &quot;ERROR&quot; (details in Overview) or &quot;UPDATE ME&quot; (no alert anymore without Team Key)<div><hr></div><div class=\"ptreSubTitle\">0.23.3 (2026-12-11)</div>- [Added] Orion: cache Orion results (30 minutes)<br>- [Changed] Reduce toast notifications<br>- [Fixed] Team name is reset when the Team Key is removed or changed, and displayed as soon as a new Team Key is saved<div class=\"ptreSubTitle\">0.23.2 (2026-12-05)</div>- [Added] Orion scanner: sort missions by MSU/Li or by MSU, and display delivery missions first (in the scanner tab)<br>- [Changed] Settings: saved automatically, no more SAVE button<br>- [Changed] Settings: rework Orion parameters<div class=\"ptreSubTitle\">0.23.1 (2026-12-04)</div>- [Added] Orion scanner and missions: danger badge on each anomaly (military top players in the system or within the systems range), hover or click it to display the anomaly details<br>- [Added] Orion: allies (yourself, your alliance members and your PTRE Team members with shared phalanx) are ignored in the danger level<div class=\"ptreSubTitle\">0.23.0 (2026-12-04)</div>- [Added] Menu: Previous button, to go back to the previous view<br>- [Changed] Sync: rework sync mechanism<br>- [Changed] PTRE Targets: Hot targets (recently spied by the Team) are listed with PTRE targets<div><hr></div><div class=\"ptreSubTitle\">0.22.1 (2026-12-03)</div>- [Added] Orion missions: transporters needed on delivery missions (Small and Large Cargo)<br>- [Added] Combat simulator (anomaly waves): EasyPTRE Orion Helper box, to keep only one ship type of your loaded fleet with a chosen amount<br>- [Changed] Orion: tab detection refactored, every tab is handled without page reload<br>- [Fixed] Orion scanner: MSU/Li badge tooltips were not always displayed<div class=\"ptreSubTitle\">0.22.0 (2026-12-01)</div>- [Added] Orion scanner: MSU per Lithium badge on each mission, colored according to a target set in the settings (default: 20, 0 = disabled)<br>- [Added] Configuration export / import<br>- [Added] Logs export<br>- [Changed] Configuration of each universe is now stored in a single key (<code>ptre-&lt;country&gt;-&lt;universe&gt;-Config</code>). It is migrated automatically the first time each universe is played with this version<br>- [Fixed] Orion: PTRE button was also displayed on our own coords on missions tab, it is now only displayed on the anomaly coords<div><hr></div><div class=\"ptreSubTitle\">0.21.1 (2026-11-25)</div>- [Changed] Galaxy toolbar: more compact, stats on their own line, pop-up legend displayed on hover or click<br>- [Fixed] OGInfinity was sometimes detected too late on the galaxy page: activities and galaxy events were sent by both EasyPTRE and OGI<div class=\"ptreSubTitle\">0.21.0 (2026-11-22)</div>- [Changed] Redesigned EasyPTRE panel: cleaner layout, adapts to small screens, can be moved (drag the title, double-click to reset), closes with Escape<br>- [Changed] New notifications: colored by type (success, warning, error), can be closed, stay displayed while hovered<br>- [Changed] Galaxy toolbar, galaxy pop-up and Orion pop-up redesigned with the same look";
+
+// Generated from i18n/*.json by scripts/i18n-to-js.js
+const ptreI18nData = {"en":{"language.name":"English","common.loading":"Loading...","common.yes":"Yes","common.no":"No","common.never":"Never","common.none":"None","ship.202":"Small Cargo","ship.203":"Large Cargo","ship.204":"Light Fighter","ship.205":"Heavy Fighter","ship.206":"Cruiser","ship.207":"Battleship","ship.208":"Colony Ship","ship.209":"Recycler","ship.210":"Espionage Probe","ship.211":"Bomber","ship.212":"Solar Satellite","ship.213":"Destroyer","ship.214":"Deathstar","ship.215":"Battlecruiser","ship.217":"Crawler","ship.218":"Reaper","ship.219":"Pathfinder","ship.unknown":"Ship {id}","maint.import.notJson":"Invalid file: not a JSON file.","maint.import.notConfigExport":"Invalid file: not an EasyPTRE settings export.","maint.import.noUniverse":"Invalid file: no universe settings found.","http.error.invalidResponse":"Invalid PTRE response (HTTP {status})","http.error.unreachable":"Unable to reach PTRE","http.error.timeout":"Timeout","http.error.requestFailed":"PTRE request failed: {reason}","orion.transporters.title":"EasyPTRE: transporters needed for the biggest wave ({wave})","orion.transporters.waveCargo":"Wave cargo: {cargo}","orion.transporters.ship":"{ship}: {amount} ({cargo} each)","orion.button.label":"EasyPTRE: anomaly info","orion.danger.danger":"danger","orion.danger.warning":"warning","orion.danger.safe":"safe","orion.helper.disableInfo":"EasyPTRE Orion Helper: can be disabled<br>in EasyPTRE settings (Enable Orion Helper).","orion.badge.premium":"Premium item","orion.badge.premiumTooltip":"EasyPTRE: Premium item in possible rewards","orion.badge.lithium":"Lithium","orion.badge.lithiumTooltip":"EasyPTRE: Lithium in possible rewards","orion.badge.lithiumReward":"Lithium reward: {amount}","orion.badge.randomShips":"Random ships","orion.badge.randomShipsTooltip":"EasyPTRE: random ships in possible rewards: {ships}<br>Unknown types: not counted in MSU/Li","orion.badge.msuLi":"{ratio} MSU/Li","orion.badge.msuLiHours":"{ratio} MSU/Li ({hours}h)","orion.msu.msu":"MSU: {msu}","orion.msu.cost":"Lithium cost: {cost}","orion.msu.costHours":"Lithium cost: {cost} ({hours}h of production: {prod}/h)","orion.msu.randomShips":"Random ships: not counted","orion.msu.target":"Target: {target} MSU/Li (EasyPTRE settings)","orion.sort.msuLi":"Sort by MSU/Li","orion.sort.msu":"Sort by MSU","orion.sort.deliveryFirst":"Delivery missions first","orion.popup.title":"EasyPTRE Orion Box","orion.popup.close":"Close","orion.popup.anomaly":"Anomaly [{coords}]","orion.popup.footer":"Hover an anomaly PTRE icon to preview its info. Click it to pin this pop-up (or replace the pinned one).","simulator.box.show":"Show EasyPTRE Simulator Helper","simulator.box.minimize":"Minimize","simulator.step.load":"Load your fleet: reload button next to your planet (Attacker side)","simulator.step.loadedShips":"Ships: {amount}","simulator.noShipType":"None of these ship types in your fleet","simulator.step.select":"Select your ship type and amount","simulator.step.save":"Save","simulator.step.simulate":"Simulate until no loss","init.missingTeamKey":"No PTRE Team Key: add it in EasyPTRE settings","init.lastEasyPTREUpdate":"Last EasyPTRE update: {date}","init.simulator.researchDetected":"Your research was detected by EasyPTRE and will be sent to the simulator","init.simulator.fleetPageLink":"ingame Fleet page","init.simulator.noLifeformData":"EasyPTRE is installed, but no lifeforms data is saved for <b>{universe}</b>.","init.simulator.visitFleetPage":"Open your {link} in this universe to pre-fill the simulator with your research.","lists.phalanx.updated":"Phalanx updated","lists.player.removed":"{player} removed from the {list} list","lists.player.notInList":"Player is not in the {list} list","lists.player.listFull":"{list} targets list is full: remove a target first","lists.player.added":"Player added to the {list} list","lists.player.alreadyInList":"Player is already in the {list} list","lists.privateStatus.shareable":"shareable (sync to share)","lists.privateStatus.private":"private","lists.agr.targetsAdded":"Targets added to the AGR list: {count}","tools.link.otherMoonFacilities":"Open another moon's facilities","tools.time.now":"now","tools.time.minAgo":"{count} min ago","tools.time.hoursAgo":"{count}h ago","tools.time.daysAgo":"{days}d ago","tools.time.inSec":"in {count}s","notif.toast.title":"PTRE:","notif.toast.close":"Close","notif.galaxy.message":"PTRE: {message}","notif.error.invalidTeamKey":"Invalid Team Key format (TM-XXXX-XXXX-XXXX-XXXX): update it in EasyPTRE settings.","notif.menu.errorTooltip":"<span class=\"ptreError\">EasyPTRE error:</span> {error}<br>Click for details.","notif.menu.updateTooltip":"New EasyPTRE version {version} available.<br>Click the PTRE icon to update.","notif.menu.error":"ERROR","notif.menu.update":"UPDATE ME","web.techs.noClass":"No class","web.techs.classCollector":"Collector","web.techs.classGeneral":"General","web.techs.classDiscoverer":"Discoverer","web.techs.noAllianceClass":"No alliance class","web.techs.allianceClassWarriors":"Warriors","web.techs.allianceClassTraders":"Traders","web.techs.allianceClassResearchers":"Researchers","web.techs.classTitle":"Class","web.techs.classes":"{playerClass} &nbsp;|&nbsp; Alliance: {allianceClass}","web.techs.researchTitle":"Research","web.techs.shipBonusesTitle":"Ship bonuses","web.techs.ships":"Ships","web.techs.speed":"Speed","web.techs.armor":"Armor","web.techs.shield":"Shield","web.techs.weapon":"Weapon","web.techs.cargo":"Cargo","web.techs.fuel":"Fuel","sync.galaxy.pushFailed":"Galaxy push failed ({reason})","sync.activities.pushFailed":"Activities push failed ({reason})","sync.player.title":"Player {player}","sync.fleet.title":"Best known fleet","sync.fleet.summary":"Player: {player} | Fleet points: <b>{points}</b> | <a href=\"{profileUrl}\" target=\"_blank\">PTRE profile</a> | <a href=\"{reportUrl}\" target=\"_blank\">Best spy report</a>","sync.fleet.ship":"Ship","sync.fleet.count":"Count","sync.note.loading":"Loading note...","sync.note.saving":"Saving note...","sync.events.loading":"Loading events...","sync.ranks.loading":"Loading ranks...","sync.ranks.midnight":"at midnight","sync.ranks.points":"{points} pts","sync.ranks.date":"Date","sync.ranks.pointsHeader":"Points","sync.ranks.diff":"Diff","sync.ranks.rank":"Rank","sync.loadingCoords":"Loading info for {coords}...","sync.buddies.outdated":"<span class=\"ptreWarning\">Buddies list may be outdated:</span> <a href=\"{url}\">open the buddies page to update it</a>","sync.buddies.empty":"<span class=\"ptreWarning\">Buddies list is empty:</span> <a href=\"{url}\">open the buddies page to add your friends to this view</a>","sync.buddies.disabled":"Buddies are not used: you can enable them in EasyPTRE settings","sync.targets.privateNotSent":"(private targets not sent: {count})","sync.phalanx.updated":"Phalanx updated. Moons: {count} (min: {min} | max: {max})","sync.phalanx.fetchFailed":"Failed to fetch Account Info","sync.phalanx.notFound":"No phalanx found in Account Info","core.galaxy.actionsTitle":"PTRE actions","core.update.cantReadVersion":"Can't read the latest version","core.update.newVersion":"New version {version} available: <a href=\"{url}\" target=\"_blank\">update EasyPTRE</a>.","core.update.newVersionToast":"New EasyPTRE version available: please update it.","core.update.upToDate":"EasyPTRE is up to date","core.update.httpError":"Error {status} ({statusText})","core.liveUpdate.available":"New Team data available","core.sync.skipped":"Global Sync skipped ({seconds} sec cooldown)","page.toolbar.sentByEasyPTRE":"Sent by EasyPTRE","page.toolbar.sentByOGLOGI":"Sent by OGL/OGI","page.toolbar.friendsPhalanx":"FRIENDS & PHALANX","page.toolbar.galaxyEvents":"GALAXY EVENTS","page.toolbar.fightEvents":"FIGHT EVENTS","page.toolbar.pushStatus":"Activities: {activities} | Galaxy Events: {events}","page.toolbar.targets":"Targets: {count}","page.toolbar.legend":"Pop-up legend","page.toolbar.legendHot":"Hot target","page.toolbar.legendEvent":"Galaxy Event","page.toolbar.legendDnp":"Do Not Probe","page.toolbar.legendNothing":"Nothing","page.toolbar.footer":"Galaxy Pop-up: {popup} | Beta Mode: {beta} | Miner Mode: {miner} | Detected tools: {tools}","page.messages.sendToPTRE":"Send to PTRE","page.messages.counterSpySent":"Counter-espionage sent to PTRE","page.messages.counterSpyAlreadySent":"Counter-espionage already sent to PTRE","page.galaxyBox.title":"EasyPTRE Galaxy Box","page.galaxyBox.close":"Close","page.galaxyBox.itsYou":"This is you, but you already know that, right?","page.galaxyBox.positionChanged":"This position changed recently!","page.galaxyBox.dnp":"Do not probe {player} for {minutes} min","page.galaxyBox.hot":"{player} recently spied and shared with PTRE","page.galaxyBox.info":"Information","page.galaxyBox.profile":"PTRE profile","page.galaxyBox.activityTable":"Activity table","page.galaxyBox.newEvents":"New galaxy events","page.galaxyBox.actions":"Actions","page.galaxyBox.fleet":"FLEET","page.galaxyBox.addToList":"ADD TO LIST","page.galaxyBox.removeFromList":"REMOVE FROM LIST","page.galaxyBox.syncTargets":"SYNC TARGETS","page.galaxyBox.dnpButton":"DNP","page.galaxyBox.dnpButtonMore":"DNP (+)","page.galaxyBox.notes":"Notes (shared with your PTRE Team)","page.galaxyBox.saveNote":"SAVE NOTE","page.galaxyBox.ranks":"Points and ranks, last days","page.galaxyBox.ranksDelay":"Ranks are loaded after 2 seconds...","page.galaxyBox.deepSpace":"Deep space","page.galaxyBox.nothingHere":"Nothing here...","nav.overview":"Overview","nav.settings":"Settings","nav.galaxyEvents":"Galaxy Events","nav.fightEvents":"Fight Events","nav.friendsPhalanx":"Friends & Phalanx","nav.sharedData":"Shared Data","nav.ptreTargets":"PTRE Targets","nav.agrTargets":"AGR Targets","nav.sharedNotes":"Shared Notes","nav.help":"Help","nav.toolsCompat":"Tools Compat","nav.changelog":"Changelog","nav.updates":"Updates","menu.header.dragTitle":"Drag to move, double-click to reset position","menu.header.previous":"Previous","menu.header.previousTitle":"Previous view","menu.header.refresh":"Refresh","menu.header.refreshTitle":"Refresh view","menu.header.close":"Close","menu.header.closeTitle":"Close (Escape)","menu.footer.website":"PTRE website","menu.footer.donate":"Donate","overview.title":"EasyPTRE Overview","overview.team.title":"Team","overview.team.name":"Team name:","overview.team.nameDesc":"<a href=\"{url}\" target=\"_blank\">Manage your Team on PTRE</a>","overview.team.phalanx":"Phalanx:","overview.team.phalanxDesc":"Last update: {date}","overview.team.hot":"Hot targets:","overview.team.hotDesc":"Recent spy reports","overview.team.galaxyEvents":"Galaxy Events:","overview.team.galaxyEventsDesc":"Changes detected by your Team, not yet in the public API","overview.team.dnp":"Do Not Probe list:","overview.team.dnpDesc":"Added from the galaxy","overview.syncButton":"SYNC DATA","overview.syncing":"SYNCING...","overview.sync.title":"Synchronization","overview.sync.global":"Last Global Sync:","overview.sync.globalDesc":"All data (phalanx, targets, Team data), both ways","overview.sync.teamData":"Last Team data sync:","overview.sync.teamDataDesc":"Hot spy reports, Do Not Probe list, galaxy events (galaxy page, Live Update, Global Sync)","overview.sync.lifeforms":"Lifeforms research:","overview.sync.lifeformsDesc":"Updated from the <a href=\"{fleetUrl}\">Fleet page</a>, synced to <a href=\"{ptreUrl}\" target=\"_blank\">PTRE</a>","overview.tools.title":"Tools","overview.tools.detected":"Detected tools:","overview.tools.detectedDesc":"Other tools running","overview.error":"<span class=\"ptreBold\">ERROR:</span> {error}","overview.errorDesc":"Removed by the next successful sync or when the Team Key changes.","settings.teamKey.format":"Looks like: TM-XXXX-XXXX-XXXX-XXXX","settings.teamKey.missing":"Add your PTRE Team Key","settings.teamKey.invalid":"Invalid PTRE Team Key","settings.teamKey.teamName":"Team name:","settings.title":"EasyPTRE Settings","settings.label":"{label}:","settings.autoSave":"Saved automatically (some settings apply on next page load)","settings.recommendedOn":"Recommended: ON.","settings.recommendedOff":"Recommended: OFF.","settings.language.title":"Language","settings.language.label":"Language:","settings.language.desc":"Auto: OGame language. Debug texts stay in English. Game pages are translated on next page load.","settings.language.auto":"Auto ({language})","settings.team.title":"Team","settings.teamKey.wrongFormat":"Wrong Team Key format: not saved","settings.features.title":"Features","settings.features.buddiesDesc":"Never shared nor stored by PTRE. <a href=\"{url}\">Update</a>.<br>(Last update: {date})","settings.features.galaxyPopupDesc":"Adds a PTRE icon next to players in the galaxy.","settings.features.galaxyPopupMinerMode":"Disable Miner Mode to enable it.","settings.features.toggleEventsDesc":"Works well with the OGame option \"Always show events\" set to \"Hide\".","settings.features.simulatorHelperDesc":"Combat simulator: keep only one ship type of your loaded fleet, with a chosen amount (e.g. for Orion anomaly waves).","settings.orion.title":"Orion","settings.orion.militaryTopDesc":"Show players of the universe military top X ({range}).","settings.orion.systemRangeDesc":"... located within Y systems around the anomaly ({range}).","settings.orion.helperDesc":"MSU per Lithium badges on scanner results, transporters needed on delivery missions.","settings.orion.msuTargetDesc":"MSU per Lithium badge colors ({range}): {above}, {near}, {below}.","settings.orion.msuAbove":"above target","settings.orion.msuNear":"above 75% of target","settings.orion.msuBelow":"below","settings.orion.msuNeedsHelper":"Enable Orion Helper to use it.","settings.advanced.title":"Advanced","settings.advanced.betaDesc":"No Beta feature at the moment. Previous one: Galaxy Pop-up (Jan 2026).","settings.advanced.debugDesc":"Displays debug information in the console.","settings.advanced.minerModeDesc":"Fewer UX improvements, but you still help your Team.<br>Disables active features (Galaxy Toolbar, Galaxy Pop-up).","config.teamKey":"PTRE Team Key","config.improveAGRSpyTable":"Improve AGR spy table","config.addBuddiesToFriendsAndPhalanx":"Add buddies to Friends & Phalanx","config.enableGalaxyPopup":"Enable Galaxy Pop-up","config.toggleEventsOverview":"Toggle events on Overview page","config.enableSimulatorHelper":"Enable Simulator Helper","config.orionMilitaryTop":"Orion anomalies - Military top","config.orionSystemRange":"Orion anomalies - Systems range","config.enableOrionHelper":"Enable Orion Helper","config.orionMsuTarget":"Orion Helper - MSU/Li target","config.enableBetaMode":"Enable Beta Mode","config.enableConsoleDebug":"Enable Debug Mode","config.enableMinerMode":"Enable Miner Mode","help.title":"Help","help.purposeTitle":"EasyPTRE","help.purpose":"EasyPTRE shares spy reports, activities and galaxy events with your PTRE Team, alone or with AGR, OGLight or Infinity. Every feature is described in the guide on the PTRE website.","help.guideButton":"EASYPTRE GUIDE","help.teamKeyTitle":"Team Key","help.teamKey":"Create your Team on <a href=\"{url}\" target=\"_blank\">PTRE</a> (or ask your teammates for its Team Key: TM-XXXX-XXXX-XXXX-XXXX), then paste it in Settings.","help.moreTitle":"Need more help?","help.more":"Ask us on <a href=\"{url}\" target=\"_blank\">Discord</a>.","changelog.title":"Changelog","changelog.lastVersions":"Last versions (in English):","changelog.fullLink":"Full changelog on GitHub","updates.title":"EasyPTRE Updates","updates.check.title":"Check for updates","updates.check.lastCheck":"Last check: {date}","updates.check.button":"CHECK NOW","updates.check.checking":"Checking...","updates.auto.title":"Automatic updates","updates.auto.text":"Tampermonkey updates EasyPTRE automatically, but it may take some time.","updates.manual.title":"Manual update","updates.manual.intro":"To update now:","updates.manual.step1":"Click the Tampermonkey icon in the top right corner of your browser","updates.manual.step2":"Click \"Dashboard\"","updates.manual.step3":"Open the \"Installed Userscripts\" tab","updates.manual.step4":"Tick the \"EasyPTRE\" checkbox","updates.manual.step5":"In the \"Please choose an option\" menu, select \"Trigger update\"","updates.manual.step6":"Press \"Start\"","updates.manual.step7":"If Tampermonkey proposes \"Overwrite\", accept it","compat.title":"Tools Compatibility","compat.oglOgi":"OGLight or Infinity is enabled: some EasyPTRE features are disabled to leave priority to OGL / OGI. Add your PTRE Team Key in OGL / OGI too.","compat.oglOgiStill":"EasyPTRE still handles:","compat.oglOgiTask1":"Galaxy Event Explorer info (galaxy page)","compat.oglOgiTask2":"Lifeforms / combat research sync (for PTRE spy reports)","compat.oglOgiTask3":"Phalanx sharing (galaxy page and Discord)","compat.agr":"AGR is enabled: your AGR target lists can be synced with PTRE.","compat.none":"No other tool detected (AGR / OGLight / Infinity): every EasyPTRE feature is enabled.","targets.manageLink":"<a href=\"{url}\" target=\"_blank\">Manage the list on the PTRE website</a>","targets.reloadButton":"RELOAD LIST","targets.syncButton":"SYNC TARGETS","targets.fleetButton":"FLEET","targets.profileLink":"Profile","targets.header.player":"Player","targets.header.type":"Type","targets.header.fleet":"Fleet","targets.header.profile":"PTRE profile","targets.header.private":"Keep private","targets.header.remove":"Remove","targets.privateStatusChanged":"Target is now {status}","targets.agr.title":"AGR target list","targets.agr.disabled":"AGR is not enabled.","targets.agr.desc":"Based on your AGR lists (targets: {count})","targets.agr.empty":"No AGR target.","targets.ptre.title":"PTRE Team target list","targets.ptre.desc":"Shared with your Team (targets: {targets}, <span class=\"ptreSuccess\">HOT</span> recently spied by your Team: {hot})","targets.ptre.empty":"No PTRE target: sync targets to get your Team list.","targets.ptre.hot":"HOT","targets.ptre.hotTitle":"Recently spied and shared with PTRE by your Team","targets.ptre.target":"Target","data.title":"Synced data","data.player":"Player","data.phalanx.title":"Phalanx","data.phalanx.coords":"Coords","data.phalanx.level":"Level","data.phalanx.none":"No phalanx","data.phalanx.total":"Total: {count}","data.phalanx.empty":"Unknown level: {count}","data.phalanx.updateButton":"UPDATE","data.hot.title":"Hot targets","data.hot.desc":"Players recently spied","data.dnp.title":"Do Not Probe","data.dnp.duration":"Duration","data.dnp.minutes":"{minutes} min","data.dnp.desc":"Do not probe these players","data.dnp.liveUpdate":"Requires Live Update","data.events.title":"Recent galaxy events","data.events.count":"Galaxy Events count:","data.events.desc":"Displayed in the <span class=\"ptreSuccess\">PTRE toolbar</span><br>of the <a href=\"{url}\">galaxy page</a>"},"es":{"language.name":"Español","common.loading":"Cargando...","common.yes":"Sí","common.no":"No","common.never":"Nunca","common.none":"Ninguno","ship.202":"Nave pequeña de carga","ship.203":"Nave grande de carga","ship.204":"Cazador ligero","ship.205":"Cazador pesado","ship.206":"Crucero","ship.207":"Nave de batalla","ship.208":"Colonizador","ship.209":"Reciclador","ship.210":"Sonda de espionaje","ship.211":"Bombardero","ship.212":"Satélite solar","ship.213":"Destructor","ship.214":"Estrella de la muerte","ship.215":"Acorazado","ship.217":"Taladrador","ship.218":"Segador","ship.219":"Explorador","ship.unknown":"Nave {id}","maint.import.notJson":"Archivo no válido: no es un archivo JSON.","maint.import.notConfigExport":"Archivo no válido: no es una exportación de ajustes de EasyPTRE.","maint.import.noUniverse":"Archivo no válido: no se encontraron ajustes de universo.","http.error.invalidResponse":"Respuesta de PTRE no válida (HTTP {status})","http.error.unreachable":"No se puede conectar con PTRE","http.error.timeout":"Tiempo de espera agotado","http.error.requestFailed":"Error en la petición a PTRE: {reason}","orion.transporters.title":"EasyPTRE: naves de carga necesarias para la oleada más grande ({wave})","orion.transporters.waveCargo":"Carga de la oleada: {cargo}","orion.transporters.ship":"{ship}: {amount} ({cargo} cada una)","orion.button.label":"EasyPTRE: info de la anomalía","orion.danger.danger":"peligro","orion.danger.warning":"atención","orion.danger.safe":"seguro","orion.helper.disableInfo":"EasyPTRE Orion Helper: se puede desactivar<br>en los ajustes de EasyPTRE (Activar Orion Helper).","orion.badge.premium":"Objeto premium","orion.badge.premiumTooltip":"EasyPTRE: objeto premium entre las recompensas posibles","orion.badge.lithium":"Litio","orion.badge.lithiumTooltip":"EasyPTRE: litio entre las recompensas posibles","orion.badge.lithiumReward":"Recompensa de litio: {amount}","orion.badge.randomShips":"Naves aleatorias","orion.badge.randomShipsTooltip":"EasyPTRE: naves aleatorias entre las recompensas posibles: {ships}<br>Tipos desconocidos: no se cuentan en el MSU/Li","orion.badge.msuLi":"{ratio} MSU/Li","orion.badge.msuLiHours":"{ratio} MSU/Li ({hours}h)","orion.msu.msu":"MSU: {msu}","orion.msu.cost":"Coste de litio: {cost}","orion.msu.costHours":"Coste de litio: {cost} ({hours}h de producción: {prod}/h)","orion.msu.randomShips":"Naves aleatorias: no contadas","orion.msu.target":"Objetivo: {target} MSU/Li (ajustes de EasyPTRE)","orion.sort.msuLi":"Ordenar por MSU/Li","orion.sort.msu":"Ordenar por MSU","orion.sort.deliveryFirst":"Misiones de entrega primero","orion.popup.title":"EasyPTRE Orion Box","orion.popup.close":"Cerrar","orion.popup.anomaly":"Anomalía [{coords}]","orion.popup.footer":"Pasa el ratón sobre el icono PTRE de una anomalía para ver su info. Haz clic para fijar este pop-up (o reemplazar el fijado).","simulator.box.show":"Mostrar EasyPTRE Simulator Helper","simulator.box.minimize":"Minimizar","simulator.step.load":"Carga tu flota: botón de recarga junto a tu planeta (lado del atacante)","simulator.step.loadedShips":"Naves: {amount}","simulator.noShipType":"Ninguno de estos tipos de nave en tu flota","simulator.step.select":"Elige el tipo de nave y la cantidad","simulator.step.save":"Guarda","simulator.step.simulate":"Simula hasta no tener pérdidas","init.missingTeamKey":"Sin Team Key de PTRE: añádela en los ajustes de EasyPTRE","init.lastEasyPTREUpdate":"Última actualización de EasyPTRE: {date}","init.simulator.researchDetected":"EasyPTRE ha detectado tus investigaciones y las enviará al simulador","init.simulator.fleetPageLink":"página Flota del juego","init.simulator.noLifeformData":"EasyPTRE está instalado, pero no hay datos de formas de vida guardados para <b>{universe}</b>.","init.simulator.visitFleetPage":"Abre tu {link} en este universo para rellenar el simulador con tus investigaciones.","lists.phalanx.updated":"Phalanx actualizado","lists.player.removed":"{player} eliminado de la lista {list}","lists.player.notInList":"El jugador no está en la lista {list}","lists.player.listFull":"La lista de objetivos {list} está llena: elimina un objetivo primero","lists.player.added":"Jugador añadido a la lista {list}","lists.player.alreadyInList":"El jugador ya está en la lista {list}","lists.privateStatus.shareable":"compartible (sincroniza para compartir)","lists.privateStatus.private":"privado","lists.agr.targetsAdded":"Objetivos añadidos a la lista AGR: {count}","tools.link.otherMoonFacilities":"Abrir las instalaciones de otra luna","tools.time.now":"ahora","tools.time.minAgo":"hace {count} min","tools.time.hoursAgo":"hace {count} h","tools.time.daysAgo":"hace {days} d","tools.time.inSec":"en {count} s","notif.toast.title":"PTRE:","notif.toast.close":"Cerrar","notif.galaxy.message":"PTRE: {message}","notif.error.invalidTeamKey":"Formato de Team Key no válido (TM-XXXX-XXXX-XXXX-XXXX): corrígela en los ajustes de EasyPTRE.","notif.menu.errorTooltip":"<span class=\"ptreError\">Error de EasyPTRE:</span> {error}<br>Haz clic para ver los detalles.","notif.menu.updateTooltip":"Nueva versión {version} de EasyPTRE disponible.<br>Haz clic en el icono PTRE para actualizar.","notif.menu.error":"ERROR","notif.menu.update":"ACTUALÍZAME","web.techs.noClass":"Sin clase","web.techs.classCollector":"Recolector","web.techs.classGeneral":"General","web.techs.classDiscoverer":"Descubridor","web.techs.noAllianceClass":"Sin clase de alianza","web.techs.allianceClassWarriors":"Guerreros","web.techs.allianceClassTraders":"Comerciantes","web.techs.allianceClassResearchers":"Investigadores","web.techs.classTitle":"Clase","web.techs.classes":"{playerClass} &nbsp;|&nbsp; Alianza: {allianceClass}","web.techs.researchTitle":"Investigaciones","web.techs.shipBonusesTitle":"Bonificaciones de naves","web.techs.ships":"Naves","web.techs.speed":"Velocidad","web.techs.armor":"Blindaje","web.techs.shield":"Escudo","web.techs.weapon":"Armas","web.techs.cargo":"Carga","web.techs.fuel":"Combustible","sync.galaxy.pushFailed":"Error al enviar la galaxia ({reason})","sync.activities.pushFailed":"Error al enviar las actividades ({reason})","sync.player.title":"Jugador {player}","sync.fleet.title":"Mejor flota conocida","sync.fleet.summary":"Jugador: {player} | Puntos de flota: <b>{points}</b> | <a href=\"{profileUrl}\" target=\"_blank\">Perfil PTRE</a> | <a href=\"{reportUrl}\" target=\"_blank\">Mejor informe de espionaje</a>","sync.fleet.ship":"Nave","sync.fleet.count":"Cantidad","sync.note.loading":"Cargando nota...","sync.note.saving":"Guardando nota...","sync.events.loading":"Cargando eventos...","sync.ranks.loading":"Cargando clasificaciones...","sync.ranks.midnight":"a medianoche","sync.ranks.points":"{points} pts","sync.ranks.date":"Fecha","sync.ranks.pointsHeader":"Puntos","sync.ranks.diff":"Dif.","sync.ranks.rank":"Posición","sync.loadingCoords":"Cargando info de {coords}...","sync.buddies.outdated":"<span class=\"ptreWarning\">La lista de amigos puede estar desactualizada:</span> <a href=\"{url}\">abre la página de amigos para actualizarla</a>","sync.buddies.empty":"<span class=\"ptreWarning\">La lista de amigos está vacía:</span> <a href=\"{url}\">abre la página de amigos para añadirlos a esta vista</a>","sync.buddies.disabled":"Los amigos no se usan: puedes activarlos en los ajustes de EasyPTRE","sync.targets.privateNotSent":"(objetivos privados no enviados: {count})","sync.phalanx.updated":"Phalanx actualizados. Lunas: {count} (mín: {min} | máx: {max})","sync.phalanx.fetchFailed":"Error al obtener la info de la cuenta","sync.phalanx.notFound":"No se encontró ningún phalanx en la info de la cuenta","core.galaxy.actionsTitle":"Acciones PTRE","core.update.cantReadVersion":"No se puede leer la última versión","core.update.newVersion":"Nueva versión {version} disponible: <a href=\"{url}\" target=\"_blank\">actualiza EasyPTRE</a>.","core.update.newVersionToast":"Nueva versión de EasyPTRE disponible: actualízala.","core.update.upToDate":"EasyPTRE está actualizado","core.update.httpError":"Error {status} ({statusText})","core.liveUpdate.available":"Nuevos datos del equipo disponibles","core.sync.skipped":"Global Sync omitida (espera de {seconds} s)","page.toolbar.sentByEasyPTRE":"Enviado por EasyPTRE","page.toolbar.sentByOGLOGI":"Enviado por OGL/OGI","page.toolbar.friendsPhalanx":"FRIENDS & PHALANX","page.toolbar.galaxyEvents":"GALAXY EVENTS","page.toolbar.fightEvents":"FIGHT EVENTS","page.toolbar.pushStatus":"Actividades: {activities} | Galaxy Events: {events}","page.toolbar.targets":"Objetivos: {count}","page.toolbar.legend":"Leyenda del pop-up","page.toolbar.legendHot":"Objetivo Hot","page.toolbar.legendEvent":"Galaxy Event","page.toolbar.legendDnp":"No sondear (DNP)","page.toolbar.legendNothing":"Nada","page.toolbar.footer":"Galaxy Pop-up: {popup} | Beta Mode: {beta} | Miner Mode: {miner} | Herramientas detectadas: {tools}","page.messages.sendToPTRE":"Enviar a PTRE","page.messages.counterSpySent":"Contraespionaje enviado a PTRE","page.messages.counterSpyAlreadySent":"Contraespionaje ya enviado a PTRE","page.galaxyBox.title":"EasyPTRE Galaxy Box","page.galaxyBox.close":"Cerrar","page.galaxyBox.itsYou":"Eres tú, pero eso ya lo sabías, ¿verdad?","page.galaxyBox.positionChanged":"¡Esta posición ha cambiado recientemente!","page.galaxyBox.dnp":"No sondees a {player} durante {minutes} min","page.galaxyBox.hot":"{player} espiado recientemente y compartido con PTRE","page.galaxyBox.info":"Información","page.galaxyBox.profile":"Perfil PTRE","page.galaxyBox.activityTable":"Tabla de actividad","page.galaxyBox.newEvents":"Nuevos eventos de la galaxia","page.galaxyBox.actions":"Acciones","page.galaxyBox.fleet":"FLOTA","page.galaxyBox.addToList":"AÑADIR A LA LISTA","page.galaxyBox.removeFromList":"QUITAR DE LA LISTA","page.galaxyBox.syncTargets":"SINCRONIZAR OBJETIVOS","page.galaxyBox.dnpButton":"DNP","page.galaxyBox.dnpButtonMore":"DNP (+)","page.galaxyBox.notes":"Notas (compartidas con tu equipo PTRE)","page.galaxyBox.saveNote":"GUARDAR NOTA","page.galaxyBox.ranks":"Puntos y clasificación, últimos días","page.galaxyBox.ranksDelay":"La clasificación se carga tras 2 segundos...","page.galaxyBox.deepSpace":"Espacio profundo","page.galaxyBox.nothingHere":"Nada por aquí...","nav.overview":"Visión general","nav.settings":"Ajustes","nav.galaxyEvents":"Galaxy Events","nav.fightEvents":"Fight Events","nav.friendsPhalanx":"Friends & Phalanx","nav.sharedData":"Shared Data","nav.ptreTargets":"PTRE Targets","nav.agrTargets":"AGR Targets","nav.sharedNotes":"Shared Notes","nav.help":"Ayuda","nav.toolsCompat":"Tools Compat","nav.changelog":"Novedades","nav.updates":"Actualizaciones","menu.header.dragTitle":"Arrastra para mover, doble clic para restablecer la posición","menu.header.previous":"Atrás","menu.header.previousTitle":"Vista anterior","menu.header.refresh":"Actualizar","menu.header.refreshTitle":"Actualizar la vista","menu.header.close":"Cerrar","menu.header.closeTitle":"Cerrar (Esc)","menu.footer.website":"Web de PTRE","menu.footer.donate":"Donar","overview.title":"EasyPTRE - Visión general","overview.team.title":"Equipo","overview.team.name":"Nombre del equipo:","overview.team.nameDesc":"<a href=\"{url}\" target=\"_blank\">Gestiona tu equipo en PTRE</a>","overview.team.phalanx":"Phalanx:","overview.team.phalanxDesc":"Última actualización: {date}","overview.team.hot":"Objetivos Hot:","overview.team.hotDesc":"Informes de espionaje recientes","overview.team.galaxyEvents":"Galaxy Events:","overview.team.galaxyEventsDesc":"Cambios detectados por tu equipo, aún no presentes en la API pública","overview.team.dnp":"Lista No sondear (DNP):","overview.team.dnpDesc":"Añadidos desde la galaxia","overview.syncButton":"SINCRONIZAR","overview.syncing":"SINCRONIZANDO...","overview.sync.title":"Sincronización","overview.sync.global":"Última Global Sync:","overview.sync.globalDesc":"Todos los datos (phalanx, objetivos, datos del equipo), en ambos sentidos","overview.sync.teamData":"Última sincronización de datos del equipo:","overview.sync.teamDataDesc":"Informes Hot, lista No sondear, eventos de la galaxia (página galaxia, Live Update, Global Sync)","overview.sync.lifeforms":"Investigaciones de formas de vida:","overview.sync.lifeformsDesc":"Actualizadas desde la <a href=\"{fleetUrl}\">página Flota</a>, sincronizadas con <a href=\"{ptreUrl}\" target=\"_blank\">PTRE</a>","overview.tools.title":"Herramientas","overview.tools.detected":"Herramientas detectadas:","overview.tools.detectedDesc":"Otras herramientas activas","overview.error":"<span class=\"ptreBold\">ERROR:</span> {error}","overview.errorDesc":"Se borra con la próxima sincronización correcta o al cambiar la Team Key.","settings.teamKey.format":"Formato: TM-XXXX-XXXX-XXXX-XXXX","settings.teamKey.missing":"Añade tu Team Key de PTRE","settings.teamKey.invalid":"Team Key de PTRE no válida","settings.teamKey.teamName":"Nombre del equipo:","settings.title":"EasyPTRE - Ajustes","settings.label":"{label}:","settings.autoSave":"Se guardan automáticamente (algunos se aplican al recargar la página)","settings.recommendedOn":"Recomendado: activado.","settings.recommendedOff":"Recomendado: desactivado.","settings.language.title":"Idioma","settings.language.label":"Idioma:","settings.language.desc":"Auto: idioma de OGame. Los textos de debug se quedan en inglés. Las páginas del juego se traducen en la próxima carga.","settings.language.auto":"Auto ({language})","settings.team.title":"Equipo","settings.teamKey.wrongFormat":"Formato de Team Key incorrecto: no guardada","settings.features.title":"Funciones","settings.features.buddiesDesc":"Nunca compartida ni guardada por PTRE. <a href=\"{url}\">Actualizar</a>.<br>(Última actualización: {date})","settings.features.galaxyPopupDesc":"Añade un icono PTRE junto a los jugadores en la galaxia.","settings.features.galaxyPopupMinerMode":"Desactiva el Miner Mode para activarlo.","settings.features.toggleEventsDesc":"Funciona bien con la opción de OGame \"Mostrar siempre los eventos\" en \"Ocultar\".","settings.features.simulatorHelperDesc":"Simulador de batalla: conserva solo un tipo de nave de tu flota cargada, con la cantidad elegida (p. ej. para las oleadas de las anomalías Orion).","settings.orion.title":"Orion","settings.orion.militaryTopDesc":"Mostrar los jugadores del top militar X del universo ({range}).","settings.orion.systemRangeDesc":"... situados a menos de Y sistemas de la anomalía ({range}).","settings.orion.helperDesc":"Insignias MSU por litio en el escáner, naves de carga necesarias en las misiones de entrega.","settings.orion.msuTargetDesc":"Colores de las insignias MSU por litio ({range}): {above}, {near}, {below}.","settings.orion.msuAbove":"por encima del objetivo","settings.orion.msuNear":"por encima del 75% del objetivo","settings.orion.msuBelow":"por debajo","settings.orion.msuNeedsHelper":"Activa Orion Helper para usarlo.","settings.advanced.title":"Avanzado","settings.advanced.betaDesc":"No hay funciones Beta por ahora. La anterior: Galaxy Pop-up (ene. 2026).","settings.advanced.debugDesc":"Muestra información de debug en la consola.","settings.advanced.minerModeDesc":"Menos mejoras de interfaz, pero sigues ayudando a tu equipo.<br>Desactiva las funciones activas (Galaxy Toolbar, Galaxy Pop-up).","config.teamKey":"Team Key de PTRE","config.improveAGRSpyTable":"Mejorar la tabla de espionaje de AGR","config.addBuddiesToFriendsAndPhalanx":"Añadir amigos a Friends & Phalanx","config.enableGalaxyPopup":"Activar Galaxy Pop-up","config.toggleEventsOverview":"Botón de eventos en Visión general","config.enableSimulatorHelper":"Activar Simulator Helper","config.orionMilitaryTop":"Anomalías Orion - Top militar","config.orionSystemRange":"Anomalías Orion - Alcance en sistemas","config.enableOrionHelper":"Activar Orion Helper","config.orionMsuTarget":"Orion Helper - Objetivo MSU/Li","config.enableBetaMode":"Activar Beta Mode","config.enableConsoleDebug":"Activar Debug Mode","config.enableMinerMode":"Activar Miner Mode","help.title":"Ayuda","help.purposeTitle":"EasyPTRE","help.purpose":"EasyPTRE comparte informes de espionaje, actividades y eventos de la galaxia con tu equipo PTRE, solo o junto con AGR, OGLight o Infinity. Cada función se describe en la guía de la web de PTRE.","help.guideButton":"GUÍA DE EASYPTRE","help.teamKeyTitle":"Team Key","help.teamKey":"Crea tu equipo en <a href=\"{url}\" target=\"_blank\">PTRE</a> (o pide su Team Key a tus compañeros: TM-XXXX-XXXX-XXXX-XXXX) y pégala en los Ajustes.","help.moreTitle":"¿Necesitas ayuda?","help.more":"Pregúntanos en <a href=\"{url}\" target=\"_blank\">Discord</a>.","changelog.title":"Novedades","changelog.lastVersions":"Últimas versiones (en inglés):","changelog.fullLink":"Changelog completo en GitHub","updates.title":"EasyPTRE - Actualizaciones","updates.check.title":"Buscar actualizaciones","updates.check.lastCheck":"Última comprobación: {date}","updates.check.button":"COMPROBAR","updates.check.checking":"Comprobando...","updates.auto.title":"Actualizaciones automáticas","updates.auto.text":"Tampermonkey actualiza EasyPTRE automáticamente, pero puede tardar un poco.","updates.manual.title":"Actualización manual","updates.manual.intro":"Para actualizar ahora:","updates.manual.step1":"Haz clic en el icono de Tampermonkey, arriba a la derecha del navegador","updates.manual.step2":"Haz clic en \"Panel de control\"","updates.manual.step3":"Abre la pestaña de los scripts instalados","updates.manual.step4":"Marca la casilla \"EasyPTRE\"","updates.manual.step5":"En el menú de acciones, elige forzar la actualización","updates.manual.step6":"Confirma","updates.manual.step7":"Si Tampermonkey propone sobrescribir el script, acepta","compat.title":"Compatibilidad de herramientas","compat.oglOgi":"OGLight o Infinity está activo: algunas funciones de EasyPTRE se desactivan para dar prioridad a OGL / OGI. Añade también tu Team Key de PTRE en OGL / OGI.","compat.oglOgiStill":"EasyPTRE sigue gestionando:","compat.oglOgiTask1":"La info del Galaxy Event Explorer (página galaxia)","compat.oglOgiTask2":"La sincronización de las investigaciones de formas de vida / combate (para los informes de PTRE)","compat.oglOgiTask3":"El intercambio de phalanx (página galaxia y Discord)","compat.agr":"AGR está activo: tus listas de objetivos de AGR se pueden sincronizar con PTRE.","compat.none":"No se ha detectado ninguna otra herramienta (AGR / OGLight / Infinity): todas las funciones de EasyPTRE están activas.","targets.manageLink":"<a href=\"{url}\" target=\"_blank\">Gestionar la lista en la web de PTRE</a>","targets.reloadButton":"RECARGAR LISTA","targets.syncButton":"SINCRONIZAR OBJETIVOS","targets.fleetButton":"FLOTA","targets.profileLink":"Perfil","targets.header.player":"Jugador","targets.header.type":"Tipo","targets.header.fleet":"Flota","targets.header.profile":"Perfil PTRE","targets.header.private":"Mantener privado","targets.header.remove":"Quitar","targets.privateStatusChanged":"El objetivo ahora es {status}","targets.agr.title":"Lista de objetivos de AGR","targets.agr.disabled":"AGR no está activo.","targets.agr.desc":"Basada en tus listas de AGR (objetivos: {count})","targets.agr.empty":"Ningún objetivo de AGR.","targets.ptre.title":"Lista de objetivos del equipo PTRE","targets.ptre.desc":"Compartida con tu equipo (objetivos: {targets}, <span class=\"ptreSuccess\">HOT</span> espiados recientemente por tu equipo: {hot})","targets.ptre.empty":"Ningún objetivo PTRE: sincroniza los objetivos para obtener la lista de tu equipo.","targets.ptre.hot":"HOT","targets.ptre.hotTitle":"Espiado recientemente y compartido con PTRE por tu equipo","targets.ptre.target":"Objetivo","data.title":"Datos sincronizados","data.player":"Jugador","data.phalanx.title":"Phalanx","data.phalanx.coords":"Coords","data.phalanx.level":"Nivel","data.phalanx.none":"Ningún phalanx","data.phalanx.total":"Total: {count}","data.phalanx.empty":"Nivel desconocido: {count}","data.phalanx.updateButton":"ACTUALIZAR","data.hot.title":"Objetivos Hot","data.hot.desc":"Jugadores espiados recientemente","data.dnp.title":"No sondear (DNP)","data.dnp.duration":"Duración","data.dnp.minutes":"{minutes} min","data.dnp.desc":"No sondees a estos jugadores","data.dnp.liveUpdate":"Requiere Live Update","data.events.title":"Eventos recientes de la galaxia","data.events.count":"Número de Galaxy Events:","data.events.desc":"Se muestran en la <span class=\"ptreSuccess\">barra PTRE</span><br>de la <a href=\"{url}\">página galaxia</a>"},"fr":{"language.name":"Français","common.loading":"Chargement...","common.yes":"Oui","common.no":"Non","common.never":"Jamais","common.none":"Aucun","ship.202":"Petit transporteur","ship.203":"Grand transporteur","ship.204":"Chasseur léger","ship.205":"Chasseur lourd","ship.206":"Croiseur","ship.207":"Vaisseau de bataille","ship.208":"Vaisseau de colonisation","ship.209":"Recycleur","ship.210":"Sonde d'espionnage","ship.211":"Bombardier","ship.212":"Satellite solaire","ship.213":"Destructeur","ship.214":"Étoile de la mort","ship.215":"Traqueur","ship.217":"Foreuse","ship.218":"Faucheur","ship.219":"Éclaireur","ship.unknown":"Vaisseau {id}","maint.import.notJson":"Fichier invalide : ce n'est pas un fichier JSON.","maint.import.notConfigExport":"Fichier invalide : ce n'est pas un export de paramètres EasyPTRE.","maint.import.noUniverse":"Fichier invalide : aucun paramètre d'univers trouvé.","http.error.invalidResponse":"Réponse PTRE invalide (HTTP {status})","http.error.unreachable":"PTRE injoignable","http.error.timeout":"Délai dépassé","http.error.requestFailed":"Échec de la requête PTRE : {reason}","orion.transporters.title":"EasyPTRE : transporteurs nécessaires pour la plus grosse vague ({wave})","orion.transporters.waveCargo":"Fret de la vague : {cargo}","orion.transporters.ship":"{ship} : {amount} ({cargo} chacun)","orion.button.label":"EasyPTRE : infos de l'anomalie","orion.danger.danger":"danger","orion.danger.warning":"attention","orion.danger.safe":"sûr","orion.helper.disableInfo":"EasyPTRE Orion Helper : désactivable<br>dans les paramètres EasyPTRE (Activer Orion Helper).","orion.badge.premium":"Objet premium","orion.badge.premiumTooltip":"EasyPTRE : objet premium dans les récompenses possibles","orion.badge.lithium":"Lithium","orion.badge.lithiumTooltip":"EasyPTRE : Lithium dans les récompenses possibles","orion.badge.lithiumReward":"Récompense en Lithium : {amount}","orion.badge.randomShips":"Vaisseaux aléatoires","orion.badge.randomShipsTooltip":"EasyPTRE : vaisseaux aléatoires dans les récompenses possibles : {ships}<br>Types inconnus : non comptés dans le MSU/Li","orion.badge.msuLi":"{ratio} MSU/Li","orion.badge.msuLiHours":"{ratio} MSU/Li ({hours} h)","orion.msu.msu":"MSU : {msu}","orion.msu.cost":"Coût en Lithium : {cost}","orion.msu.costHours":"Coût en Lithium : {cost} ({hours} h de production : {prod}/h)","orion.msu.randomShips":"Vaisseaux aléatoires : non comptés","orion.msu.target":"Objectif : {target} MSU/Li (paramètres EasyPTRE)","orion.sort.msuLi":"Trier par MSU/Li","orion.sort.msu":"Trier par MSU","orion.sort.deliveryFirst":"Missions de livraison en premier","orion.popup.title":"EasyPTRE Orion Box","orion.popup.close":"Fermer","orion.popup.anomaly":"Anomalie [{coords}]","orion.popup.footer":"Survolez l'icône PTRE d'une anomalie pour un aperçu. Cliquez dessus pour épingler ce pop-up (ou remplacer celui épinglé).","simulator.box.show":"Afficher EasyPTRE Simulator Helper","simulator.box.minimize":"Réduire","simulator.step.load":"Chargez votre flotte : bouton de rechargement à côté de votre planète (côté attaquant)","simulator.step.loadedShips":"Vaisseaux : {amount}","simulator.noShipType":"Aucun de ces types de vaisseaux dans votre flotte","simulator.step.select":"Choisissez le type de vaisseau et la quantité","simulator.step.save":"Sauvegardez","simulator.step.simulate":"Simulez jusqu'à n'avoir aucune perte","init.missingTeamKey":"Pas de Team Key PTRE : ajoutez-la dans les paramètres EasyPTRE","init.lastEasyPTREUpdate":"Dernière mise à jour EasyPTRE : {date}","init.simulator.researchDetected":"Vos recherches ont été détectées par EasyPTRE et seront envoyées au simulateur","init.simulator.fleetPageLink":"page Flotte du jeu","init.simulator.noLifeformData":"EasyPTRE est installé, mais aucune donnée de formes de vie n'est enregistrée pour <b>{universe}</b>.","init.simulator.visitFleetPage":"Ouvrez votre {link} dans cet univers pour pré-remplir le simulateur avec vos recherches.","lists.phalanx.updated":"Phalange mise à jour","lists.player.removed":"{player} retiré de la liste {list}","lists.player.notInList":"Le joueur n'est pas dans la liste {list}","lists.player.listFull":"La liste de cibles {list} est pleine : retirez d'abord une cible","lists.player.added":"Joueur ajouté à la liste {list}","lists.player.alreadyInList":"Le joueur est déjà dans la liste {list}","lists.privateStatus.shareable":"partageable (synchroniser pour partager)","lists.privateStatus.private":"privée","lists.agr.targetsAdded":"Cibles ajoutées à la liste AGR : {count}","tools.link.otherMoonFacilities":"Ouvrir les installations d'une autre lune","tools.time.now":"maintenant","tools.time.minAgo":"il y a {count} min","tools.time.hoursAgo":"il y a {count} h","tools.time.daysAgo":"il y a {days} j","tools.time.inSec":"dans {count} s","notif.toast.title":"PTRE :","notif.toast.close":"Fermer","notif.galaxy.message":"PTRE : {message}","notif.error.invalidTeamKey":"Format de Team Key invalide (TM-XXXX-XXXX-XXXX-XXXX) : corrigez-la dans les paramètres EasyPTRE.","notif.menu.errorTooltip":"<span class=\"ptreError\">Erreur EasyPTRE :</span> {error}<br>Cliquez pour les détails.","notif.menu.updateTooltip":"Nouvelle version EasyPTRE {version} disponible.<br>Cliquez sur l'icône PTRE pour la mettre à jour.","notif.menu.error":"ERREUR","notif.menu.update":"MAJ DISPO","web.techs.noClass":"Aucune classe","web.techs.classCollector":"Collecteur","web.techs.classGeneral":"Général","web.techs.classDiscoverer":"Explorateur","web.techs.noAllianceClass":"Aucune classe d'alliance","web.techs.allianceClassWarriors":"Guerriers","web.techs.allianceClassTraders":"Marchands","web.techs.allianceClassResearchers":"Chercheurs","web.techs.classTitle":"Classe","web.techs.classes":"{playerClass} &nbsp;|&nbsp; Alliance : {allianceClass}","web.techs.researchTitle":"Recherches","web.techs.shipBonusesTitle":"Bonus des vaisseaux","web.techs.ships":"Vaisseaux","web.techs.speed":"Vitesse","web.techs.armor":"Coque","web.techs.shield":"Bouclier","web.techs.weapon":"Armes","web.techs.cargo":"Fret","web.techs.fuel":"Carburant","sync.galaxy.pushFailed":"Échec de l'envoi de la galaxie ({reason})","sync.activities.pushFailed":"Échec de l'envoi des activités ({reason})","sync.player.title":"Joueur {player}","sync.fleet.title":"Meilleure flotte connue","sync.fleet.summary":"Joueur : {player} | Points flotte : <b>{points}</b> | <a href=\"{profileUrl}\" target=\"_blank\">Profil PTRE</a> | <a href=\"{reportUrl}\" target=\"_blank\">Meilleur RE</a>","sync.fleet.ship":"Vaisseau","sync.fleet.count":"Nombre","sync.note.loading":"Chargement de la note...","sync.note.saving":"Enregistrement de la note...","sync.events.loading":"Chargement des évènements...","sync.ranks.loading":"Chargement des classements...","sync.ranks.midnight":"à minuit","sync.ranks.points":"{points} pts","sync.ranks.date":"Date","sync.ranks.pointsHeader":"Points","sync.ranks.diff":"Écart","sync.ranks.rank":"Rang","sync.loadingCoords":"Chargement des infos pour {coords}...","sync.buddies.outdated":"<span class=\"ptreWarning\">La liste d'amis est peut-être obsolète :</span> <a href=\"{url}\">ouvrez la page des amis pour la mettre à jour</a>","sync.buddies.empty":"<span class=\"ptreWarning\">La liste d'amis est vide :</span> <a href=\"{url}\">ouvrez la page des amis pour les ajouter à cette vue</a>","sync.buddies.disabled":"Les amis ne sont pas utilisés : vous pouvez les activer dans les paramètres EasyPTRE","sync.targets.privateNotSent":"(cibles privées non envoyées : {count})","sync.phalanx.updated":"Phalanges mises à jour. Lunes : {count} (min : {min} | max : {max})","sync.phalanx.fetchFailed":"Échec de la récupération des infos du compte","sync.phalanx.notFound":"Aucune phalange trouvée dans les infos du compte","core.galaxy.actionsTitle":"Actions PTRE","core.update.cantReadVersion":"Impossible de lire la dernière version","core.update.newVersion":"Nouvelle version {version} disponible : <a href=\"{url}\" target=\"_blank\">mettez à jour EasyPTRE</a>.","core.update.newVersionToast":"Nouvelle version d'EasyPTRE disponible : pensez à la mettre à jour.","core.update.upToDate":"EasyPTRE est à jour","core.update.httpError":"Erreur {status} ({statusText})","core.liveUpdate.available":"Nouvelles données de l'équipe disponibles","core.sync.skipped":"Global Sync ignorée (délai de {seconds} s)","page.toolbar.sentByEasyPTRE":"Envoyé par EasyPTRE","page.toolbar.sentByOGLOGI":"Envoyé par OGL/OGI","page.toolbar.friendsPhalanx":"FRIENDS & PHALANX","page.toolbar.galaxyEvents":"GALAXY EVENTS","page.toolbar.fightEvents":"FIGHT EVENTS","page.toolbar.pushStatus":"Activités : {activities} | Galaxy Events : {events}","page.toolbar.targets":"Cibles : {count}","page.toolbar.legend":"Légende du pop-up","page.toolbar.legendHot":"Cible Hot","page.toolbar.legendEvent":"Galaxy Event","page.toolbar.legendDnp":"Ne pas sonder (DNP)","page.toolbar.legendNothing":"Rien","page.toolbar.footer":"Galaxy Pop-up : {popup} | Beta Mode : {beta} | Miner Mode : {miner} | Outils détectés : {tools}","page.messages.sendToPTRE":"Envoyer à PTRE","page.messages.counterSpySent":"Contre-espionnage envoyé à PTRE","page.messages.counterSpyAlreadySent":"Contre-espionnage déjà envoyé à PTRE","page.galaxyBox.title":"EasyPTRE Galaxy Box","page.galaxyBox.close":"Fermer","page.galaxyBox.itsYou":"C'est vous, mais vous le saviez déjà, non ?","page.galaxyBox.positionChanged":"Cette position a changé récemment !","page.galaxyBox.dnp":"Ne pas sonder {player} pendant {minutes} min","page.galaxyBox.hot":"{player} espionné récemment et partagé avec PTRE","page.galaxyBox.info":"Informations","page.galaxyBox.profile":"Profil PTRE","page.galaxyBox.activityTable":"Table d'activité","page.galaxyBox.newEvents":"Nouveaux évènements de la galaxie","page.galaxyBox.actions":"Actions","page.galaxyBox.fleet":"FLOTTE","page.galaxyBox.addToList":"AJOUTER À LA LISTE","page.galaxyBox.removeFromList":"RETIRER DE LA LISTE","page.galaxyBox.syncTargets":"SYNCHRO CIBLES","page.galaxyBox.dnpButton":"DNP","page.galaxyBox.dnpButtonMore":"DNP (+)","page.galaxyBox.notes":"Notes (partagées avec votre équipe PTRE)","page.galaxyBox.saveNote":"ENREGISTRER","page.galaxyBox.ranks":"Points et classements, derniers jours","page.galaxyBox.ranksDelay":"Les classements sont chargés après 2 secondes...","page.galaxyBox.deepSpace":"Espace lointain","page.galaxyBox.nothingHere":"Rien ici...","nav.overview":"Vue d'ensemble","nav.settings":"Paramètres","nav.galaxyEvents":"Galaxy Events","nav.fightEvents":"Fight Events","nav.friendsPhalanx":"Friends & Phalanx","nav.sharedData":"Shared Data","nav.ptreTargets":"PTRE Targets","nav.agrTargets":"AGR Targets","nav.sharedNotes":"Shared Notes","nav.help":"Aide","nav.toolsCompat":"Tools Compat","nav.changelog":"Nouveautés","nav.updates":"Mises à jour","menu.header.dragTitle":"Glisser pour déplacer, double-clic pour réinitialiser la position","menu.header.previous":"Retour","menu.header.previousTitle":"Vue précédente","menu.header.refresh":"Actualiser","menu.header.refreshTitle":"Actualiser la vue","menu.header.close":"Fermer","menu.header.closeTitle":"Fermer (Échap)","menu.footer.website":"Site PTRE","menu.footer.donate":"Faire un don","overview.title":"EasyPTRE - Vue d'ensemble","overview.team.title":"Équipe","overview.team.name":"Nom de l'équipe :","overview.team.nameDesc":"<a href=\"{url}\" target=\"_blank\">Gérer votre équipe sur PTRE</a>","overview.team.phalanx":"Phalanges :","overview.team.phalanxDesc":"Dernière mise à jour : {date}","overview.team.hot":"Cibles Hot :","overview.team.hotDesc":"RE récents","overview.team.galaxyEvents":"Galaxy Events :","overview.team.galaxyEventsDesc":"Changements détectés par votre équipe, pas encore dans l'API publique","overview.team.dnp":"Liste Ne pas sonder (DNP) :","overview.team.dnpDesc":"Ajoutés depuis la galaxie","overview.syncButton":"SYNCHRONISER","overview.syncing":"SYNCHRO...","overview.sync.title":"Synchronisation","overview.sync.global":"Dernière Global Sync :","overview.sync.globalDesc":"Toutes les données (phalanges, cibles, données de l'équipe), dans les deux sens","overview.sync.teamData":"Dernière synchro des données de l'équipe :","overview.sync.teamDataDesc":"RE Hot, liste Ne pas sonder, évènements de la galaxie (page galaxie, Live Update, Global Sync)","overview.sync.lifeforms":"Recherches formes de vie :","overview.sync.lifeformsDesc":"Mises à jour depuis la <a href=\"{fleetUrl}\">page Flotte</a>, synchronisées avec <a href=\"{ptreUrl}\" target=\"_blank\">PTRE</a>","overview.tools.title":"Outils","overview.tools.detected":"Outils détectés :","overview.tools.detectedDesc":"Autres outils actifs","overview.error":"<span class=\"ptreBold\">ERREUR :</span> {error}","overview.errorDesc":"Effacée à la prochaine synchro réussie ou au changement de Team Key.","settings.teamKey.format":"Format : TM-XXXX-XXXX-XXXX-XXXX","settings.teamKey.missing":"Ajoutez votre Team Key PTRE","settings.teamKey.invalid":"Team Key PTRE invalide","settings.teamKey.teamName":"Nom de l'équipe :","settings.title":"EasyPTRE - Paramètres","settings.label":"{label} :","settings.autoSave":"Enregistrés automatiquement (certains s'appliquent au prochain chargement de page)","settings.recommendedOn":"Recommandé : activé.","settings.recommendedOff":"Recommandé : désactivé.","settings.language.title":"Langue","settings.language.label":"Langue :","settings.language.desc":"Auto : langue d'OGame. Les textes de debug restent en anglais. Les pages du jeu sont traduites au prochain chargement.","settings.language.auto":"Auto ({language})","settings.team.title":"Équipe","settings.teamKey.wrongFormat":"Format de Team Key incorrect : non enregistrée","settings.features.title":"Fonctionnalités","settings.features.buddiesDesc":"Jamais partagée ni stockée par PTRE. <a href=\"{url}\">Mettre à jour</a>.<br>(Dernière mise à jour : {date})","settings.features.galaxyPopupDesc":"Ajoute une icône PTRE à côté des joueurs dans la galaxie.","settings.features.galaxyPopupMinerMode":"Désactivez le Miner Mode pour l'activer.","settings.features.toggleEventsDesc":"Fonctionne bien avec l'option OGame « Toujours afficher les évènements » sur « Masquer ».","settings.features.simulatorHelperDesc":"Simulateur de combat : ne garder qu'un type de vaisseau de votre flotte chargée, avec la quantité choisie (par exemple pour les vagues d'anomalies Orion).","settings.orion.title":"Orion","settings.orion.militaryTopDesc":"Afficher les joueurs du top militaire X de l'univers ({range}).","settings.orion.systemRangeDesc":"... situés à moins de Y systèmes de l'anomalie ({range}).","settings.orion.helperDesc":"Badges MSU par Lithium dans le scanner, transporteurs nécessaires pour les missions de livraison.","settings.orion.msuTargetDesc":"Couleurs des badges MSU par Lithium ({range}) : {above}, {near}, {below}.","settings.orion.msuAbove":"au-dessus de l'objectif","settings.orion.msuNear":"au-dessus de 75 % de l'objectif","settings.orion.msuBelow":"en dessous","settings.orion.msuNeedsHelper":"Activez Orion Helper pour l'utiliser.","settings.advanced.title":"Avancé","settings.advanced.betaDesc":"Aucune fonctionnalité Beta pour le moment. Précédente : Galaxy Pop-up (janv. 2026).","settings.advanced.debugDesc":"Affiche des informations de debug dans la console.","settings.advanced.minerModeDesc":"Moins d'améliorations de l'interface, mais vous aidez toujours votre équipe.<br>Désactive les fonctionnalités actives (Galaxy Toolbar, Galaxy Pop-up).","config.teamKey":"Team Key PTRE","config.improveAGRSpyTable":"Améliorer le tableau d'espionnage AGR","config.addBuddiesToFriendsAndPhalanx":"Ajouter les amis à Friends & Phalanx","config.enableGalaxyPopup":"Activer le Galaxy Pop-up","config.toggleEventsOverview":"Bouton évènements sur la Vue d'ensemble","config.enableSimulatorHelper":"Activer Simulator Helper","config.orionMilitaryTop":"Anomalies Orion - Top militaire","config.orionSystemRange":"Anomalies Orion - Portée en systèmes","config.enableOrionHelper":"Activer Orion Helper","config.orionMsuTarget":"Orion Helper - Objectif MSU/Li","config.enableBetaMode":"Activer le Beta Mode","config.enableConsoleDebug":"Activer le Debug Mode","config.enableMinerMode":"Activer le Miner Mode","help.title":"Aide","help.purposeTitle":"EasyPTRE","help.purpose":"EasyPTRE partage les rapports d'espionnage, les activités et les évènements de la galaxie avec votre équipe PTRE, seul ou avec AGR, OGLight ou Infinity. Chaque fonctionnalité est décrite dans le guide du site PTRE.","help.guideButton":"GUIDE EASYPTRE","help.teamKeyTitle":"Team Key","help.teamKey":"Créez votre équipe sur <a href=\"{url}\" target=\"_blank\">PTRE</a> (ou demandez sa Team Key à vos coéquipiers : TM-XXXX-XXXX-XXXX-XXXX), puis collez-la dans les Paramètres.","help.moreTitle":"Besoin d'aide ?","help.more":"Posez vos questions sur <a href=\"{url}\" target=\"_blank\">Discord</a>.","changelog.title":"Nouveautés","changelog.lastVersions":"Dernières versions (en anglais) :","changelog.fullLink":"Changelog complet sur GitHub","updates.title":"EasyPTRE - Mises à jour","updates.check.title":"Vérifier les mises à jour","updates.check.lastCheck":"Dernière vérification : {date}","updates.check.button":"VÉRIFIER","updates.check.checking":"Vérification...","updates.auto.title":"Mises à jour automatiques","updates.auto.text":"Tampermonkey met à jour EasyPTRE automatiquement, mais cela peut prendre un peu de temps.","updates.manual.title":"Mise à jour manuelle","updates.manual.intro":"Pour mettre à jour maintenant :","updates.manual.step1":"Cliquez sur l'icône Tampermonkey en haut à droite de votre navigateur","updates.manual.step2":"Cliquez sur « Tableau de bord »","updates.manual.step3":"Ouvrez l'onglet des scripts installés","updates.manual.step4":"Cochez la case « EasyPTRE »","updates.manual.step5":"Dans le menu des actions, choisissez de déclencher la mise à jour","updates.manual.step6":"Validez","updates.manual.step7":"Si Tampermonkey propose d'écraser le script, acceptez","compat.title":"Compatibilité des outils","compat.oglOgi":"OGLight ou Infinity est activé : certaines fonctionnalités d'EasyPTRE sont désactivées pour laisser la priorité à OGL / OGI. Ajoutez aussi votre Team Key PTRE dans OGL / OGI.","compat.oglOgiStill":"EasyPTRE gère toujours :","compat.oglOgiTask1":"Les infos du Galaxy Event Explorer (page galaxie)","compat.oglOgiTask2":"La synchro des recherches formes de vie / combat (pour les RE PTRE)","compat.oglOgiTask3":"Le partage des phalanges (page galaxie et Discord)","compat.agr":"AGR est activé : vos listes de cibles AGR peuvent être synchronisées avec PTRE.","compat.none":"Aucun autre outil détecté (AGR / OGLight / Infinity) : toutes les fonctionnalités d'EasyPTRE sont activées.","targets.manageLink":"<a href=\"{url}\" target=\"_blank\">Gérer la liste sur le site PTRE</a>","targets.reloadButton":"RECHARGER","targets.syncButton":"SYNCHRO CIBLES","targets.fleetButton":"FLOTTE","targets.profileLink":"Profil","targets.header.player":"Joueur","targets.header.type":"Type","targets.header.fleet":"Flotte","targets.header.profile":"Profil PTRE","targets.header.private":"Garder privée","targets.header.remove":"Retirer","targets.privateStatusChanged":"La cible est maintenant {status}","targets.agr.title":"Liste de cibles AGR","targets.agr.disabled":"AGR n'est pas activé.","targets.agr.desc":"Basée sur vos listes AGR (cibles : {count})","targets.agr.empty":"Aucune cible AGR.","targets.ptre.title":"Liste de cibles de l'équipe PTRE","targets.ptre.desc":"Partagée avec votre équipe (cibles : {targets}, <span class=\"ptreSuccess\">HOT</span> espionnées récemment par votre équipe : {hot})","targets.ptre.empty":"Aucune cible PTRE : synchronisez les cibles pour récupérer la liste de votre équipe.","targets.ptre.hot":"HOT","targets.ptre.hotTitle":"Espionnée récemment et partagée avec PTRE par votre équipe","targets.ptre.target":"Cible","data.title":"Données synchronisées","data.player":"Joueur","data.phalanx.title":"Phalanges","data.phalanx.coords":"Coords","data.phalanx.level":"Niveau","data.phalanx.none":"Aucune phalange","data.phalanx.total":"Total : {count}","data.phalanx.empty":"Niveau inconnu : {count}","data.phalanx.updateButton":"METTRE À JOUR","data.hot.title":"Cibles Hot","data.hot.desc":"Joueurs espionnés récemment","data.dnp.title":"Ne pas sonder (DNP)","data.dnp.duration":"Durée","data.dnp.minutes":"{minutes} min","data.dnp.desc":"Ne sondez pas ces joueurs","data.dnp.liveUpdate":"Nécessite le Live Update","data.events.title":"Évènements récents de la galaxie","data.events.count":"Nombre de Galaxy Events :","data.events.desc":"Affichés dans la <span class=\"ptreSuccess\">barre PTRE</span><br>de la <a href=\"{url}\">page galaxie</a>"},"pt":{"language.name":"Português (Brasil)","common.loading":"Carregando...","common.yes":"Sim","common.no":"Não","common.never":"Nunca","common.none":"Nenhuma","ship.202":"Cargueiro Pequeno","ship.203":"Cargueiro Grande","ship.204":"Caça Ligeiro","ship.205":"Caça Pesado","ship.206":"Cruzador","ship.207":"Nave de Batalha","ship.208":"Nave de Colonização","ship.209":"Reciclador","ship.210":"Sonda de Espionagem","ship.211":"Bombardeiro","ship.212":"Satélite Solar","ship.213":"Destruidor","ship.214":"Estrela da Morte","ship.215":"Interceptador","ship.217":"Rastejador","ship.218":"Ceifeira","ship.219":"Explorador","ship.unknown":"Nave {id}","maint.import.notJson":"Arquivo inválido: não é um arquivo JSON.","maint.import.notConfigExport":"Arquivo inválido: não é uma exportação de configurações do EasyPTRE.","maint.import.noUniverse":"Arquivo inválido: nenhuma configuração de universo encontrada.","http.error.invalidResponse":"Resposta inválida do PTRE (HTTP {status})","http.error.unreachable":"Não foi possível conectar ao PTRE","http.error.timeout":"Tempo esgotado","http.error.requestFailed":"Falha na requisição ao PTRE: {reason}","orion.transporters.title":"EasyPTRE: transportadores necessários para a maior onda ({wave})","orion.transporters.waveCargo":"Carga da onda: {cargo}","orion.transporters.ship":"{ship}: {amount} ({cargo} cada)","orion.button.label":"EasyPTRE: informações da anomalia","orion.danger.danger":"perigo","orion.danger.warning":"atenção","orion.danger.safe":"seguro","orion.helper.disableInfo":"Assistente de Órion do EasyPTRE: pode ser desativado<br>nas configurações do EasyPTRE (Ativar o Assistente de Órion).","orion.badge.premium":"Item premium","orion.badge.premiumTooltip":"EasyPTRE: item premium entre as recompensas possíveis","orion.badge.lithium":"Lítio","orion.badge.lithiumTooltip":"EasyPTRE: lítio entre as recompensas possíveis","orion.badge.lithiumReward":"Recompensa em lítio: {amount}","orion.badge.randomShips":"Naves aleatórias","orion.badge.randomShipsTooltip":"EasyPTRE: naves aleatórias entre as recompensas possíveis: {ships}<br>Tipos desconhecidos: não entram no MSU/Li","orion.badge.msuLi":"{ratio} MSU/Li","orion.badge.msuLiHours":"{ratio} MSU/Li ({hours}h)","orion.msu.msu":"MSU: {msu}","orion.msu.cost":"Custo em lítio: {cost}","orion.msu.costHours":"Custo em lítio: {cost} ({hours}h de produção: {prod}/h)","orion.msu.randomShips":"Naves aleatórias: não contadas","orion.msu.target":"Meta: {target} MSU/Li (configurações do EasyPTRE)","orion.sort.msuLi":"Ordenar por MSU/Li","orion.sort.msu":"Ordenar por MSU","orion.sort.deliveryFirst":"Missões de entrega primeiro","orion.popup.title":"Caixa de Órion EasyPTRE","orion.popup.close":"Fechar","orion.popup.anomaly":"Anomalia [{coords}]","orion.popup.footer":"Passe o mouse sobre o ícone do PTRE de uma anomalia para ver as informações. Clique nele para fixar este pop-up (ou substituir o fixado).","simulator.box.show":"Mostrar o Assistente do Simulador do EasyPTRE","simulator.box.minimize":"Minimizar","simulator.step.load":"Carregue sua frota: botão de recarregar ao lado do seu planeta (lado do Atacante)","simulator.step.loadedShips":"Naves: {amount}","simulator.noShipType":"Nenhum desses tipos de nave na sua frota","simulator.step.select":"Escolha o tipo de nave e a quantidade","simulator.step.save":"Salve","simulator.step.simulate":"Simule até não haver perdas","init.missingTeamKey":"Sem Team Key do PTRE: adicione-a nas configurações do EasyPTRE","init.lastEasyPTREUpdate":"Última atualização do EasyPTRE: {date}","init.simulator.researchDetected":"Suas pesquisas foram detectadas pelo EasyPTRE e serão enviadas ao simulador","init.simulator.fleetPageLink":"página de Frota no jogo","init.simulator.noLifeformData":"O EasyPTRE está instalado, mas não há dados de formas de vida salvos para <b>{universe}</b>.","init.simulator.visitFleetPage":"Abra a {link} deste universo para preencher o simulador com suas pesquisas.","lists.phalanx.updated":"Phalanx atualizada","lists.player.removed":"Jogador {player} removido da lista {list}","lists.player.notInList":"O jogador não faz parte da lista {list}","lists.player.listFull":"A lista de alvos {list} está cheia: remova um alvo primeiro","lists.player.added":"Jogador adicionado à lista {list}","lists.player.alreadyInList":"O jogador já está na lista {list}","lists.privateStatus.shareable":"compartilhável (sincronize para compartilhar)","lists.privateStatus.private":"privado","lists.agr.targetsAdded":"Alvos adicionados à lista AGR: {count}","tools.link.otherMoonFacilities":"Ver as instalações de outra lua","tools.time.now":"agora","tools.time.minAgo":"há {count} min","tools.time.hoursAgo":"há {count} h","tools.time.daysAgo":"há {days} d","tools.time.inSec":"em {count} s","notif.toast.title":"PTRE:","notif.toast.close":"Fechar","notif.galaxy.message":"PTRE: {message}","notif.error.invalidTeamKey":"Formato de Team Key inválido (TM-XXXX-XXXX-XXXX-XXXX): corrija-a nas configurações do EasyPTRE.","notif.menu.errorTooltip":"<span class=\"ptreError\">Erro do EasyPTRE:</span> {error}<br>Clique para ver os detalhes.","notif.menu.updateTooltip":"Nova versão {version} do EasyPTRE disponível.<br>Clique no ícone PTRE para atualizar.","notif.menu.error":"ERRO","notif.menu.update":"ATUALIZE","web.techs.noClass":"Sem classe","web.techs.classCollector":"Coletor","web.techs.classGeneral":"General","web.techs.classDiscoverer":"Descobridor","web.techs.noAllianceClass":"Sem classe de aliança","web.techs.allianceClassWarriors":"Guerreiros","web.techs.allianceClassTraders":"Comerciantes","web.techs.allianceClassResearchers":"Pesquisadores","web.techs.classTitle":"Classe","web.techs.classes":"{playerClass} &nbsp;|&nbsp; Aliança: {allianceClass}","web.techs.researchTitle":"Pesquisas","web.techs.shipBonusesTitle":"Bônus de naves","web.techs.ships":"Naves","web.techs.speed":"Velocidade","web.techs.armor":"Blindagem","web.techs.shield":"Escudo","web.techs.weapon":"Armas","web.techs.cargo":"Carga","web.techs.fuel":"Combustível","sync.galaxy.pushFailed":"Falha no envio da galáxia ({reason})","sync.activities.pushFailed":"Falha no envio das atividades ({reason})","sync.player.title":"Jogador {player}","sync.fleet.title":"Melhor frota conhecida","sync.fleet.summary":"Jogador: {player} | Pontos de frota: <b>{points}</b> | <a href=\"{profileUrl}\" target=\"_blank\">Perfil PTRE</a> | <a href=\"{reportUrl}\" target=\"_blank\">Melhor relatório de espionagem</a>","sync.fleet.ship":"Nave","sync.fleet.count":"Qtd.","sync.note.loading":"Carregando nota...","sync.note.saving":"Salvando nota...","sync.events.loading":"Carregando eventos...","sync.ranks.loading":"Carregando ranking...","sync.ranks.midnight":"à meia-noite","sync.ranks.points":"{points} pts","sync.ranks.date":"Data","sync.ranks.pointsHeader":"Pontos","sync.ranks.diff":"Diferença","sync.ranks.rank":"Ranking","sync.loadingCoords":"Carregando informações de {coords}...","sync.buddies.outdated":"<span class=\"ptreWarning\">A lista de amigos pode estar desatualizada:</span> <a href=\"{url}\">abra a página de amigos para atualizá-la</a>","sync.buddies.empty":"<span class=\"ptreWarning\">A lista de amigos está vazia:</span> <a href=\"{url}\">abra a página de amigos para adicioná-los a esta visão</a>","sync.buddies.disabled":"Os amigos não são usados: você pode ativá-los nas configurações do EasyPTRE","sync.targets.privateNotSent":"(alvos privados não enviados: {count})","sync.phalanx.updated":"Phalanx atualizadas. Luas: {count} (mín: {min} | máx: {max})","sync.phalanx.fetchFailed":"Falha ao obter as informações da conta","sync.phalanx.notFound":"Nenhuma phalanx encontrada nas informações da conta","core.galaxy.actionsTitle":"Opções do PTRE","core.update.cantReadVersion":"Não foi possível ler a última versão","core.update.newVersion":"Nova versão {version} disponível: <a href=\"{url}\" target=\"_blank\">atualize o EasyPTRE</a>.","core.update.newVersionToast":"Nova versão do EasyPTRE disponível. Atualize o script.","core.update.upToDate":"O EasyPTRE está atualizado","core.update.httpError":"Erro {status} ({statusText})","core.liveUpdate.available":"Novos dados do Time disponíveis","core.sync.skipped":"Sincronização global ignorada (espera de {seconds} s)","page.toolbar.sentByEasyPTRE":"Enviado pelo EasyPTRE","page.toolbar.sentByOGLOGI":"Enviado pelo OGL/OGI","page.toolbar.friendsPhalanx":"AMIGOS E PHALANX","page.toolbar.galaxyEvents":"EVENTOS DE GALÁXIA","page.toolbar.fightEvents":"EVENTOS DE COMBATE","page.toolbar.pushStatus":"Atividades: {activities} | Eventos de Galáxia: {events}","page.toolbar.targets":"Alvos: {count}","page.toolbar.legend":"Legenda do pop-up","page.toolbar.legendHot":"Alvo quente","page.toolbar.legendEvent":"Evento de Galáxia","page.toolbar.legendDnp":"Não Espionar","page.toolbar.legendNothing":"Nada","page.toolbar.footer":"Pop-up de Galáxia: {popup} | Modo Beta: {beta} | Modo Mineiro: {miner} | Ferramentas detectadas: {tools}","page.messages.sendToPTRE":"Enviar ao PTRE","page.messages.counterSpySent":"Contraespionagem enviada ao PTRE","page.messages.counterSpyAlreadySent":"Contraespionagem já enviada ao PTRE","page.galaxyBox.title":"Caixa de Galáxia EasyPTRE","page.galaxyBox.close":"Fechar","page.galaxyBox.itsYou":"Este é você, mas isso você já sabia, certo?","page.galaxyBox.positionChanged":"Esta posição mudou recentemente!","page.galaxyBox.dnp":"Não espionar {player} por {minutes} min","page.galaxyBox.hot":"{player} foi espionado recentemente e compartilhado no PTRE","page.galaxyBox.info":"Informações","page.galaxyBox.profile":"Perfil PTRE","page.galaxyBox.activityTable":"Tabela de Atividade","page.galaxyBox.newEvents":"Novos Eventos de Galáxia","page.galaxyBox.actions":"Ações","page.galaxyBox.fleet":"FROTA","page.galaxyBox.addToList":"ADICIONAR À LISTA","page.galaxyBox.removeFromList":"REMOVER DA LISTA","page.galaxyBox.syncTargets":"SINCRONIZAR ALVOS","page.galaxyBox.dnpButton":"NÃO ESPIONAR","page.galaxyBox.dnpButtonMore":"NÃO ESPIONAR (+)","page.galaxyBox.notes":"Notas (compartilhadas com o seu Time PTRE)","page.galaxyBox.saveNote":"SALVAR NOTA","page.galaxyBox.ranks":"Pontos e Ranking, últimos dias","page.galaxyBox.ranksDelay":"O ranking será carregado após 2 segundos...","page.galaxyBox.deepSpace":"Espaço profundo","page.galaxyBox.nothingHere":"Nada aqui...","nav.overview":"Visão Geral","nav.settings":"Configurações","nav.galaxyEvents":"Eventos Galáxia","nav.fightEvents":"Eventos Combate","nav.friendsPhalanx":"Amigos e Phalanx","nav.sharedData":"Dados Compart.","nav.ptreTargets":"Alvos PTRE","nav.agrTargets":"Alvos AGR","nav.sharedNotes":"Notas Compart.","nav.help":"Ajuda","nav.toolsCompat":"Compatibilidade","nav.changelog":"Novidades","nav.updates":"Atualizações","menu.header.dragTitle":"Arraste para mover, duplo-clique para reposicionar","menu.header.previous":"Voltar","menu.header.previousTitle":"Tela anterior","menu.header.refresh":"Atualizar","menu.header.refreshTitle":"Atualizar a tela","menu.header.close":"Fechar","menu.header.closeTitle":"Fechar (Esc)","menu.footer.website":"Site do PTRE","menu.footer.donate":"Doar","overview.title":"Visão Geral do EasyPTRE","overview.team.title":"Time","overview.team.name":"Nome do Time:","overview.team.nameDesc":"<a href=\"{url}\" target=\"_blank\">Gerenciar o Time no PTRE</a>","overview.team.phalanx":"Phalanx:","overview.team.phalanxDesc":"Última atualização: {date}","overview.team.hot":"Alvos Quentes:","overview.team.hotDesc":"Relatórios de espionagem recentes","overview.team.galaxyEvents":"Eventos de Galáxia:","overview.team.galaxyEventsDesc":"Mudanças detectadas pelo seu Time que ainda não aparecem na API pública","overview.team.dnp":"Lista Não Espionar:","overview.team.dnpDesc":"Adicionados pela visão de galáxia","overview.syncButton":"SINCRONIZAR DADOS","overview.syncing":"SINCRONIZANDO...","overview.sync.title":"Sincronização","overview.sync.global":"Última sincronização global:","overview.sync.globalDesc":"Todos os dados (phalanx, alvos, dados do Time), nos dois sentidos","overview.sync.teamData":"Última sincronização dos dados do Time:","overview.sync.teamDataDesc":"Relatórios quentes, lista Não Espionar, eventos de galáxia (página da galáxia, atualização ao vivo, sincronização global)","overview.sync.lifeforms":"Pesquisas de Formas de Vida:","overview.sync.lifeformsDesc":"Atualizadas pela <a href=\"{fleetUrl}\">página Frota</a>, sincronizadas com o <a href=\"{ptreUrl}\" target=\"_blank\">PTRE</a>","overview.tools.title":"Ferramentas","overview.tools.detected":"Ferramentas detectadas:","overview.tools.detectedDesc":"Outras ferramentas em execução","overview.error":"<span class=\"ptreBold\">ERRO:</span> {error}","overview.errorDesc":"Removido na próxima sincronização bem-sucedida ou quando a Team Key mudar.","settings.teamKey.format":"Formato: TM-XXXX-XXXX-XXXX-XXXX","settings.teamKey.missing":"Adicione sua Team Key do PTRE","settings.teamKey.invalid":"Team Key do PTRE inválida","settings.teamKey.teamName":"Nome do Time:","settings.title":"Configurações do EasyPTRE","settings.label":"{label}:","settings.autoSave":"As configurações são salvas automaticamente (algumas só valem ao recarregar a página)","settings.recommendedOn":"Recomendado: LIGADO.","settings.recommendedOff":"Recomendado: DESLIGADO.","settings.language.title":"Idioma","settings.language.label":"Idioma:","settings.language.desc":"Auto: idioma do OGame. Textos de depuração ficam em inglês. As páginas do jogo são traduzidas no próximo carregamento.","settings.language.auto":"Auto ({language})","settings.team.title":"Time","settings.teamKey.wrongFormat":"Formato de Team Key inválido: não foi salva","settings.features.title":"Recursos","settings.features.buddiesDesc":"A lista não é compartilhada nem armazenada pelo PTRE. <a href=\"{url}\">Atualizar</a>.<br>(Última atualização: {date})","settings.features.galaxyPopupDesc":"Adiciona um ícone do PTRE ao lado dos jogadores na visão de galáxia.","settings.features.galaxyPopupMinerMode":"Desative o Modo Mineiro para poder ligar esta opção.","settings.features.toggleEventsDesc":"Funciona bem com a opção do OGame \"Sempre mostrar eventos\" definida como \"Ocultar\".","settings.features.simulatorHelperDesc":"Simulador de combate: mantém só um tipo de nave da frota carregada, na quantidade escolhida (ex.: para as ondas das anomalias de Órion).","settings.orion.title":"Órion","settings.orion.militaryTopDesc":"Mostra os jogadores do top militar X do universo ({range}).","settings.orion.systemRangeDesc":"... localizados a até Y sistemas da anomalia ({range}).","settings.orion.helperDesc":"Selo de MSU por lítio nos resultados do scanner e transportadores necessários nas missões de entrega.","settings.orion.msuTargetDesc":"Cores do selo de MSU por lítio ({range}): {above}, {near}, {below}.","settings.orion.msuAbove":"acima da meta","settings.orion.msuNear":"acima de 75% da meta","settings.orion.msuBelow":"abaixo","settings.orion.msuNeedsHelper":"Ative o Assistente de Órion para usar esta opção.","settings.advanced.title":"Avançado","settings.advanced.betaDesc":"Nenhum recurso Beta no momento. O anterior foi: Pop-up de Galáxia (jan/2026).","settings.advanced.debugDesc":"Mostra informações de depuração no console.","settings.advanced.minerModeDesc":"Para quem não quer todas as melhorias de interface, mas ainda deseja ajudar o Time.<br>Desativa os recursos ativos (Barra de Galáxia, Pop-up de Galáxia).","config.teamKey":"Team Key do PTRE","config.improveAGRSpyTable":"Melhorar a tabela de espionagem do AGR","config.addBuddiesToFriendsAndPhalanx":"Incluir amigos no Amigos e Phalanx","config.enableGalaxyPopup":"Ativar o Pop-up de Galáxia","config.toggleEventsOverview":"Alternar eventos na Visão Geral","config.enableSimulatorHelper":"Ativar o Assistente do Simulador","config.orionMilitaryTop":"Anomalias de Órion - Top militar","config.orionSystemRange":"Anomalias de Órion - Alcance em sistemas","config.enableOrionHelper":"Ativar o Assistente de Órion","config.orionMsuTarget":"Assistente de Órion - Meta de MSU/Li","config.enableBetaMode":"Ativar o Modo Beta","config.enableConsoleDebug":"Ativar o Modo de Depuração","config.enableMinerMode":"Ativar o Modo Mineiro","help.title":"Ajuda","help.purposeTitle":"EasyPTRE","help.purpose":"O EasyPTRE compartilha relatórios de espionagem, atividades e eventos de galáxia com o seu Time PTRE, sozinho ou com AGR, OGLight ou Infinity. Cada recurso está descrito no guia do site do PTRE.","help.guideButton":"GUIA DO EASYPTRE","help.teamKeyTitle":"Team Key","help.teamKey":"Crie seu Time no <a href=\"{url}\" target=\"_blank\">PTRE</a> (ou peça a Team Key aos companheiros de time: TM-XXXX-XXXX-XXXX-XXXX) e cole-a nas Configurações.","help.moreTitle":"Precisa de mais ajuda?","help.more":"Você pode tirar dúvidas no <a href=\"{url}\" target=\"_blank\">Discord</a>.","changelog.title":"Novidades","changelog.lastVersions":"Últimas versões (em inglês):","changelog.fullLink":"Changelog completo no GitHub","updates.title":"Atualizações do EasyPTRE","updates.check.title":"Verificar atualizações","updates.check.lastCheck":"Última verificação: {date}","updates.check.button":"VERIFICAR AGORA","updates.check.checking":"Verificando...","updates.auto.title":"Atualizações automáticas","updates.auto.text":"O Tampermonkey deve atualizar o EasyPTRE automaticamente quando houver uma nova versão. Isso pode demorar um pouco para acontecer.","updates.manual.title":"Atualização manual","updates.manual.intro":"Se preferir atualizar manualmente, faça assim:","updates.manual.step1":"Clique no ícone do Tampermonkey no canto superior direito do navegador","updates.manual.step2":"Clique em \"Painel de controle\"","updates.manual.step3":"Abra a aba \"Scripts instalados\"","updates.manual.step4":"Marque a caixa do \"EasyPTRE\"","updates.manual.step5":"No menu \"Escolha uma opção\", selecione \"Forçar atualização\"","updates.manual.step6":"Clique em \"Iniciar\"","updates.manual.step7":"Se o Tampermonkey oferecer \"Sobrescrever\", confirme","compat.title":"Compatibilidade de Ferramentas","compat.oglOgi":"OGLight ou Infinity está ativo: alguns recursos do EasyPTRE ficam desativados para dar prioridade à sua ferramenta preferida, OGL / OGI. Adicione também a sua Team Key do PTRE no OGL / OGI.","compat.oglOgiStill":"O EasyPTRE continua cuidando de algumas tarefas, como:","compat.oglOgiTask1":"Informações do Explorador de Eventos de Galáxia (na visão de galáxia)","compat.oglOgiTask2":"Sincronização das pesquisas de formas de vida e de combate (para os relatórios do PTRE)","compat.oglOgiTask3":"Compartilhamento das informações de phalanx (na galáxia ou no Discord)","compat.agr":"O AGR está ativo. Sua lista de alvos do AGR pode ser sincronizada com o PTRE.","compat.none":"Nenhuma outra ferramenta detectada (AGR / OGLight / Infinity): todos os recursos do EasyPTRE estão ativos.","targets.manageLink":"<a href=\"{url}\" target=\"_blank\">Gerenciar lista no site do PTRE</a>","targets.reloadButton":"RECARREGAR LISTA","targets.syncButton":"SINCRONIZAR ALVOS","targets.fleetButton":"FROTA","targets.profileLink":"Perfil","targets.header.player":"Nome do Jogador","targets.header.type":"Tipo","targets.header.fleet":"Info da Frota","targets.header.profile":"Perfil PTRE","targets.header.private":"Manter Privado","targets.header.remove":"Remover Alvo","targets.privateStatusChanged":"O alvo agora está {status}","targets.agr.title":"Lista de Alvos do AGR","targets.agr.disabled":"O AGR não está ativo.","targets.agr.desc":"Baseada na sua lista do AGR (alvos: {count})","targets.agr.empty":"Nenhum alvo AGR.","targets.ptre.title":"Lista de Alvos do Time PTRE","targets.ptre.desc":"Lista comum com o seu Time (alvos: {targets}, <span class=\"ptreSuccess\">QUENTES</span> espionados recentemente pelo seu Time: {hot})","targets.ptre.empty":"Nenhum alvo PTRE: sincronize os alvos para obter a lista do seu Time.","targets.ptre.hot":"QUENTE","targets.ptre.hotTitle":"Espionado recentemente e compartilhado no PTRE pelo seu Time","targets.ptre.target":"Alvo","data.title":"Dados sincronizados","data.player":"Jogador","data.phalanx.title":"Phalanx","data.phalanx.coords":"Coord.","data.phalanx.level":"Nível","data.phalanx.none":"Nenhuma phalanx","data.phalanx.total":"Total: {count}","data.phalanx.empty":"Nível desconhecido: {count}","data.phalanx.updateButton":"ATUALIZAR","data.hot.title":"Alvos Quentes","data.hot.desc":"Jogadores espionados recentemente","data.dnp.title":"Não Espionar","data.dnp.duration":"Duração","data.dnp.minutes":"{minutes} min","data.dnp.desc":"Não espione estes jogadores","data.dnp.liveUpdate":"Este recurso exige a atualização ao vivo","data.events.title":"Eventos de Galáxia Recentes","data.events.count":"Total de eventos:","data.events.desc":"Você pode ver os eventos na<br><span class=\"ptreSuccess\">barra do PTRE</span> (<a href=\"{url}\">página da galáxia</a>)"}};
+
+// ****************************************
+// I18N
+// Dictionaries: i18n/<lang>.json (en.json is the reference), injected by build.sh as ptreI18nData
+// Every text displayed to the player goes through t(key, params): debug texts (console, Logs, TM Keys) stay in English
+// ****************************************
+
+const ptreLanguageKey = 'ptre-Language'; // Global (per browser): 'auto' or a language code of ptreI18nData
+const ptreDefaultLanguage = 'en';
+// OGame language codes that are not language codes
+const ptreOGameLanguageAliases = {br: 'pt', mx: 'es', ar: 'es', us: 'en'};
+
+// Language of the game ('auto' setting): OGame meta tag, browser language outside of OGame
+function getAutoPTRELanguage() {
+    const meta = document.querySelector('meta[name="ogame-language"]');
+    let code = ((meta && meta.content) || navigator.language || '').toLowerCase().substring(0, 2);
+    code = ptreOGameLanguageAliases[code] || code;
+    return ptreI18nData[code] ? code : ptreDefaultLanguage;
+}
+
+function getPTRELanguageSetting() {
+    const setting = GM_getValue(ptreLanguageKey, 'auto');
+    return (setting === 'auto' || ptreI18nData[setting]) ? setting : 'auto';
+}
+
+function setPTRELanguageSetting(setting) {
+    GM_setValue(ptreLanguageKey, setting);
+    ptreLang = resolvePTRELanguage();
+}
+
+function resolvePTRELanguage() {
+    const setting = getPTRELanguageSetting();
+    return setting === 'auto' ? getAutoPTRELanguage() : setting;
+}
+
+var ptreLang = resolvePTRELanguage();
+
+function getI18nText(key) {
+    const text = ptreI18nData[ptreLang][key];
+    return text !== undefined ? text : ptreI18nData[ptreDefaultLanguage][key];
+}
+
+// Translated text (HTML) of a key, with {name} placeholders replaced by params values (not escaped: escape untrusted values before)
+// No plural forms: write texts where a number does not change any word ("Targets: {count}", "{count} min ago")
+function t(key, params) {
+    let text = getI18nText(key);
+    if (text === undefined) {
+        console.log('[EasyPTRE] Missing translation: ' + key);
+        return key;
+    }
+    if (params) {
+        text = text.replace(/\{(\w+)\}/g, (match, name) => (name in params ? params[name] : match));
+    }
+    return text;
+}
+
+// Translated ship name (ptreShipNames is kept in English for debug logs)
+function getShipName(id) {
+    return ptreShipNames[id] ? t('ship.' + id) : t('ship.unknown', {id: id});
+}
 
 // ****************************************
 // INIT
@@ -80,7 +143,7 @@ const ptreBorderStyleDnpList = "3px solid red"; // For player part of the Do Not
 const ptreShipNames = {202:"Small Cargo",203:"Large Cargo",204:"Light Fighter",205:"Heavy Fighter",206:"Cruiser",207:"Battleship",208:"Colony Ship",209:"Recycler",210:"Espionage Probe",211:"Bomber",212:"Solar Satellite",213:"Destroyer",214:"Deathstar",215:"Battlecruiser",217:"Crawler",218:"Reaper",219:"Pathfinder"};
 const ptreToolName = 'EasyPTRE';
 const ptreID = "ptre-id";
-const ptreMissingTKMessage = "NO PTRE TEAM KEY: Add a Team Key via EasyPTRE settings";
+const ptreMissingTKMessage = t('init.missingTeamKey');
 const ptreTeamKeyRejectedCodes = [21]; // PTRE return codes of a Team Key unknown by PTRE: Team name is removed
 const ptreUpdateUrl = "https://openuserjs.org/scripts/GeGe_GM/EasyPTRE";
 
@@ -274,7 +337,8 @@ var imgSupPlayer = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAMAAA
 var galaxyContentLinkTest = "https:\/\/"+server+"\/game\/index.php?page=ingame&component=galaxy&action=fetchGalaxyContent&ajax=1&asJson=1";
 var urlToScriptMetaInfos = 'https://openuserjs.org/meta/GeGe_GM/EasyPTRE.meta.js';
 var ptreCommonUrlParams = '?tool=' + ptreToolName + '&country=' + country + '&univers=' + universe;
-var ptreEasyPTREUrlParams = ptreCommonUrlParams + '&version=' + GM_info.script.version + '&current_player_id=' + currentPlayerID + '&ptre_id=' + GM_getValue(ptreID, '');
+// ui_lang: language of EasyPTRE texts (not 'lang': PTRE system/lang.php would change the PTRE website language cookie)
+var ptreEasyPTREUrlParams = ptreCommonUrlParams + '&version=' + GM_info.script.version + '&current_player_id=' + currentPlayerID + '&ptre_id=' + GM_getValue(ptreID, '') + '&ui_lang=' + ptreLang;
 // Common endpoints (with OGL / OGI / EasyPTRE)
 var urlPTREImportSR = 'https://ptre.chez.gg/scripts/oglight_import.php?tool=' + ptreToolName;
 var urlPTREPushActivity = 'https://ptre.chez.gg/scripts/oglight_import_player_activity.php' + ptreCommonUrlParams;
@@ -399,7 +463,7 @@ if (modeEasyPTRE == "ptre") {
             if (json != '') {
                 const tab = parsePlayerResearchs(json, "tab");
                 const lastRefreshUnix = getConfig('lastTechnosRefreshUnix');
-                const lastRefreshLabel = '<div>Last EasyPTRE update: ' + getUnixTSLabel(lastRefreshUnix) + '</div>';
+                const lastRefreshLabel = '<div>' + t('init.lastEasyPTREUpdate', {date: getUnixTSLabel(lastRefreshUnix)}) + '</div>';
                 document.getElementById("tech_from_easyptre").innerHTML = lastRefreshLabel + tab;
                 console.log("[EasyPTRE] [LF] Updating lifeforms page");
             } else {
@@ -418,7 +482,7 @@ if (modeEasyPTRE == "ptre") {
             var prefill = parsePlayerResearchs(json, "prefill");
             hrefValue = hrefValue.replace("replaceme", prefill);
             linkElement.setAttribute("href", hrefValue);
-            document.getElementById("simulator_comment").innerHTML = "Your researches has been detected by EasyPTRE and will be sent to the simulator";
+            document.getElementById("simulator_comment").innerHTML = t('init.simulator.researchDetected');
             console.log("[EasyPTRE] [SR] Updating simulator link");
         } else {
             console.log("[EasyPTRE] [SR] No lifeforms data saved");
@@ -444,7 +508,7 @@ if (modeEasyPTRE == "ptre") {
                         continueBtn.href = simUrlBase + '/en?SR_KEY=' + srKey + '#prefill=' + prefill;
                     }
                     if (updateDiv) {
-                        updateDiv.innerHTML = 'Last EasyPTRE update: ' + getUnixTSLabel(getConfig('lastTechnosRefreshUnix'));
+                        updateDiv.innerHTML = t('init.lastEasyPTREUpdate', {date: getUnixTSLabel(getConfig('lastTechnosRefreshUnix'))});
                     }
                     if (techsDiv) {
                         techsDiv.innerHTML = parsePlayerResearchs(techsJSON, 'tab');
@@ -456,9 +520,10 @@ if (modeEasyPTRE == "ptre") {
             } else {
                 if (techsDiv) {
                     var fleetUrl = 'https://s'+universe+'-'+country+'.ogame.gameforge.com/game/index.php?page=ingame&component=fleetdispatch';
+                    const fleetLink = '<a href="'+fleetUrl+'" target="_blank" style="color: var(--clr-primary);">' + t('init.simulator.fleetPageLink') + '</a>';
                     techsDiv.innerHTML = '<div class="ptre-warning">'
-                        + '&#9888; EasyPTRE is installed, but no lifeform data cached for <b>'+country+'-'+universe+'</b>.<br>'
-                        + 'Visit your <a href="'+fleetUrl+'" target="_blank" style="color: var(--clr-primary);">ingame Fleet page</a> for that universe to pre-fill the simulator with your researches.'
+                        + '&#9888; ' + t('init.simulator.noLifeformData', {universe: country+'-'+universe}) + '<br>'
+                        + t('init.simulator.visitFleetPage', {link: fleetLink})
                         + '</div>';
                 }
                 console.log("[EasyPTRE] [SIM] No local techs cached for "+country+"-"+universe);
@@ -1318,8 +1383,8 @@ function improvePageGalaxy() {
         // Add PTRE Toolbar (not if miner mode)
         // Counters (ptreGalaxyActivityCount, ptreGalaxyEventCount, ptreTrackedPlayerCount) are updated while browsing the galaxy
         const pushStatus = (id, sentByEasyPTRE) => sentByEasyPTRE
-            ? '<span id="' + id + '" class="ptreSuccess" title="Sent by EasyPTRE">yes</span>'
-            : '<span id="' + id + '" class="ptreWarning" title="Sent by OGL/OGI">no</span>';
+            ? '<span id="' + id + '" class="ptreSuccess" title="' + t('page.toolbar.sentByEasyPTRE') + '">' + t('common.yes') + '</span>'
+            : '<span id="' + id + '" class="ptreWarning" title="' + t('page.toolbar.sentByOGLOGI') + '">' + t('common.no') + '</span>';
         const legendItem = (className, label) => '<span class="ptreLegendItem"><img class="ptreLegendIcon ' + className + '" src="' + imgPTREOK + '">' + label + '</span>';
 
         var tempContent = '';
@@ -1329,32 +1394,33 @@ function improvePageGalaxy() {
         tempContent += '<div class="ptreToolbarRow">';
         tempContent += '<span class="ptreToolbarTitle">EasyPTRE</span>';
         tempContent += '<span class="ptreSectionActions">'
-            + ptreButton('ptreGalaxyPhalanxButton', '&#128101; FRIENDS & PHALANX')
-            + ptreButton('ptreGalaxyGEEButton', '&#128225; GALAXY EVENTS')
-            + ptreButton('ptreGalaxyFightEventsButton', '&#9876; FIGHT EVENTS') + '</span>';
+            + ptreButton('ptreGalaxyPhalanxButton', '&#128101; ' + t('page.toolbar.friendsPhalanx'))
+            + ptreButton('ptreGalaxyGEEButton', '&#128225; ' + t('page.toolbar.galaxyEvents'))
+            + ptreButton('ptreGalaxyFightEventsButton', '&#9876; ' + t('page.toolbar.fightEvents')) + '</span>';
         tempContent += '</div>';
         // Without Team Key, nothing is sent and there is no pop-up: no stats nor legend
         if (ptreStoredTK != '') {
             tempContent += '<div class="ptreToolbarRow">';
-            tempContent += '<span>Activities: ' + pushStatus('ptreGalaxyActivityCount', ptrePushActivities === true)
-                + ' | Galaxy Events: ' + pushStatus('ptreGalaxyEventCount', ptreSendGalaEvents === true);
+            tempContent += '<span>' + t('page.toolbar.pushStatus', {activities: pushStatus('ptreGalaxyActivityCount', ptrePushActivities === true),
+                events: pushStatus('ptreGalaxyEventCount', ptreSendGalaEvents === true)});
             if (ptrePushActivities === true) {
-                tempContent += '<span id="ptreTrackedPlayerBlock"> | Targets: <span id="ptreTrackedPlayerCount" class="ptreSuccess">?</span></span>';
+                tempContent += '<span id="ptreTrackedPlayerBlock"> | ' + t('page.toolbar.targets', {count: '<span id="ptreTrackedPlayerCount" class="ptreSuccess">?</span>'}) + '</span>';
             }
             tempContent += '</span>';
             if (ptreDisplayGalaPopup === true) {
                 // Displayed on hover (desktop) or click (mobile)
-                tempContent += '<span id="ptreLegendToggle" class="ptreLegendToggle"><span class="ptreToolbarTitle">&#9432; Pop-up legend</span>'
+                tempContent += '<span id="ptreLegendToggle" class="ptreLegendToggle"><span class="ptreToolbarTitle">&#9432; ' + t('page.toolbar.legend') + '</span>'
                     + '<span class="ptreLegendPopup">'
-                    + legendItem('ptreLegend-hot', 'Hot target')
-                    + legendItem('ptreLegend-event', 'Galaxy Event')
-                    + legendItem('ptreLegend-dnp', 'Do Not Probe')
-                    + legendItem('', 'Nothing') + '</span></span>';
+                    + legendItem('ptreLegend-hot', t('page.toolbar.legendHot'))
+                    + legendItem('ptreLegend-event', t('page.toolbar.legendEvent'))
+                    + legendItem('ptreLegend-dnp', t('page.toolbar.legendDnp'))
+                    + legendItem('', t('page.toolbar.legendNothing')) + '</span></span>';
             }
             tempContent += '</div>';
         }
-        tempContent += '<div class="ptreToolbarFooter ptreSmall">Galaxy Popup: ' + galaxyPopupMode + ' | Beta Mode: ' + betaMode + ' | Miner Mode: ' + minerMode
-            + ' | Detected tools: <span id="ptreDetectedTools">' + (detectedTools.length > 0 ? detectedTools.join(', ') : 'none') + '</span></div>';
+        const yesNo = value => (value ? t('common.yes') : t('common.no'));
+        tempContent += '<div class="ptreToolbarFooter ptreSmall">' + t('page.toolbar.footer', {popup: yesNo(galaxyPopupMode), beta: yesNo(betaMode), miner: yesNo(minerMode),
+            tools: '<span id="ptreDetectedTools">' + (detectedTools.length > 0 ? detectedTools.join(', ') : t('common.none')) + '</span>'}) + '</div>';
 
         var tempDiv = document.createElement("div");
         tempDiv.innerHTML = tempContent;
@@ -1405,8 +1471,8 @@ function leaveGalaxyPushesToOGLorOGI() {
         const elem = document.getElementById(id);
         if (elem) {
             elem.className = 'ptreWarning';
-            elem.title = 'Sent by OGL/OGI';
-            elem.textContent = 'no';
+            elem.title = t('page.toolbar.sentByOGLOGI');
+            elem.textContent = t('common.no');
         }
     });
     document.getElementById('ptreTrackedPlayerBlock')?.remove();
@@ -1617,7 +1683,7 @@ function addPTREStuffsToMessagesPage() {
                     if (currentPlayerID !== rawMessageData.getAttribute('data-raw-targetplayerid')) {
                         // This is a Spy Report
                         var spanBtnPTRE = document.createElement("span"); // Create new div
-                        spanBtnPTRE.innerHTML = '<a class="tooltip" target="ptre" title="Send to PTRE"><img id="sendRE-' + apiKeyRE + '" apikey="' + apiKeyRE + '" style="cursor:pointer;" class="mouseSwitch" src="' + imgPTRE + '" height="26" width="26"></a>';
+                        spanBtnPTRE.innerHTML = '<a class="tooltip" target="ptre" title="' + t('page.messages.sendToPTRE') + '"><img id="sendRE-' + apiKeyRE + '" apikey="' + apiKeyRE + '" style="cursor:pointer;" class="mouseSwitch" src="' + imgPTRE + '" height="26" width="26"></a>';
                         spanBtnPTRE.className = 'ptreMessageButton';
                         current_message.getElementsByClassName("msg_actions")[0].getElementsByTagName("message-footer-actions")[0].appendChild(spanBtnPTRE);
                         document.getElementById('sendRE-' + apiKeyRE).addEventListener("click", function (event) {
@@ -1642,7 +1708,7 @@ function addPTREStuffsToMessagesPage() {
                         var jsonLune;
                         const message_ts = Number(rawMessageData.dataset.rawTimestamp);
                         const spy_message_ts = message_ts * 1000;
-                        var alreadySentLabel = "";
+                        var alreadySent = false;
 
                         if (message_ts > maxCounterSpyTsSeen) {
                             if (message_ts > maxCounterSpyTsSeenNow) {
@@ -1678,12 +1744,12 @@ function addPTREStuffsToMessagesPage() {
                             };
                             tabActiPos.push(jsonActiPos);
                         } else {
-                            alreadySentLabel = " already";
+                            alreadySent = true;
                         }
 
                         // Add button
                         var spanBtnPTRE2 = document.createElement("span"); // Create new div
-                        spanBtnPTRE2.innerHTML = '<a class="tooltip" target="ptre" title="Counter Spy' + alreadySentLabel + ' sent to PTRE"><img style="cursor:pointer;" class="mouseSwitch" src="' + imgPTREOK + '" height="26" width="26"></a>';
+                        spanBtnPTRE2.innerHTML = '<a class="tooltip" target="ptre" title="' + (alreadySent ? t('page.messages.counterSpyAlreadySent') : t('page.messages.counterSpySent')) + '"><img style="cursor:pointer;" class="mouseSwitch" src="' + imgPTREOK + '" height="26" width="26"></a>';
                         spanBtnPTRE2.className = 'ptreMessageButton';
                         current_message.getElementsByClassName("msg_actions")[0].getElementsByTagName("message-footer-actions")[0].appendChild(spanBtnPTRE2);
                     }
@@ -1732,18 +1798,18 @@ function openPTREGalaxyActions(galaxy, system, pos, playerId, playerName) {
 
     const button = document.getElementById('ptreActionPos-' + galaxy + ":" + system + ":" + pos);
     if (button) {
-        var dnpButtonLabel = "DNP";
+        var dnpButtonLabel = t('page.galaxyBox.dnpButton');
         var targetComment = "";
 
         // If it our player
         if (playerId == Number(currentPlayerID)) {
-            targetComment+= '<span class="ptreSuccess">This is you, but you already know that, right?</span><br>';
+            targetComment+= '<span class="ptreSuccess">' + t('page.galaxyBox.itsYou') + '</span><br>';
         }
 
         // Lookup in galaxy events
         const galaEventsList = GM_getValue(ptreGalaxyEventsPos, []);
         if (galaEventsList.includes(galaxy+":"+system+":"+pos)) {
-            targetComment+= '<span class="ptreWarning">This position has changed recently!</span><br>';
+            targetComment+= '<span class="ptreWarning">' + t('page.galaxyBox.positionChanged') + '</span><br>';
         }
 
         // Get players to highlight
@@ -1751,37 +1817,37 @@ function openPTREGalaxyActions(galaxy, system, pos, playerId, playerName) {
         if (highlightedPlayersList[playerId]) {
             if (highlightedPlayersList[playerId]["status"] == "dnp") {
                 const duration = round((highlightedPlayersList[playerId]["ts"] - currentTime) / 60);
-                targetComment+= '<span class="ptreError">Do Not Probe ' + playerName + ' for ' + duration + ' min</span><br>';
-                dnpButtonLabel = "DNP (+)";
+                targetComment+= '<span class="ptreError">' + t('page.galaxyBox.dnp', {player: playerName, minutes: duration}) + '</span><br>';
+                dnpButtonLabel = t('page.galaxyBox.dnpButtonMore');
             } else if (highlightedPlayersList[playerId]["status"] == "hot") {
-                targetComment+= '<span class="ptreSuccess">' + playerName + ' Recently spied and shared to PTRE</span><br>';
+                targetComment+= '<span class="ptreSuccess">' + t('page.galaxyBox.hot', {player: playerName}) + '</span><br>';
             }
         }
 
         // Create panel
         const posKey = galaxy + ':' + system + ':' + pos;
-        var body = ptreSection('Informations', '<div id="ptreGalaxyActionsContent">[' + posKey + '] - <b>' + playerName + '</b> - <a href="' + buildPTRELinkToPlayer(playerId) + '" target="_blank">PTRE Profile</a> - <a href="' + buildPTRELinkToAdvancedActivityTable(playerId) + '" target="_blank">Activity Table</a>'
+        var body = ptreSection(t('page.galaxyBox.info'), '<div id="ptreGalaxyActionsContent">[' + posKey + '] - <b>' + playerName + '</b> - <a href="' + buildPTRELinkToPlayer(playerId) + '" target="_blank">' + t('page.galaxyBox.profile') + '</a> - <a href="' + buildPTRELinkToAdvancedActivityTable(playerId) + '" target="_blank">' + t('page.galaxyBox.activityTable') + '</a>'
             + (targetComment != '' ? '<br><br>' + targetComment : '') + '</div>');
-        body += ptreSection('New Galaxy Events', '<div id="ptreGalaxyPosEvent-' + posKey + '"></div>');
+        body += ptreSection(t('page.galaxyBox.newEvents'), '<div id="ptreGalaxyPosEvent-' + posKey + '"></div>');
         if (playerId > 0) {
-            body += ptreSection('Actions', '<div class="ptreSectionActions">'
-                + ptreButton('btnGetPlayerInfos2' + playerId, 'FLEET')
-                + ptreButton('btnManageList', 'ADD TO LIST')
-                + ptreButton('synctTargetsWithPTREViaGalaxy', 'SYNC TARGETS')
+            body += ptreSection(t('page.galaxyBox.actions'), '<div class="ptreSectionActions">'
+                + ptreButton('btnGetPlayerInfos2' + playerId, t('page.galaxyBox.fleet'))
+                + ptreButton('btnManageList', t('page.galaxyBox.addToList'))
+                + ptreButton('synctTargetsWithPTREViaGalaxy', t('page.galaxyBox.syncTargets'))
                 + ptreButton('btnDNP', dnpButtonLabel) + '</div>');
-            body += ptreSection('Shared notes (shared with PTRE Team)',
+            body += ptreSection(t('page.galaxyBox.notes'),
                 '<div id="ptreGalaxyPlayerNoteStatus-' + playerId + '" class="ptreSmall"></div>'
                 + '<textarea name="note" class="ptreNoteTextarea" id="ptreGalaxyPlayerNote-' + playerId + '" rows="4"></textarea>',
-                ptreButton('savePlayerNote', 'SAVE NOTE'));
-            body += ptreSection('Points and Ranks, last days', '<div id="ptreGalaxyPlayerRanksPopUp"><div id="ptreGalaxyPlayerRanksPlaceholder-' + playerId + '" class="ptreSmall">Highscores will be loaded after a 2 secs delay...</div></div>');
+                ptreButton('savePlayerNote', t('page.galaxyBox.saveNote')));
+            body += ptreSection(t('page.galaxyBox.ranks'), '<div id="ptreGalaxyPlayerRanksPopUp"><div id="ptreGalaxyPlayerRanksPlaceholder-' + playerId + '" class="ptreSmall">' + t('page.galaxyBox.ranksDelay') + '</div></div>');
         } else {
-            body += ptreSection('Deep space', 'Nothing here...');
+            body += ptreSection(t('page.galaxyBox.deepSpace'), t('page.galaxyBox.nothingHere'));
         }
         const panel = document.createElement('div');
         panel.id = 'ptreGalaxyPopUp';
         panel.className = 'ptrePopup';
-        panel.innerHTML = '<div class="ptrePopupHeader"><span class="ptrePopupTitle">EasyPTRE Galaxy Box</span>'
-            + '<div id="btnCloseGalaxyActions" class="button btn_blue ptreHeaderBtn" title="Close">&#10005; Close</div></div>'
+        panel.innerHTML = '<div class="ptrePopupHeader"><span class="ptrePopupTitle">' + t('page.galaxyBox.title') + '</span>'
+            + '<div id="btnCloseGalaxyActions" class="button btn_blue ptreHeaderBtn" title="' + t('page.galaxyBox.close') + '">&#10005; ' + t('page.galaxyBox.close') + '</div></div>'
             + '<div class="ptrePopupBody">' + body + '</div>';
 
         // Position panel next to button
@@ -1827,7 +1893,7 @@ function openPTREGalaxyActions(galaxy, system, pos, playerId, playerName) {
             const btnManageList = document.getElementById('btnManageList');
             if (btnManageList) {
                 if (isPlayerInTheList(playerId, 'PTRE')) {
-                    btnManageList.innerHTML = "REMOVE FROM LIST";
+                    btnManageList.innerHTML = t('page.galaxyBox.removeFromList');
                     btnManageList.addEventListener("click", function (event) {
                         var retSupp = deletePlayerFromList(playerId, 'PTRE');
                         displayPTREPopUpMessage(retSupp);
@@ -1976,7 +2042,7 @@ function refreshPhalanxStorage(moonIdNew, coordsNew, phalanxLevelNew, syncToPTRE
 
     if (needToSave) {
         GM_setValue(ptreDataToSync, JSON.stringify(dataList));
-        displayPTREPopUpMessage("Phalanx updated", 'success');
+        displayPTREPopUpMessage(t('lists.phalanx.updated'), 'success');
         consoleDebug("[PHALANX] 1 phalanx updated");
         if (syncToPTRE === true) {
             setTimeout(() => syncWithPTRE({push: ['phalanx']}), ptreDataSharingDelay);
@@ -2037,9 +2103,9 @@ function deletePlayerFromList(playerId, type) {
             GM_setValue(ptreAGRPlayerListJSON, targetJSON);
         }
 
-        return 'Player ' + escapeHTML(pseudo) + ' was removed from ' + type + ' list';
+        return t('lists.player.removed', {player: escapeHTML(pseudo), list: type});
     } else {
-        return 'Player is not part of ' + type + ' list';
+        return t('lists.player.notInList', {list: type});
     }
 }
 
@@ -2061,7 +2127,7 @@ function addPlayerToList(playerId, playerPseudo, type) {
             targetList = JSON.parse(targetJSON);
         }
         if (type == 'PTRE' && targetList.length >= ptreTargetListMaxSize) {
-            return [0, type + ' targets list is full, please remove a target'];
+            return [0, t('lists.player.listFull', {list: type})];
         } else {
             // Add player to list
             var player = {id: playerId, pseudo: playerPseudo};
@@ -2078,10 +2144,10 @@ function addPlayerToList(playerId, playerPseudo, type) {
                 ret_code = 1;
             }
             consoleDebug('[LIST] [' + type + '] Player ' + playerPseudo + ' has been added to ' + type + ' list');
-            return [ret_code, 'Player has been added to ' + type + ' list'];
+            return [ret_code, t('lists.player.added', {list: type})];
         }
     } else {
-        return [0, 'Player is already in ' + type + ' list'];
+        return [0, t('lists.player.alreadyInList', {list: type})];
     }
 }
 
@@ -2104,14 +2170,14 @@ function toogleTargetPrivateStatus(playerId) {
         });
         if (idASup != -1) {
             targetList.splice(idASup, 1);
-            status = 'shareable (sync to share)';
+            status = t('lists.privateStatus.shareable');
             consoleDebug("[LIST] [AGR] Deleting private player (" + idASup + "): " + playerId);
         }
     }
     if (idASup == -1) {
         var player = {id: playerId};
         targetList.push(player);
-        status = 'private';
+        status = t('lists.privateStatus.private');
         consoleDebug("[LIST] [AGR] Adding private player " + playerId);
     }
     // Save new list
@@ -2241,7 +2307,7 @@ function updateLocalAGRList() {
         });
     }
     if (count > 0) {
-        displayPTREPopUpMessage(count + ' targets added to AGR list', 'success');
+        displayPTREPopUpMessage(t('lists.agr.targetsAdded', {count: count}), 'success');
         console.log("[EasyPTRE] [LIST] [AGR] " + count + " targets added to AGR list");
     }
 }
@@ -2251,29 +2317,30 @@ function updateLocalAGRList() {
 // ****************************************
 
 // Main panel navigation: [navKey, icon, label, function] (null = separator)
+// Debug views (Galaxy, Logs, TM Keys) stay in English
 function getMainPanelNavItems() {
     const items = [
-        ['Overview', '&#127760;', 'Overview', displayOverview],
-        ['Settings', '&#9881;', 'Settings', displaySettings],
+        ['Overview', '&#127760;', t('nav.overview'), displayOverview],
+        ['Settings', '&#9881;', t('nav.settings'), displaySettings],
         null,
-        ['GalaxyEvents', '&#128225;', 'Galaxy Events', getGEEInfosFromGala],
-        ['FightEvents', '&#9876;', 'Fight Events', getFightEventsFromXPD],
-        ['FriendsPhalanx', '&#128101;', 'Friends & Phalanx', getPhalanxInfosFromGala],
-        ['Data', '&#9733;', 'Shared Data', displaySharedData],
-        ['PTRETargets', '&#9992;', 'PTRE Targets', displayPTRETargetsList],
+        ['GalaxyEvents', '&#128225;', t('nav.galaxyEvents'), getGEEInfosFromGala],
+        ['FightEvents', '&#9876;', t('nav.fightEvents'), getFightEventsFromXPD],
+        ['FriendsPhalanx', '&#128101;', t('nav.friendsPhalanx'), getPhalanxInfosFromGala],
+        ['Data', '&#9733;', t('nav.sharedData'), displaySharedData],
+        ['PTRETargets', '&#9992;', t('nav.ptreTargets'), displayPTRETargetsList],
     ];
     if (isAGREnabled()) {
-        items.push(['AGRTargets', '&#9992;', 'AGR Targets', displayAGRTargetsList]);
+        items.push(['AGRTargets', '&#9992;', t('nav.agrTargets'), displayAGRTargetsList]);
     }
     items.push(
-        ['SharedNotes', '&#128221;', 'Shared Notes', displayAllSharedNotes],
+        ['SharedNotes', '&#128221;', t('nav.sharedNotes'), displayAllSharedNotes],
         null,
-        ['Help', '&#10067;', 'Help', displayHelp],
-        ['ToolsCompatibility', '&#129513;', 'Tools Compat', displayToolsCompatibility],
-        ['Changelog', '&#128221;', 'Changelog', displayChangelog],
+        ['Help', '&#10067;', t('nav.help'), displayHelp],
+        ['ToolsCompatibility', '&#129513;', t('nav.toolsCompat'), displayToolsCompatibility],
+        ['Changelog', '&#128221;', t('nav.changelog'), displayChangelog],
         null,
         ['Galaxy', '&#128506;', 'Galaxy', displayGalaxyTracking],
-        ['Updates', '&#128640;', 'Updates', displayUpdateBox],
+        ['Updates', '&#128640;', t('nav.updates'), displayUpdateBox],
         ['Logs', '&#128220;', 'Logs', displayLogs],
         ['TMKeys', '&#128273;', 'TM Keys', displayTamperMonkeyKeys]
     );
@@ -2288,12 +2355,12 @@ function setupMainBox(title, navKey) {
 
         var html = '<div id="ptreMainBox">';
         html += '<div id="ptreMainHeader">';
-        html += '<div id="ptreMainHeaderTop" title="Drag to move, double-click to reset position">';
+        html += '<div id="ptreMainHeaderTop" title="' + t('menu.header.dragTitle') + '">';
         html += '<span id="ptreMainTitle"></span>';
         html += '<div id="ptreMainHeaderButtons">';
-        html += '<div id="ptreMainPrevious" class="button btn_blue ptreHeaderBtn" title="Previous view" style="display:none;">&#8592;<span class="ptreHeaderBtnLabel"> Previous</span></div>';
-        html += '<div id="ptreMainRefresh" class="button btn_blue ptreHeaderBtn" title="Refresh view">&#8635;<span class="ptreHeaderBtnLabel"> Refresh View</span></div>';
-        html += '<div id="ptreMainClose" class="button btn_blue ptreHeaderBtn" title="Close (Escape)">&#10005;<span class="ptreHeaderBtnLabel"> Close</span></div>';
+        html += '<div id="ptreMainPrevious" class="button btn_blue ptreHeaderBtn" title="' + t('menu.header.previousTitle') + '" style="display:none;">&#8592;<span class="ptreHeaderBtnLabel"> ' + t('menu.header.previous') + '</span></div>';
+        html += '<div id="ptreMainRefresh" class="button btn_blue ptreHeaderBtn" title="' + t('menu.header.refreshTitle') + '">&#8635;<span class="ptreHeaderBtnLabel"> ' + t('menu.header.refresh') + '</span></div>';
+        html += '<div id="ptreMainClose" class="button btn_blue ptreHeaderBtn" title="' + t('menu.header.closeTitle') + '">&#10005;<span class="ptreHeaderBtnLabel"> ' + t('menu.header.close') + '</span></div>';
         html += '</div>';
         html += '</div>';
         html += '</div>';
@@ -2309,7 +2376,7 @@ function setupMainBox(title, navKey) {
         });
         html += '</div></div>';
         html += '<div id="ptreMainFooter">';
-        html += '<div id="ptreMainFooterLeft"><a href="https://ptre.chez.gg/" target="_blank">PTRE website</a>&nbsp;|&nbsp;<a href="https://discord.gg/WsJGC9G" target="_blank">Discord</a>&nbsp;|&nbsp;<a href="https://ko-fi.com/ptreforogame" target="_blank">Donate</a></div>';
+        html += '<div id="ptreMainFooterLeft"><a href="https://ptre.chez.gg/" target="_blank">' + t('menu.footer.website') + '</a>&nbsp;|&nbsp;<a href="https://discord.gg/WsJGC9G" target="_blank">Discord</a>&nbsp;|&nbsp;<a href="https://ko-fi.com/ptreforogame" target="_blank">' + t('menu.footer.donate') + '</a></div>';
         html += '<div id="ptreMainFooterRight"><span class="ptreBold">EasyPTRE v' + GM_info.script.version + '</span></div>';
         html += '</div>';
         html += '<div id="ptreMainFooterMsg"><span id="ptreUpdateVersionMessage"></span></div>';
@@ -2436,7 +2503,7 @@ function onMainPanelKeyDown(event) {
 function displaySettings() {
     const currentTime = getIGCurrentTS();
     ptreCurrentView = displaySettings;
-    setupMainBox('EasyPTRE Settings', 'Settings');
+    setupMainBox(t('settings.title'), 'Settings');
 
     var ptreStoredTK = getConfig('teamKey');
 
@@ -2454,12 +2521,22 @@ function displaySettings() {
     var orionHelperOn = getConfig('enableOrionHelper');
 
     // Every input with data-config="<config field>" is saved automatically when changed (see saveSettingFromInput)
-    const configLabel = name => getConfigField(name).label + ':';
+    // Settings labels are translated (config.<name>), ptreConfigSchema labels stay in English (debug views)
+    const configLabel = name => t('settings.label', {label: t('config.' + name)});
     const configRange = name => getConfigField(name).min + '-' + getConfigField(name).max;
     const configNumberInput = (name, extra = '') => '<input data-config="' + name + '" type="number" min="' + getConfigField(name).min + '" max="' + getConfigField(name).max
         + '" style="width:60px;" value="' + getConfig(name) + '"' + extra + ' />';
     const checkbox = (name, extra = '') => '<input data-config="' + name + '" type="checkbox"' + (getConfig(name) ? ' checked' : '') + extra + ' />';
     const small = (text, className = '') => '<span class="ptreSmall' + (className ? ' ' + className : '') + '">' + text + '</span>';
+
+    // Language (per browser, not a per-universe config: no data-config)
+    const languageSetting = getPTRELanguageSetting();
+    const languageOption = (value, label) => '<option value="' + value + '"' + (value === languageSetting ? ' selected' : '') + '>' + label + '</option>';
+    const languageRows = [
+        {label: t('settings.language.label'), description: t('settings.language.desc'),
+            value: '<select id="ptreLanguageSelect">' + languageOption('auto', t('settings.language.auto', {language: ptreI18nData[getAutoPTRELanguage()]['language.name']}))
+                + Object.keys(ptreI18nData).map(code => languageOption(code, ptreI18nData[code]['language.name'])).join('') + '</select>'},
+    ];
 
     // Team
     const teamRows = [
@@ -2469,55 +2546,63 @@ function displaySettings() {
     // Features
     const featureRows = [];
     if (isAGROn) {
-        featureRows.push({label: configLabel('improveAGRSpyTable'), description: !improveAGRTableOn ? small('Recommended: ON.', 'ptreWarning') : '',
+        featureRows.push({label: configLabel('improveAGRSpyTable'), description: !improveAGRTableOn ? small(t('settings.recommendedOn'), 'ptreWarning') : '',
             value: checkbox('improveAGRSpyTable')});
     }
     featureRows.push({label: configLabel('addBuddiesToFriendsAndPhalanx'),
-        description: 'List is not shared, nor stored by PTRE. <a href="/game/index.php?page=ingame&component=buddies">Update</a>.<br>(Last Refresh: ' + getLastUpdateLabel(getConfig('buddiesListLastRefresh')) + ')'
-            + (!buddiesOn ? '<br>' + small('Recommended: ON.', 'ptreWarning') : ''),
+        description: t('settings.features.buddiesDesc', {url: '/game/index.php?page=ingame&component=buddies', date: getLastUpdateLabel(getConfig('buddiesListLastRefresh'))})
+            + (!buddiesOn ? '<br>' + small(t('settings.recommendedOn'), 'ptreWarning') : ''),
         value: checkbox('addBuddiesToFriendsAndPhalanx')});
     featureRows.push({label: configLabel('enableGalaxyPopup'),
-        description: 'Add a PTRE icon close to players in galaxy view.'
-            + (!galaxyPopupOn ? '<br>' + small('Recommended: ON.', 'ptreWarning') : '')
-            + (MinerModeOn ? '<br>' + small('Disable Miner Mode if you want to enable it.', 'ptreWarning') : ''),
+        description: t('settings.features.galaxyPopupDesc')
+            + (!galaxyPopupOn ? '<br>' + small(t('settings.recommendedOn'), 'ptreWarning') : '')
+            + (MinerModeOn ? '<br>' + small(t('settings.features.galaxyPopupMinerMode'), 'ptreWarning') : ''),
         value: checkbox('enableGalaxyPopup', MinerModeOn ? ' disabled' : '')});
-    featureRows.push({label: configLabel('toggleEventsOverview'), description: 'Works well with option "Always show events" set to "Hide".',
+    featureRows.push({label: configLabel('toggleEventsOverview'), description: t('settings.features.toggleEventsDesc'),
         value: checkbox('toggleEventsOverview')});
-    featureRows.push({label: configLabel('enableSimulatorHelper'), description: 'Combat simulator: keep only one ship type of your loaded fleet, with a chosen amount (e.g. for Orion anomaly waves).',
+    featureRows.push({label: configLabel('enableSimulatorHelper'), description: t('settings.features.simulatorHelperDesc'),
         value: checkbox('enableSimulatorHelper')});
 
     // Orion
     const orionRows = [
-        {label: configLabel('orionMilitaryTop'), description: 'Show players of the universe military top X (' + configRange('orionMilitaryTop') + ').',
+        {label: configLabel('orionMilitaryTop'), description: t('settings.orion.militaryTopDesc', {range: configRange('orionMilitaryTop')}),
             value: configNumberInput('orionMilitaryTop')},
-        {label: configLabel('orionSystemRange'), description: '... located within Y systems around the anomaly (' + configRange('orionSystemRange') + ').',
+        {label: configLabel('orionSystemRange'), description: t('settings.orion.systemRangeDesc', {range: configRange('orionSystemRange')}),
             value: configNumberInput('orionSystemRange')},
-        {label: configLabel('enableOrionHelper'), description: 'Gains optimization: MSU per Lithium badge on scanner results, transporters needed on delivery missions.',
+        {label: configLabel('enableOrionHelper'), description: t('settings.orion.helperDesc'),
             value: checkbox('enableOrionHelper')},
-        {label: configLabel('orionMsuTarget'), description: 'MSU per Lithium badge colors (' + configRange('orionMsuTarget') + '): '
-            + small('above target', 'ptreSuccess') + ', ' + small('above 75% of target', 'ptreWarning') + ', ' + small('below', 'ptreError') + '.'
-            + (!orionHelperOn ? '<br>' + small('Enable Orion Helper to use it.', 'ptreWarning') : ''),
+        {label: configLabel('orionMsuTarget'), description: t('settings.orion.msuTargetDesc', {range: configRange('orionMsuTarget'), above: small(t('settings.orion.msuAbove'), 'ptreSuccess'),
+                near: small(t('settings.orion.msuNear'), 'ptreWarning'), below: small(t('settings.orion.msuBelow'), 'ptreError')})
+            + (!orionHelperOn ? '<br>' + small(t('settings.orion.msuNeedsHelper'), 'ptreWarning') : ''),
             value: configNumberInput('orionMsuTarget', orionHelperOn ? '' : ' disabled')},
     ];
 
     // Advanced
     const advancedRows = [
-        {label: configLabel('enableBetaMode'), description: small('No Beta feature, at the moment. Previous one: Galaxy Pop-up (jan 2026).', 'ptreSuccess'),
+        {label: configLabel('enableBetaMode'), description: small(t('settings.advanced.betaDesc'), 'ptreSuccess'),
             value: checkbox('enableBetaMode')},
-        {label: configLabel('enableConsoleDebug'), description: 'Displays debug information in the console.',
+        {label: configLabel('enableConsoleDebug'), description: t('settings.advanced.debugDesc'),
             value: checkbox('enableConsoleDebug')},
         {label: configLabel('enableMinerMode'),
-            description: 'If you do not want every UX improvements, but you still want to help your Team.<br>This will disable some active features (Galaxy Toolbar, Galaxy pop-up).'
-                + (MinerModeOn ? '<br>' + small('Recommended: OFF.', 'ptreWarning') : ''),
+            description: t('settings.advanced.minerModeDesc')
+                + (MinerModeOn ? '<br>' + small(t('settings.recommendedOff'), 'ptreWarning') : ''),
             value: checkbox('enableMinerMode')},
     ];
 
-    var divPTRE = ptreSection('Team', ptreInfoTable(teamRows), small('Settings are saved automatically (some of them apply on next page load)'));
-    divPTRE += ptreSection('Features', ptreInfoTable(featureRows));
-    divPTRE += ptreSection('Orion', ptreInfoTable(orionRows));
-    divPTRE += ptreSection('Advanced', ptreInfoTable(advancedRows));
+    var divPTRE = ptreSection(t('settings.language.title'), ptreInfoTable(languageRows));
+    divPTRE += ptreSection(t('settings.team.title'), ptreInfoTable(teamRows), small(t('settings.autoSave')));
+    divPTRE += ptreSection(t('settings.features.title'), ptreInfoTable(featureRows));
+    divPTRE += ptreSection(t('settings.orion.title'), ptreInfoTable(orionRows));
+    divPTRE += ptreSection(t('settings.advanced.title'), ptreInfoTable(advancedRows));
 
     document.getElementById('ptreMainContent').innerHTML = divPTRE;
+
+    // Language: the main panel is rebuilt to translate its navigation (page elements are translated on next page load)
+    document.getElementById('ptreLanguageSelect').addEventListener('change', function() {
+        setPTRELanguageSetting(this.value);
+        closePTREMenu();
+        displaySettings();
+    });
 
     // Team Key field: value set as text (not as HTML), displayed in clear on click
     const tkInput = document.getElementById('ptreTK');
@@ -2542,7 +2627,7 @@ function displayOverview() {
     const currentTime = getIGCurrentTS();
     const currentUnixTS = getCurrentUnixTS();
     ptreCurrentView = displayOverview;
-    setupMainBox('EasyPTRE Overview', 'Overview');
+    setupMainBox(t('overview.title'), 'Overview');
 
     // Shared data
     var dataJSON = '';
@@ -2587,37 +2672,37 @@ function displayOverview() {
     });
     const count = value => '<span class="ptreSuccess">' + value + '</span>';
     const teamRows = [
-        {label: 'Team Name:', description: '<a href="https://ptre.chez.gg/" target="_blank">Manage Team on ptre.chez.gg</a>', value: '<span id="ptreTeamNameField" class="ptreSuccess">' + escapeHTML(getConfig('teamName') || '???') + '</span>'},
-        {label: 'Phalanx:', description: 'Last Update: <span id="ptreEmpireMoonLastRefreshField">' + getLastUpdateLabel(getConfig('empireMoonLastRefresh')) + '</span>', value: count(phalanxCountTotal)},
-        {label: 'Hot Targets list:', description: 'Recent spy reports', value: count(hotCount)},
-        {label: 'Galaxy Events:', description: 'Changes non-listed in public API but detected by your Team', value: count(galaEventsCount)},
-        {label: 'Do Not Probe list:', description: 'Added via galaxy', value: count(dnpCount)},
+        {label: t('overview.team.name'), description: t('overview.team.nameDesc', {url: 'https://ptre.chez.gg/'}), value: '<span id="ptreTeamNameField" class="ptreSuccess">' + escapeHTML(getConfig('teamName') || '???') + '</span>'},
+        {label: t('overview.team.phalanx'), description: t('overview.team.phalanxDesc', {date: '<span id="ptreEmpireMoonLastRefreshField">' + getLastUpdateLabel(getConfig('empireMoonLastRefresh')) + '</span>'}), value: count(phalanxCountTotal)},
+        {label: t('overview.team.hot'), description: t('overview.team.hotDesc'), value: count(hotCount)},
+        {label: t('overview.team.galaxyEvents'), description: t('overview.team.galaxyEventsDesc'), value: count(galaEventsCount)},
+        {label: t('overview.team.dnp'), description: t('overview.team.dnpDesc'), value: count(dnpCount)},
     ];
     const syncRows = [
-        {label: 'Last Global Sync:', description: 'All data (phalanx, targets, Team data), both ways',
+        {label: t('overview.sync.global'), description: t('overview.sync.globalDesc'),
             value: '<span id="ptreLastGlobalSyncField">' + getLastUpdateLabel(getConfig('lastGlobalSync')) + '</span>'},
-        {label: 'Last Team Data Sync:', description: 'Hot Spy reports, Do Not Probe list, Galaxy events (galaxy page, Live Update, Global Sync)',
+        {label: t('overview.sync.teamData'), description: t('overview.sync.teamDataDesc'),
             value: '<span id="ptreLastTeamDataSyncField">' + getLastUpdateLabel(getConfig('lastTeamDataSync')) + '</span>'},
-        {label: 'Lifeforms researchs update:', description: '<a href="/game/index.php?page=ingame&component=fleetdispatch">Fleet menu to update</a>. Synced to <a href="https://ptre.chez.gg/?page=lifeforms_researchs" target="_blank">PTRE Lifeforms Researchs</a>',
+        {label: t('overview.sync.lifeforms'), description: t('overview.sync.lifeformsDesc', {fleetUrl: '/game/index.php?page=ingame&component=fleetdispatch', ptreUrl: 'https://ptre.chez.gg/?page=lifeforms_researchs'}),
             value: '<span id="ptreLastTechnosRefreshField">' + getLastUpdateLabel(getConfig('lastTechnosRefresh')) + '</span>'},
     ];
     const toolRows = [
-        {label: 'Detected tool:', description: 'Other tools running', value: toolComment || '-'},
+        {label: t('overview.tools.detected'), description: t('overview.tools.detectedDesc'), value: toolComment || '-'},
     ];
     var divOV = '';
     const currentError = getCurrentError();
     if (currentError != '') {
-        divOV += ptreMessageBlock('error', '<span class="ptreBold">ERROR:</span> ' + escapeHTML(currentError)
-            + '<br><span class="ptreSmall">Removed by the next successful sync or when the Team Key is changed.</span>');
+        divOV += ptreMessageBlock('error', t('overview.error', {error: escapeHTML(currentError)})
+            + '<br><span class="ptreSmall">' + t('overview.errorDesc') + '</span>');
     }
-    divOV += ptreSection('Team', ptreInfoTable(teamRows), ptreButton('synctDataWithPTRE', '&#8635; SYNC DATA'));
-    divOV += ptreSection('Synchronization', ptreInfoTable(syncRows));
-    divOV += ptreSection('Tools', ptreInfoTable(toolRows));
+    divOV += ptreSection(t('overview.team.title'), ptreInfoTable(teamRows), ptreButton('synctDataWithPTRE', '&#8635; ' + t('overview.syncButton')));
+    divOV += ptreSection(t('overview.sync.title'), ptreInfoTable(syncRows));
+    divOV += ptreSection(t('overview.tools.title'), ptreInfoTable(toolRows));
 
     // Update version message in footer
     var lastAvailableVersion = GM_getValue(ptreLastAvailableVersion, -1);
     if (lastAvailableVersion != -1 && isNewerVersion(lastAvailableVersion, GM_info.script.version)) {
-        displayUpdateVersionMessage('<span class="ptreError">New version '+ lastAvailableVersion + ' is available. Update <a href="https://openuserjs.org/scripts/GeGe_GM/EasyPTRE" target="_blank">EasyPTRE</a>.</span>');
+        displayUpdateVersionMessage('<span class="ptreError">' + t('core.update.newVersion', {version: escapeHTML(lastAvailableVersion), url: ptreUpdateUrl}) + '</span>');
     }
 
     document.getElementById('ptreMainContent').innerHTML = divOV;
@@ -2630,7 +2715,7 @@ function displayOverview() {
         }
         const label = button.innerHTML;
         button.classList.add('ptreButtonBusy');
-        button.innerHTML = 'SYNCING...';
+        button.innerHTML = t('overview.syncing');
         globalPTRESync('manual').finally(function() {
             button.classList.remove('ptreButtonBusy');
             button.innerHTML = label;
@@ -2681,15 +2766,15 @@ function displayOverview() {
 
 // Team Key description in settings (format check and Team name)
 function getTeamKeyDescription(teamKey) {
-    const hint = '<br><span class="ptreSmall ptreError">Looks like: TM-????-????-????-????</span>';
+    const hint = '<br><span class="ptreSmall ptreError">' + t('settings.teamKey.format') + '</span>';
     if (teamKey == '') {
-        return '<span class="ptreError">Add your PTRE TEAM KEY</span>' + hint;
+        return '<span class="ptreError">' + t('settings.teamKey.missing') + '</span>' + hint;
     }
     if (!isValidTeamKey(teamKey)) {
-        return '<span class="ptreError">Invalid PTRE TEAM KEY</span>' + hint;
+        return '<span class="ptreError">' + t('settings.teamKey.invalid') + '</span>' + hint;
     }
     // Same ID as in Overview (never displayed together): refreshed when a sync returns the Team name
-    return 'Team Name: <span id="ptreTeamNameField" class="ptreSmall ptreSuccess">' + escapeHTML(getConfig('teamName') || '???') + '</span>';
+    return t('settings.teamKey.teamName') + ' <span id="ptreTeamNameField" class="ptreSmall ptreSuccess">' + escapeHTML(getConfig('teamName') || '???') + '</span>';
 }
 
 // Settings auto save: one input (data-config="<config field>"), saved when changed
@@ -2760,7 +2845,7 @@ function saveTeamKeyFromInput(input) {
         }
     } else {
         if (description) {
-            description.innerHTML = '<span class="ptreError">Wrong Team Key Format: not saved</span><br><span class="ptreSmall ptreError">Looks like: TM-????-????-????-????</span>';
+            description.innerHTML = '<span class="ptreError">' + t('settings.teamKey.wrongFormat') + '</span><br><span class="ptreSmall ptreError">' + t('settings.teamKey.format') + '</span>';
         }
     }
 }
@@ -2792,66 +2877,56 @@ function flashMenuSaveIcon() {
 
 function displayHelp() {
     ptreCurrentView = displayHelp;
-    setupMainBox('Help', 'Help');
-    var content = '<div class="ptreCategoryTitle">Purpose</div>EasyPTRE works as a side-car of AGR in order to enable PTRE basic features. Once configured, you will be able to: <br>- Push and share spy reports<br>- Push counter spy messages as acivities<br>- Track targets galaxy activities and check results on PTRE website<br>- Track galaxy events (new moons, etc)<br>- Display player top fleet from PTRE<br>- Sync targets list with your Team';
-    content+= '<div class="ptreCategoryTitle">Team Key setting</div>To use it, you need to create a Team on <a href="https://ptre.chez.gg?page=team" target="_blank">PTRE website</a> and add Team Key to EasyPTRE settings.<br>PTRE Team Key should look like: TM-XXXX-XXXX-XXXX-XXXX. Create your Team or ask your teammates for it.';
-    content+= '<div class="ptreCategoryTitle">Spy report push</div>You can push spy reports from the messages page or when opening a spy report. Spy report will be shared to your Team and over Discord (if <a href="https://ptre.chez.gg/?page=discord_integration" target="_blank">configuration</a> is done).';
-    content+= '<div class="ptreCategoryTitle">Galaxy tracking</div>EasyPTRE will track galaxy modifications (new moon, destroyed planet, etc) when you browse it and send data to your PTRE Team.<br>You can also enable notifications on Discord (type "!ptre !gala") or check all events on the <a href="https://ptre.chez.gg/?page=galaxy_event_explorer" target="_blank">Galaxy Event Explorer</a>.<br>This feature is disabled if you use OGL or OGI, as it is directly integrated to those tools.';
-    content+= '<div class="ptreCategoryTitle">Lifeforms Researchs synchronization</div>EasyPTRE will save your LF researchs so you never have to manually enter thme into simulator when using PTRE links. <a href="https://ptre.chez.gg/?page=lifeforms_researchs" target="_blank">Details here</a>.';
-    content+= '<div class="ptreCategoryTitle">Activity sharing</div>EasyPTRE will send targets activities from galaxy and counter-spy messages from Inbox.<br>It allows you to check activity table and what your opponent is doing.<br>This feature is disabled if you use OGL or OGI, as it is directly integrated to those tools.';
-    content+= '<div class="ptreCategoryTitle">Target lists</div>EasyPTRE targets lists determines players that will be activity-tracked when exploring the galaxy. ';
-    content+= 'EasyPTRE manages two targets lists that works at same time (both lists are tracked):<br>- AGR target list: it is based on you AGR left pannel: Target, To attack, Watch, Miner. It ignores Friends and traders. To update this list, open your AGR target pannels<br>- PTRE target list: this list containes targets shared by your team';
-    content+= '<br>You can sync your target lists with your teammates (you may ignore some of your targets in order to NOT share them with friends and keep it to yourself).';
-    content+= '<br>Common targets list (for your PTRE Team) can be configured <a href="https://ptre.chez.gg/?page=players_list" target="_blank">on PTRE players list page</a>.';
-    content+= '<div class="ptreCategoryTitle">Need more help?</div>You can get some help on <a href="https://discord.gg/WsJGC9G" target="_blank">Discord</a>, come and ask us.';
-
+    setupMainBox(t('help.title'), 'Help');
+    // Full guide on the PTRE website (languages of the website: fr, en, es)
+    const guideUrl = 'https://ptre.chez.gg/?page=easyptre_help&lang=' + (['fr', 'en', 'es'].includes(ptreLang) ? ptreLang : 'en');
+    var content = ptreSection(t('help.purposeTitle'), t('help.purpose'), ptreButton('ptreHelpGuideButton', t('help.guideButton')));
+    content += ptreSection(t('help.teamKeyTitle'), t('help.teamKey', {url: 'https://ptre.chez.gg/?page=team'}));
+    content += ptreSection(t('help.moreTitle'), t('help.more', {url: 'https://discord.gg/WsJGC9G'}));
     document.getElementById('ptreMainContent').innerHTML = content;
+    document.getElementById('ptreHelpGuideButton').addEventListener('click', function() {
+        window.open(guideUrl, '_blank');
+    });
 }
 
 function displayChangelog() {
     ptreCurrentView = displayChangelog;
-    setupMainBox('Changelog', 'Changelog');
-    // ptreChangelogHTML is generated at build time from CHANGELOG.md (see build.sh)
-    var content = '<div class="ptreCategoryTitle">Versions:</div>' + ptreChangelogHTML;
-    content += '<div><hr></div><a href="https://github.com/ogame-paye-ton-re/easyptre/blob/master/CHANGELOG.md" target="_blank">Full changelog on GitHub</a>';
+    setupMainBox(t('changelog.title'), 'Changelog');
+    // ptreChangelogHTML is generated at build time from CHANGELOG.md (see build.sh): last versions only, in English
+    var content = '<div class="ptreCategoryTitle">' + t('changelog.lastVersions') + '</div>' + ptreChangelogHTML;
+    content += '<div><hr></div><a href="https://github.com/ogame-paye-ton-re/easyptre/blob/master/CHANGELOG.md" target="_blank">' + t('changelog.fullLink') + '</a>';
     document.getElementById('ptreMainContent').innerHTML = content;
 }
 
 function displayUpdateBox() {
     ptreCurrentView = displayUpdateBox;
-    setupMainBox('EasyPTRE Updates', 'Updates');
-    var content = ptreSection('Check for updates', 'Last check: ' + getUnixTSLabel(GM_getValue(ptreLastAvailableVersionRefresh, 0)), ptreButton('forceCheckVersionButton', 'CHECK VERSION NOW'));
-    content += ptreSection('Automatic updates', 'Tampermonkey should automatically update EasyPTRE when an update is available. It may take some time to be triggered, though.');
-    content += ptreSection('Manual update', 'If you want to proceed to a manual update here is how to:<ol class="ptreList">'
-        + '<li>Click on Tampermonkey Extension in the top right corner of your browser</li>'
-        + '<li>Click on "Dashboard"</li>'
-        + '<li>Click on "Installed Userscripts" tab</li>'
-        + '<li>Select "EasyPTRE" checkbox</li>'
-        + '<li>From the dropdown menu called "Please choose an option", select "Trigger Update"</li>'
-        + '<li>Press "Start"</li>'
-        + '<li>(optionnal) If TamperMonkey proposes "Overwrite", validate it</li>'
-        + '<li>Update should be done</li>'
+    setupMainBox(t('updates.title'), 'Updates');
+    var content = ptreSection(t('updates.check.title'), t('updates.check.lastCheck', {date: getUnixTSLabel(GM_getValue(ptreLastAvailableVersionRefresh, 0))}),
+        ptreButton('forceCheckVersionButton', t('updates.check.button')));
+    content += ptreSection(t('updates.auto.title'), t('updates.auto.text'));
+    content += ptreSection(t('updates.manual.title'), t('updates.manual.intro') + '<ol class="ptreList">'
+        + ['step1', 'step2', 'step3', 'step4', 'step5', 'step6', 'step7'].map(step => '<li>' + t('updates.manual.' + step) + '</li>').join('')
         + '</ol>');
     document.getElementById('ptreMainContent').innerHTML = content;
     document.getElementById('forceCheckVersionButton').addEventListener('click', function() {
-        displayUpdateVersionMessage("Checking...");
+        displayUpdateVersionMessage(t('updates.check.checking'));
         updateLastAvailableVersion(true);
     });
 }
 
 function displayToolsCompatibility() {
     ptreCurrentView = displayToolsCompatibility;
-    setupMainBox('Tools Compatibility', 'ToolsCompatibility');
+    setupMainBox(t('compat.title'), 'ToolsCompatibility');
     var content = '';
     if (isOGLEnabled() || isOGIEnabled()) {
-        content += ptreMessageBlock('warning', 'OGLight or OGInfinity is enabled: some EasyPTRE features are disabled to leave priority to your favorite tool, OGL / OGI. Please also add your PTRE TeamKey into OGL / OGI.'
-            + '<br><br>EasyPTRE is still managing some tasks like:<ul class="ptreList"><li>Galaxy Event Explorer Infos (in galaxy view)</li><li>Lifeforms/combat researchs sync (for PTRE spy reports)</li><li>Phalanx infos sharing (in galaxy view or Discord)</li></ul>');
+        content += ptreMessageBlock('warning', t('compat.oglOgi') + '<br><br>' + t('compat.oglOgiStill') + '<ul class="ptreList"><li>' + t('compat.oglOgiTask1') + '</li><li>'
+            + t('compat.oglOgiTask2') + '</li><li>' + t('compat.oglOgiTask3') + '</li></ul>');
     }
     if (isAGREnabled()) {
-        content += ptreMessageBlock('warning', 'AGR is enabled. Your AGR target list can be synced to PTRE');
+        content += ptreMessageBlock('warning', t('compat.agr'));
     }
     if (content == '') {
-        content = ptreMessageBlock('info', 'No other tool detected (AGR / OGLight / OGInfinity): every EasyPTRE feature is enabled.');
+        content = ptreMessageBlock('info', t('compat.none'));
     }
 
     document.getElementById('ptreMainContent').innerHTML = content;
@@ -2982,7 +3057,7 @@ function displayGalaxyTracking() {
 
 function displayAGRTargetsList() {
     ptreCurrentView = displayAGRTargetsList;
-    setupMainBox('AGR Targets', 'AGRTargets');
+    setupMainBox(t('nav.agrTargets'), 'AGRTargets');
 
     var isAGROn = false;
     if (isAGREnabled()) {
@@ -2993,7 +3068,7 @@ function displayAGRTargetsList() {
     var targetList = [];
     var listHtml;
     if (!isAGROn) {
-        listHtml = ptreMessageBlock('error', 'AGR is not enabled.');
+        listHtml = ptreMessageBlock('error', t('targets.agr.disabled'));
     } else {
         const targetJSON = GM_getValue(ptreAGRPlayerListJSON, '');
         if (targetJSON != '') {
@@ -3004,18 +3079,19 @@ function displayAGRTargetsList() {
             const checked = privateTargetIds.has(String(PlayerCheck.id)) ? ' checked' : '';
             return {id: 'rawPLayer_' + PlayerCheck.id, cells: [
                 PlayerCheck.pseudo,
-                {html: ptreButton('btnGetPlayerInfos' + PlayerCheck.id, 'FLEET'), align: 'center'},
-                {html: '<a href="' + buildPTRELinkToPlayer(PlayerCheck.id) + '" target="_blank">Profile</a>', align: 'center'},
+                {html: ptreButton('btnGetPlayerInfos' + PlayerCheck.id, t('targets.fleetButton')), align: 'center'},
+                {html: '<a href="' + buildPTRELinkToPlayer(PlayerCheck.id) + '" target="_blank">' + t('targets.profileLink') + '</a>', align: 'center'},
                 {html: '<input class="sharedTargetStatus" id="ptrePrivateTarget_' + PlayerCheck.id + '" data-player-id="' + PlayerCheck.id + '" type="checkbox"' + checked + '>', align: 'center'},
                 {html: '<a class="tooltip" id="removePlayerFromListBySettings_' + PlayerCheck.id + '" style="cursor:pointer;"><img class="mouseSwitch" src="' + imgSupPlayer + '" height="12" width="12"></a>', align: 'center'},
             ]};
         });
-        listHtml = '<span class="ptreSmall">This list is based on your AGR list (' + targetList.length + ' targets)</span><br><br>'
-            + ptreTable(rows, {header: ['Player Name', 'Fleet Infos', 'PTRE Profile', 'Keep Private', 'Remove Target'], empty: '<span class="ptreWarning">No AGR target.</span>'});
+        listHtml = '<span class="ptreSmall">' + t('targets.agr.desc', {count: targetList.length}) + '</span><br><br>'
+            + ptreTable(rows, {header: [t('targets.header.player'), t('targets.header.fleet'), t('targets.header.profile'), t('targets.header.private'), t('targets.header.remove')],
+                empty: '<span class="ptreWarning">' + t('targets.agr.empty') + '</span>'});
     }
     var content = '<div id="targetsListDiv">';
-    content += ptreSection('AGR Target List', '<a href="https://ptre.chez.gg/?country=' + country + '&univers=' + universe + '&page=players_list" target="_blank">Manage list on PTRE website</a><br><br>' + listHtml,
-        ptreButton('reloadLocalList', '&#8635; RELOAD LOCAL LIST') + ptreButton('synctTargetsWithPTRE', '&#8635; SYNC TARGETS'));
+    content += ptreSection(t('targets.agr.title'), t('targets.manageLink', {url: 'https://ptre.chez.gg/?country=' + country + '&univers=' + universe + '&page=players_list'}) + '<br><br>' + listHtml,
+        ptreButton('reloadLocalList', '&#8635; ' + t('targets.reloadButton')) + ptreButton('synctTargetsWithPTRE', '&#8635; ' + t('targets.syncButton')));
     content += '</div>';
     document.getElementById('ptreMainContent').innerHTML = content;
 
@@ -3031,7 +3107,7 @@ function displayAGRTargetsList() {
     Array.from(document.getElementsByClassName('sharedTargetStatus')).forEach(function(target) {
         target.addEventListener("click", function (event) {
             var status = toogleTargetPrivateStatus(target.dataset.playerId);
-            displayPTREPopUpMessage('Target is now ' + status, 'info');
+            displayPTREPopUpMessage(t('targets.privateStatusChanged', {status: status}), 'info');
         });
     });
     // Action: Player Infos + Delete
@@ -3049,7 +3125,7 @@ function displayAGRTargetsList() {
 
 function displayPTRETargetsList() {
     ptreCurrentView = displayPTRETargetsList;
-    setupMainBox('PTRE Targets', 'PTRETargets');
+    setupMainBox(t('nav.ptreTargets'), 'PTRETargets');
 
     var targetListPTRE = [];
     const targetJSON = GM_getValue(ptrePTREPlayerListJSON, '');
@@ -3071,18 +3147,19 @@ function displayPTRETargetsList() {
     const rows = displayedTargets.map(function(PlayerCheck) {
         return {id: 'rawPLayer_' + PlayerCheck.id, cells: [
             PlayerCheck.pseudo,
-            {html: PlayerCheck.hot ? '<span class="ptreSuccess" title="Recently spied and shared to PTRE by your Team">HOT</span>' : 'Target', align: 'center'},
-            {html: ptreButton('btnGetPlayerInfos' + PlayerCheck.id, 'FLEET'), align: 'center'},
-            {html: '<a href="' + buildPTRELinkToPlayer(PlayerCheck.id) + '" target="_blank">Profile</a>', align: 'center'},
+            {html: PlayerCheck.hot ? '<span class="ptreSuccess" title="' + t('targets.ptre.hotTitle') + '">' + t('targets.ptre.hot') + '</span>' : t('targets.ptre.target'), align: 'center'},
+            {html: ptreButton('btnGetPlayerInfos' + PlayerCheck.id, t('targets.fleetButton')), align: 'center'},
+            {html: '<a href="' + buildPTRELinkToPlayer(PlayerCheck.id) + '" target="_blank">' + t('targets.profileLink') + '</a>', align: 'center'},
             {html: PlayerCheck.ptreTarget ? '<a class="tooltip" id="removePlayerFromListBySettings_' + PlayerCheck.id + '" style="cursor:pointer;"><img class="mouseSwitch" src="' + imgSupPlayer + '" height="12" width="12"></a>' : '-', align: 'center'},
         ]};
     });
     var content = '<div id="targetsListDiv">';
-    content += ptreSection('PTRE Team Target List',
-        '<a href="https://ptre.chez.gg/?country=' + country + '&univers=' + universe + '&page=players_list" target="_blank">Manage list on PTRE website</a><br>'
-        + '<span class="ptreSmall">Common list with your Team (' + targetListPTRE.length + ' targets, ' + hotTargets.length + ' <span class="ptreSuccess">HOT</span>: recently spied by your Team)</span><br><br>'
-        + ptreTable(rows, {header: ['Player Name', 'Type', 'Fleet Infos', 'PTRE Profile', 'Remove Target'], empty: '<span class="ptreWarning">No PTRE target: sync targets to get your Team list.</span>'}),
-        ptreButton('reloadLocalList', '&#8635; RELOAD LOCAL LIST') + ptreButton('synctTargetsWithPTRE', '&#8635; SYNC TARGETS'));
+    content += ptreSection(t('targets.ptre.title'),
+        t('targets.manageLink', {url: 'https://ptre.chez.gg/?country=' + country + '&univers=' + universe + '&page=players_list'}) + '<br>'
+        + '<span class="ptreSmall">' + t('targets.ptre.desc', {targets: targetListPTRE.length, hot: hotTargets.length}) + '</span><br><br>'
+        + ptreTable(rows, {header: [t('targets.header.player'), t('targets.header.type'), t('targets.header.fleet'), t('targets.header.profile'), t('targets.header.remove')],
+            empty: '<span class="ptreWarning">' + t('targets.ptre.empty') + '</span>'}),
+        ptreButton('reloadLocalList', '&#8635; ' + t('targets.reloadButton')) + ptreButton('synctTargetsWithPTRE', '&#8635; ' + t('targets.syncButton')));
     content += '</div>';
     document.getElementById('ptreMainContent').innerHTML = content;
 
@@ -3111,7 +3188,7 @@ function displayPTRETargetsList() {
 
 function displaySharedData() {
     ptreCurrentView = displaySharedData;
-    setupMainBox('Shared Data', 'Data');
+    setupMainBox(t('nav.sharedData'), 'Data');
     const currentTime = getIGCurrentTS();
     var dataList = [];
     const dataJSON = GM_getValue(ptreDataToSync, '');
@@ -3133,32 +3210,32 @@ function displaySharedData() {
         {html: elem.coords + 'L', align: 'center'},
         {html: elem.val == -1 ? '<span class="ptreWarning">???</span>' : elem.val, align: 'center'},
     ]);
-    var phalanxColumn = ptreTable(phalanxRows, {header: ['Coords', 'Level'], empty: '<span class="ptreWarning">No phalanx</span>'});
-    phalanxColumn += 'Total: ' + phalanxList.length + ' phalanx<br><span class="ptreSmall">Empty: ' + missingPhalanx + '</span><br><br>';
+    var phalanxColumn = ptreTable(phalanxRows, {header: [t('data.phalanx.coords'), t('data.phalanx.level')], empty: '<span class="ptreWarning">' + t('data.phalanx.none') + '</span>'});
+    phalanxColumn += t('data.phalanx.total', {count: phalanxList.length}) + '<br><span class="ptreSmall">' + t('data.phalanx.empty', {count: missingPhalanx}) + '</span><br><br>';
     phalanxColumn += '<a href="https://ptre.chez.gg/?page=phalanx_debug" target="_blank">Phalanx Debug</a><br><br>';
-    phalanxColumn += ptreButton('refreshEmpireMoonDataButton', '&#8635; UPDATE') + '<br><span id="ptreEmpireMoonLastRefreshField">' + getLastUpdateLabel(getConfig('empireMoonLastRefresh')) + '</span>';
+    phalanxColumn += ptreButton('refreshEmpireMoonDataButton', '&#8635; ' + t('data.phalanx.updateButton')) + '<br><span id="ptreEmpireMoonLastRefreshField">' + getLastUpdateLabel(getConfig('empireMoonLastRefresh')) + '</span>';
 
     // Hot targets
     const hotRows = Object.values(highlightedPlayersList).filter(elem => elem.status == "hot").map(elem => [{html: elem.name, align: 'center'}]);
-    const hotColumn = ptreTable(hotRows, {header: ['Player'], empty: '-'}) + '<span class="ptreSuccess">Players recently spied</span>';
+    const hotColumn = ptreTable(hotRows, {header: [t('data.player')], empty: '-'}) + '<span class="ptreSuccess">' + t('data.hot.desc') + '</span>';
 
     // Do Not Probe
     const dnpRows = Object.values(highlightedPlayersList).filter(elem => elem.status == "dnp").map(elem => [
         {html: elem.name, align: 'center'},
-        {html: Math.round((elem.ts - currentTime) / 60) + ' min', align: 'center'},
+        {html: t('data.dnp.minutes', {minutes: Math.round((elem.ts - currentTime) / 60)}), align: 'center'},
     ]);
-    const dnpColumn = ptreTable(dnpRows, {header: ['Player', 'Duration'], empty: '-'}) + '<span class="ptreError">Do not probe those players</span><br>This feature requires Live Update';
+    const dnpColumn = ptreTable(dnpRows, {header: [t('data.player'), t('data.dnp.duration')], empty: '-'}) + '<span class="ptreError">' + t('data.dnp.desc') + '</span><br>' + t('data.dnp.liveUpdate');
 
     // Galaxy events
-    const eventsColumn = 'Galaxy Events count:<br><span class="ptreSuccess">' + galaEventsList.length + '</span><br><br>'
-        + 'You may display events in<br>the <span class="ptreSuccess">PTRE toolbar</span><br><br>(<a href="/game/index.php?page=ingame&component=galaxy">on galaxy page</a>)';
+    const eventsColumn = t('data.events.count') + '<br><span class="ptreSuccess">' + galaEventsList.length + '</span><br><br>'
+        + t('data.events.desc', {url: '/game/index.php?page=ingame&component=galaxy'});
 
     const column = (title, html) => '<div class="ptreColumn"><div class="ptreSubTitle">' + title + '</div>' + html + '</div>';
-    var content = ptreSection('Synced data', '<div class="ptreColumns">'
-        + column('Phalanx', phalanxColumn)
-        + column('Hot Targets', hotColumn)
-        + column('Do Not Probe', dnpColumn)
-        + column('Recent Galaxy Events', eventsColumn)
+    var content = ptreSection(t('data.title'), '<div class="ptreColumns">'
+        + column(t('data.phalanx.title'), phalanxColumn)
+        + column(t('data.hot.title'), hotColumn)
+        + column(t('data.dnp.title'), dnpColumn)
+        + column(t('data.events.title'), eventsColumn)
         + '</div>');
 
     if (getConfig('enableConsoleDebug')) {
@@ -3214,7 +3291,7 @@ function validatePurgeGalaxyTracking() {
 
 function displayAllSharedNotes() {
     ptreCurrentView = displayAllSharedNotes;
-    setupMainBox('Shared Notes', 'SharedNotes');
+    setupMainBox(t('nav.sharedNotes'), 'SharedNotes');
 
     const TKey = getConfig('teamKey');
     if (TKey == '') {
@@ -3546,7 +3623,7 @@ function processGalaxyUpdates(galaxy, system, newSystemInfos, additionnalSSInfos
                 }
             })
             .catch(function(error) {
-                displayGalaxyMiniMessage('Galaxy push failed (' + error.message + ')');
+                displayGalaxyMiniMessage(t('sync.galaxy.pushFailed', {reason: error.playerMessage || error.message}));
             });
         consoleDebug('[GALAXY] [' + galaxy + ':' + system + '] Pushing ' + updatedPositions + ' Galaxy updates to PTRE');
     }
@@ -3571,7 +3648,7 @@ function processPlayerActivities(galaxy, system, activityTab) {
             }
         })
         .catch(function(error) {
-            displayGalaxyMiniMessage('Activities push failed (' + error.message + ')');
+            displayGalaxyMiniMessage(t('sync.activities.pushFailed', {reason: error.playerMessage || error.message}));
         });
     consoleDebug('[GALAXY] [' + galaxy + ':' + system + '] Pushing Activities to PTRE');
 }
@@ -3581,7 +3658,7 @@ function processPlayerActivities(galaxy, system, activityTab) {
 function getPlayerInfos(playerID, pseudo) {
     const TKey = getConfig('teamKey');
     ptreCurrentView = () => getPlayerInfos(playerID, pseudo);
-    setupMainBox("Player " + pseudo, null);
+    setupMainBox(t('sync.player.title', {player: pseudo}), null);
     if (TKey == '') {
         displayPTREPopUpMessage(ptreMissingTKMessage, 'error');
         updateHtmlById('ptreMainContent', ptreMessageBlock('error', ptreMissingTKMessage));
@@ -3592,12 +3669,12 @@ function getPlayerInfos(playerID, pseudo) {
             var content = '';
             if (reponse.code == 1) {
                 const rows = reponse.fleet_json.map(function(item) {
-                    const shipName = ptreShipNames[item.ship_type] || 'Ship ' + item.ship_type;
+                    const shipName = getShipName(item.ship_type);
                     return [shipName, {html: '<span class="ptre_ship ptre_ship_' + item.ship_type + '"></span>', align: 'center'}, {html: '<span class="ptreBold">' + setNumber(item.count) + '</span>', align: 'right'}];
                 });
-                content = ptreSection('Best known fleet',
-                    'Player: ' + pseudo + ' | Fleet points: <b>' + setNumber(reponse.top_sr_fleet_points) + '</b> | <a href="' + buildPTRELinkToPlayer(playerID) + '" target="_blank">PTRE Profile</a> | <a href="' + reponse.top_sr_link + '" target="_blank">Best Spy Report</a><br><br>'
-                    + ptreTable(rows, {header: ['Ship', '', 'Count'], empty: '-'}));
+                content = ptreSection(t('sync.fleet.title'),
+                    t('sync.fleet.summary', {player: pseudo, points: setNumber(reponse.top_sr_fleet_points), profileUrl: buildPTRELinkToPlayer(playerID), reportUrl: reponse.top_sr_link}) + '<br><br>'
+                    + ptreTable(rows, {header: [t('sync.fleet.ship'), '', t('sync.fleet.count')], empty: '-'}));
             } else {
                 content = ptreMessageBlock('error', reponse.message);
                 addToLogs('[PLAYER INFOS] ' + reponse.message);
@@ -3615,8 +3692,8 @@ function updateGalaxyBoxWithEventsAndPlayerNote(playerId, galaxy, system, pos) {
         // Check if Galaxy Box is still waiting the infos
         if (document.getElementById("ptreGalaxyPlayerNoteStatus-" + playerId) || document.getElementById("ptreGalaxyPosEvent-" + galaxy + ":" + system + ":" + pos)) {
             consoleDebug("[POP-UP] Getting Player notes");
-            updateHtmlById("ptreGalaxyPlayerNoteStatus-" + playerId, "Loading note...");
-            updateHtmlById("ptreGalaxyPosEvent-" + galaxy + ":" + system + ":" + pos, ptreLoading("Loading events..."));
+            updateHtmlById("ptreGalaxyPlayerNoteStatus-" + playerId, t('sync.note.loading'));
+            updateHtmlById("ptreGalaxyPosEvent-" + galaxy + ":" + system + ":" + pos, ptreLoading(t('sync.events.loading')));
             ptreRequest(urlPTREIngamePopUp, {params: {team_key: TKey, action: 'get', player_id: playerId, galaxy: galaxy, system: system, pos: pos}})
                 .then(function (reponseDecode) {
                     consoleDebug("[POP-UP] [FROM PTRE] " + reponseDecode.message);
@@ -3649,7 +3726,7 @@ function pushPlayerNote(playerId) {
     if (TKey != '') {
         if (document.getElementById("ptreGalaxyPlayerNote-" + playerId)) {
             if (document.getElementById("ptreGalaxyPlayerNoteStatus-" + playerId)) {
-                document.getElementById("ptreGalaxyPlayerNoteStatus-" + playerId).innerHTML = "Saving note...";
+                document.getElementById("ptreGalaxyPlayerNoteStatus-" + playerId).innerHTML = t('sync.note.saving');
             }
             const note = document.getElementById("ptreGalaxyPlayerNote-" + playerId).value;
             consoleDebug("[IG NOTES] Saving note for " + playerId);
@@ -3674,7 +3751,7 @@ function updateGalaxyBoxWithPlayerRanks(playerId) {
             consoleDebug("[POP-UP] Rank update canceled");
             return;
         }
-        updateHtmlById("ptreGalaxyPlayerRanksPopUp", ptreLoading("Loading ranks..."));
+        updateHtmlById("ptreGalaxyPlayerRanksPopUp", ptreLoading(t('sync.ranks.loading')));
         ptreRequest(urlPTREGetRanks, {params: {team_key: TKey, player_id: playerId}})
             .then(function(reponseDecode) {
                 consoleDebug("[POP-UP] [FROM PTRE] " + reponseDecode.message);
@@ -3693,11 +3770,11 @@ function updateGalaxyBoxWithPlayerRanks(playerId) {
                                 diff = "+" + setNumber(Number(rank.total_score) - Number(previousRank.total_score));
                             }
                         }
-                        const when = (i == 0) ? "at midnight" : i + " days ago";
-                        return [{html: when, align: 'center'}, {html: setNumber(rank.total_score) + ' pts', align: 'right'},
+                        const when = (i == 0) ? t('sync.ranks.midnight') : t('tools.time.daysAgo', {days: i});
+                        return [{html: when, align: 'center'}, {html: t('sync.ranks.points', {points: setNumber(rank.total_score)}), align: 'right'},
                             {html: '<span class="' + classR + '">' + diff + '</span>', align: 'right'}, {html: '#' + rank.total_rank, align: 'center'}];
                     });
-                    updateHtmlById("ptreGalaxyPlayerRanksPopUp", ptreTable(rows, {header: ['Date', 'Points', 'Points diff', 'Global rank'], empty: '-'}));
+                    updateHtmlById("ptreGalaxyPlayerRanksPopUp", ptreTable(rows, {header: [t('sync.ranks.date'), t('sync.ranks.pointsHeader'), t('sync.ranks.diff'), t('sync.ranks.rank')], empty: '-'}));
                 } else {
                     updateHtmlById("ptreGalaxyPlayerRanksPopUp", ptreMessageBlock('error', reponseDecode.message));
                     addToLogs('[RANKS] ' + reponseDecode.message);
@@ -3724,8 +3801,8 @@ function getPhalanxInfosFromGala() {
     }
     var warning = '';
     ptreCurrentView = getPhalanxInfosFromGala;
-    setupMainBox('Friends & Phalanx', 'FriendsPhalanx');
-    document.getElementById('ptreMainContent').innerHTML = ptreLoading("Loading info for " + galaxy + ":" + system + "...");
+    setupMainBox(t('nav.friendsPhalanx'), 'FriendsPhalanx');
+    document.getElementById('ptreMainContent').innerHTML = ptreLoading(t('sync.loadingCoords', {coords: galaxy + ':' + system}));
     const teamKey = getConfig('teamKey');
 
     if (teamKey == '') {
@@ -3739,13 +3816,13 @@ function getPhalanxInfosFromGala() {
         dataJSON = GM_getValue(ptreBuddiesList, '');
         if (dataJSON != '') {
             if ((currentTime - getConfig('buddiesListLastRefresh')) > 7*24*60*60) {
-                warning = ptreMessageBlock('warning', '<span class="ptreWarning">Buddies list might be outdated: </span> <a href="/game/index.php?page=ingame&component=buddies">Visit buddies page to update your friends list</a>');
+                warning = ptreMessageBlock('warning', t('sync.buddies.outdated', {url: '/game/index.php?page=ingame&component=buddies'}));
             }
         } else {
-            warning = ptreMessageBlock('warning', '<span class="ptreWarning">Buddies list is empty: </span> <a href="/game/index.php?page=ingame&component=buddies">Visit buddies page to add your friends to this view</a>');
+            warning = ptreMessageBlock('warning', t('sync.buddies.empty', {url: '/game/index.php?page=ingame&component=buddies'}));
         }
     } else {
-        warning = ptreMessageBlock('warning', '<span class="ptreWarning">Buddies list is not managed: you may enable it in EasyPTRE settings</span>');
+        warning = ptreMessageBlock('warning', '<span class="ptreWarning">' + t('sync.buddies.disabled') + '</span>');
     }
 
     ptreRequest(urlPTREGetPhalanxInfos, {params: {team_key: teamKey, galaxy: galaxy, system: system}, body: dataJSON})
@@ -3768,8 +3845,8 @@ function getGEEInfosFromGala() {
     var system = splitted[1];
     var position = splitted[2];
     ptreCurrentView = getGEEInfosFromGala;
-    setupMainBox('Galaxy Events Explorer', 'GalaxyEvents');
-    document.getElementById('ptreMainContent').innerHTML = ptreLoading("Loading info for " + galaxy + ":" + system + ":" + position + "...");
+    setupMainBox(t('nav.galaxyEvents'), 'GalaxyEvents');
+    document.getElementById('ptreMainContent').innerHTML = ptreLoading(t('sync.loadingCoords', {coords: galaxy + ':' + system + ':' + position}));
     const teamKey = getConfig('teamKey');
     if (teamKey == '') {
         document.getElementById('ptreMainContent').innerHTML = ptreMessageBlock('error', ptreMissingTKMessage);
@@ -3791,7 +3868,7 @@ function getGEEInfosFromGala() {
 // This function fetchs last multi-player Fight Events for the current universe (proxied via PTRE to XPD)
 function getFightEventsFromXPD() {
     ptreCurrentView = getFightEventsFromXPD;
-    setupMainBox('Fight Events', 'FightEvents');
+    setupMainBox(t('nav.fightEvents'), 'FightEvents');
     const teamKey = getConfig('teamKey');
     if (teamKey == '') {
         document.getElementById('ptreMainContent').innerHTML = ptreMessageBlock('error', ptreMissingTKMessage);
@@ -3901,7 +3978,7 @@ function syncWithPTRE({push = [], pull = [], mode = 'auto'} = {}) {
                     updateHtmlById("ptreLastTeamDataSyncField", getLastUpdateLabel(currentTime));
                 }
                 if (mode == 'manual') {
-                    displayPTREPopUpMessage(reponseDecode.message_debug + (privateTargetsCount > 0 ? ' (' + privateTargetsCount + ' private targets not sent)' : ''), 'success');
+                    displayPTREPopUpMessage(reponseDecode.message_debug + (privateTargetsCount > 0 ? ' ' + t('sync.targets.privateNotSent', {count: privateTargetsCount}) : ''), 'success');
                 }
             } else {
                 addToLogs('[SYNC] ' + reponseDecode.message_debug);
@@ -4043,8 +4120,8 @@ function updateDataFromEmpireMoonPage(mode = 'auto') {
         var moons = data.moons;
         if (!moons || Object.keys(moons).length === 0) {
             addToLogs('[EMPIRE] No moons found in Account Info');
-            updateHtmlById("ptreEmpireMoonLastRefreshField", 'No phalanx data found in Account Info');
-            return done('warning', 'No phalanx data found in Account Info');
+            updateHtmlById("ptreEmpireMoonLastRefreshField", t('sync.phalanx.notFound'));
+            return done('warning', t('sync.phalanx.notFound'));
         }
 
         var newPhalanxList = [];
@@ -4079,17 +4156,17 @@ function updateDataFromEmpireMoonPage(mode = 'auto') {
             updateHtmlById("ptreEmpireMoonLastRefreshField", getLastUpdateLabel(currentTime));
 
             addToLogs('[EMPIRE] Updated ' + newPhalanxList.length + ' phalanx (min: ' + levelMin + ' | max: ' + levelMax + ')');
-            return done('success', 'Phalanx updated: ' + newPhalanxList.length + ' moons (min: ' + levelMin + ' | max: ' + levelMax + ')');
+            return done('success', t('sync.phalanx.updated', {count: newPhalanxList.length, min: levelMin, max: levelMax}));
         } else {
             addToLogs('[EMPIRE] No phalanx found in Account Info response');
-            updateHtmlById("ptreEmpireMoonLastRefreshField", 'No phalanx data found in Account Info');
-            return done('warning', 'No phalanx data found in Account Info');
+            updateHtmlById("ptreEmpireMoonLastRefreshField", t('sync.phalanx.notFound'));
+            return done('warning', t('sync.phalanx.notFound'));
         }
     })
     .catch(function(error) {
         console.error("[EasyPTRE] Can't fetch account info ", error);
-        updateHtmlById("ptreEmpireMoonLastRefreshField", 'Failed to fetch Account Info');
-        return done('error', 'Failed to fetch Account Info');
+        updateHtmlById("ptreEmpireMoonLastRefreshField", t('sync.phalanx.fetchFailed'));
+        return done('error', t('sync.phalanx.fetchFailed'));
     });
 }
 // ****************************************
@@ -4331,7 +4408,7 @@ function improveGalaxyTable() {
                     btn.className = 'ptreGalaxyActionBtn';
                     btn.style.border = getGalaxyPosBorderStyle(newSystemToStore[pos].playerId, galaEventDetected, highlightedPlayersList, currentTime);
                     // Display button
-                    btn.innerHTML = '<a class="tooltip" title="PTRE actions"><img id="ptreActionPos-' + galaxy + ":" + system + ":" + pos + '" style="cursor:pointer;" class="mouseSwitch" src="' + imgPTREOK + '" height="' + imgSize + 'px" width="' + imgSize + 'px"></a>';
+                    btn.innerHTML = '<a class="tooltip" title="' + t('core.galaxy.actionsTitle') + '"><img id="ptreActionPos-' + galaxy + ":" + system + ":" + pos + '" style="cursor:pointer;" class="mouseSwitch" src="' + imgPTREOK + '" height="' + imgSize + 'px" width="' + imgSize + 'px"></a>';
                     cellPlayerName.appendChild(btn);
                     // Add action
                     btn.addEventListener('click', function (event) {
@@ -4433,7 +4510,7 @@ function updateLastAvailableVersion(force = false) {
                 if (result.status == 200) {
                     const versionMatch = result.responseText.match(/@version\s+(\S+)/);
                     if (!versionMatch) {
-                        displayUpdateVersionMessage('<span class="ptreError">Cant read last version</span>');
+                        displayUpdateVersionMessage('<span class="ptreError">' + t('core.update.cantReadVersion') + '</span>');
                         consoleDebug('[OPENJS] Cant find @version in meta file');
                         return;
                     }
@@ -4444,14 +4521,14 @@ function updateLastAvailableVersion(force = false) {
                     GM_setValue(ptreLastAvailableVersionRefresh, currentUnixTS);
                     refreshMenuButton();
                     if (isNewerVersion(availableVersion, GM_info.script.version)) {
-                        displayUpdateVersionMessage('<span class="ptreError">New version '+ availableVersion + ' is available. You need to update <a href="https://openuserjs.org/scripts/GeGe_GM/EasyPTRE" target="_blank">EasyPTRE</a> version.</span>');
-                        displayPTREPopUpMessage("New EasyPTRE version available. Please update it.", 'warning');
+                        displayUpdateVersionMessage('<span class="ptreError">' + t('core.update.newVersion', {version: escapeHTML(availableVersion), url: ptreUpdateUrl}) + '</span>');
+                        displayPTREPopUpMessage(t('core.update.newVersionToast'), 'warning');
                         consoleDebug('[OPENJS] Version ' + availableVersion + ' is available');
                     } else {
-                        displayUpdateVersionMessage('<span class="ptreSuccess">EasyPTRE is up to date</span>');
+                        displayUpdateVersionMessage('<span class="ptreSuccess">' + t('core.update.upToDate') + '</span>');
                     }
                 } else {
-                    displayUpdateVersionMessage('<span class="ptreError">Error ' + result.status + ' (' + result.statusText + ')</span>');
+                    displayUpdateVersionMessage('<span class="ptreError">' + t('core.update.httpError', {status: result.status, statusText: escapeHTML(result.statusText)}) + '</span>');
                     consoleDebug('[OPENJS] Error while checking script version: ' + result.status + ' (' + result.statusText + ')');
                 }
             }
@@ -4552,7 +4629,7 @@ function checkForPTREUpdate() {
                         // Is update needed?
                         if (reponseDecode.update == 1) {
                             consoleDebug("[LIVE] Update needed!");
-                            displayPTREPopUpMessage("New update available");
+                            displayPTREPopUpMessage(t('core.liveUpdate.available'));
                             addToLogs("[LIVE] New update available");
                             setTimeout(() => syncWithPTRE({pull: ptreSyncPullTeamData}), 100);
                         } else {
@@ -4617,7 +4694,7 @@ async function globalPTRESync(mode = "auto") {
     if (currentTime < getConfig('lastGlobalSyncAttempt') + ptreMinSyncCooldown) {
         consoleDebug("[SYNC] Global sync skipped (" + ptreMinSyncCooldown + "-sec cooldown)");
         if (mode == 'manual') {
-            displayPTREPopUpMessage("Global sync skipped (" + ptreMinSyncCooldown + "-sec cooldown)", 'warning');
+            displayPTREPopUpMessage(t('core.sync.skipped', {seconds: ptreMinSyncCooldown}), 'warning');
         }
         return;
     }
@@ -4718,7 +4795,7 @@ function buildLinkToGalaxy(galaxy, system, position) {
 }
 
 function buildLinkToMoonBuilding(moonID) {
-    return '<a href="https://s'+universe+'-'+country+'.ogame.gameforge.com/game/index.php?page=ingame&component=facilities&cp='+moonID+'">Visit another Moon buildings</a>';
+    return '<a href="https://s'+universe+'-'+country+'.ogame.gameforge.com/game/index.php?page=ingame&component=facilities&cp='+moonID+'">' + t('tools.link.otherMoonFacilities') + '</a>';
 }
 
 function consoleDebug(message) {
@@ -4735,56 +4812,42 @@ function setNumber(x) {
     return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
 }
 
+// Elapsed time label (IG or Unix: both timestamps of the same type), colored by age
+function getElapsedTimeLabel(currentTS, ts) {
+    const nbMin = (currentTS - ts) / 60;
+    if (nbMin <= 1) {
+        return '<span class="ptreSuccess">' + t('tools.time.now') + '</span>';
+    } else if (nbMin < 60) {
+        const minutes = Number(round(nbMin, 0));
+        return '<span class="ptreSuccess">' + t('tools.time.minAgo', {count: minutes}) + '</span>';
+    } else if (nbMin < 24*60) {
+        const hours = Number(round((currentTS - ts) / 3600, 0));
+        return '<span class="ptreWarning">' + t('tools.time.hoursAgo', {count: hours}) + '</span>';
+    }
+    const days = Number(round(nbMin/(24*60), 1));
+    return '<span class="ptreError">' + t('tools.time.daysAgo', {days: days.toLocaleString(ptreLang)}) + '</span>';
+}
+
 function getLastUpdateLabel(ts) {
-    var temp = "";
     const currentTime = getIGCurrentTS();
 
     if (ts == 0) {
-        return '<span class="ptreError">never updated</span>';
+        return '<span class="ptreError">' + t('common.never') + '</span>';
     } else if (currentTime >= ts) {
-        var nb_min = (currentTime - ts) / 60;
-        if (nb_min <= 1) {
-            temp = '<span class="ptreSuccess">updated now</span>';
-        } else if (nb_min < 60) {
-            temp = '<span class="ptreSuccess">updated ' + round(nb_min, 0) + ' mins ago</span>';
-        } else if (nb_min < 24*60) {
-            var nb_h = (currentTime - ts) / 3600;
-            temp = '<span class="ptreWarning">updated ' + round(nb_h, 0) + ' hours ago</span>';
-        } else {
-            temp = '<span class="ptreError">updated ' + round(nb_min/(24*60), 1) + ' days ago</span>';
-        }
-        return temp;
-    } else {
-        let inSec = ts - currentTime;
-        return "In " + inSec + " secs";
+        return getElapsedTimeLabel(currentTime, ts);
     }
-    return temp;
+    return t('tools.time.inSec', {count: ts - currentTime});
 }
 
 function getUnixTSLabel(ts) {
-    var temp = "";
     const currentUnixTS = getCurrentUnixTS();
 
     if (ts == 0) {
         return '<span class="ptreError">???</span>';
     } else if (currentUnixTS >= ts) {
-        var nb_min = (currentUnixTS - ts) / 60;
-        if (nb_min <= 1) {
-            temp = '<span class="ptreSuccess">now</span>';
-        } else if (nb_min < 60) {
-            temp = '<span class="ptreSuccess">' + round(nb_min, 0) + ' mins ago</span>';
-        } else if (nb_min < 24*60) {
-            var nb_h = (currentUnixTS - ts) / 3600;
-            temp = '<span class="ptreWarning">' + round(nb_h, 0) + ' hours ago</span>';
-        } else {
-            temp = '<span class="ptreError">' + round(nb_min/(24*60), 1) + ' days ago</span>';
-        }
-        return temp;
-    } else {
-        let inSec = ts - currentUnixTS;
-        return "In " + inSec + " secs";
+        return getElapsedTimeLabel(currentUnixTS, ts);
     }
-    return temp;
+    return t('tools.time.inSec', {count: ts - currentUnixTS});
 }
 
 // Decode a base64 string containing UTF-8 bytes (atob alone breaks non-ASCII chars)
@@ -4877,8 +4940,8 @@ function displayPTREPopUpMessage(message, type = 'info') {
     const toast = document.createElement('div');
     toast.className = 'ptreToast ptreToast-' + type;
     toast.innerHTML = '<span class="ptreToastIcon">' + icons[type] + '</span>'
-        + '<div class="ptreToastBody"><span class="ptreNotificationTitle">PTRE: </span>' + message + '</div>'
-        + '<span class="ptreToastClose" title="Close">&#10005;</span>';
+        + '<div class="ptreToastBody"><span class="ptreNotificationTitle">' + t('notif.toast.title') + ' </span>' + message + '</div>'
+        + '<span class="ptreToastClose" title="' + t('notif.toast.close') + '">&#10005;</span>';
     container.appendChild(toast);
 
     let timer = null;
@@ -4906,7 +4969,7 @@ function displayPTREPopUpMessage(message, type = 'info') {
 // Display message under galaxy view
 function displayGalaxyMiniMessage(message) {
     if (document.getElementById("fleetstatusrow")) {
-        document.getElementById("fleetstatusrow").innerHTML = '<div class="success">PTRE: ' + message + '</div>';
+        document.getElementById("fleetstatusrow").innerHTML = '<div class="success">' + t('notif.galaxy.message', {message: message}) + '</div>';
     } else {
         console.log("[EasyPTRE] Error. Cant display: " + message);
     }
@@ -4925,7 +4988,7 @@ function cleanGalaxyMiniMessage() {
 function getCurrentError() {
     const teamKey = getConfig('teamKey');
     if (teamKey != '' && !isValidTeamKey(teamKey)) {
-        return 'Invalid Team Key format: update it in EasyPTRE settings (looks like TM-XXXX-XXXX-XXXX-XXXX).';
+        return t('notif.error.invalidTeamKey');
     }
     return getConfig('lastError');
 }
@@ -4944,11 +5007,11 @@ function refreshMenuButton() {
     const error = getCurrentError();
     const state = (error != '') ? 'error' : (isUpdateAvailable() ? 'update' : '');
     const tooltip = (state == 'error')
-        ? '<span class="ptreError">EasyPTRE error:</span> ' + escapeHTML(error) + '<br>Click for details.'
-        : (state == 'update' ? 'New EasyPTRE version ' + escapeHTML(GM_getValue(ptreLastAvailableVersion, '')) + ' is available.<br>Click the PTRE icon to update.' : '');
+        ? t('notif.menu.errorTooltip', {error: escapeHTML(error)})
+        : (state == 'update' ? t('notif.menu.updateTooltip', {version: escapeHTML(GM_getValue(ptreLastAvailableVersion, ''))}) : '');
     tab.dataset.state = state;
     const menuName = document.getElementById('ptreMenuName');
-    menuName.textContent = (state == 'error') ? 'ERROR' : (state == 'update' ? 'UPDATE ME' : ptreToolName);
+    menuName.textContent = (state == 'error') ? t('notif.menu.error') : (state == 'update' ? t('notif.menu.update') : ptreToolName);
     menuName.classList.toggle('ptreError', state != '');
     document.getElementById('ptreMenuIcon').href = (state == 'update') ? ptreUpdateUrl : 'https://ptre.chez.gg';
     setPTRETooltip(document.getElementById('ptreMenuText'), tooltip, 'tooltipRight', '#optionPTRE');
@@ -4995,21 +5058,21 @@ function parsePlayerResearchs(json, mode) {
 
     if (mode == "tab") {
         // Character class label (mirrors PHP get_class_label)
-        var charClassHTML = 'No class';
-        if (characterClassId === 1) charClassHTML = '<img src="/img/ogame/collector.png" width="15px"> <span class="collector">Collector</span>';
-        else if (characterClassId === 2) charClassHTML = '<img src="/img/ogame/general.png" width="15px"> <span class="general">General</span>';
-        else if (characterClassId === 3) charClassHTML = '<img src="/img/ogame/discoverer.png" width="15px"> <span class="discoverer">Discoverer</span>';
+        var charClassHTML = t('web.techs.noClass');
+        if (characterClassId === 1) charClassHTML = '<img src="/img/ogame/collector.png" width="15px"> <span class="collector">' + t('web.techs.classCollector') + '</span>';
+        else if (characterClassId === 2) charClassHTML = '<img src="/img/ogame/general.png" width="15px"> <span class="general">' + t('web.techs.classGeneral') + '</span>';
+        else if (characterClassId === 3) charClassHTML = '<img src="/img/ogame/discoverer.png" width="15px"> <span class="discoverer">' + t('web.techs.classDiscoverer') + '</span>';
 
         // Alliance class label (1 Warriors / 2 Traders / 3 Researchers)
-        var allianceClassHTML = 'No alliance class';
-        if (allianceClassId === 1) allianceClassHTML = '<img src="/img/ogame/warriors.png" width="15px"> <span class="warriors">Warriors</span>';
-        else if (allianceClassId === 2) allianceClassHTML = '<img src="/img/ogame/traders.png" width="15px"> <span class="traders">Traders</span>';
-        else if (allianceClassId === 3) allianceClassHTML = '<img src="/img/ogame/class-researchers.png" width="15px"> <span class="researchers">Researchers</span>';
+        var allianceClassHTML = t('web.techs.noAllianceClass');
+        if (allianceClassId === 1) allianceClassHTML = '<img src="/img/ogame/warriors.png" width="15px"> <span class="warriors">' + t('web.techs.allianceClassWarriors') + '</span>';
+        else if (allianceClassId === 2) allianceClassHTML = '<img src="/img/ogame/traders.png" width="15px"> <span class="traders">' + t('web.techs.allianceClassTraders') + '</span>';
+        else if (allianceClassId === 3) allianceClassHTML = '<img src="/img/ogame/class-researchers.png" width="15px"> <span class="researchers">' + t('web.techs.allianceClassResearchers') + '</span>';
 
-        var str = '<h4>Class</h4>' + charClassHTML + ' &nbsp;|&nbsp; Alliance: ' + allianceClassHTML;
+        var str = '<h4>' + t('web.techs.classTitle') + '</h4>' + t('web.techs.classes', {playerClass: charClassHTML, allianceClass: allianceClassHTML});
 
         // Basic researches (icon + level)
-        str += '<h4>Researches</h4><div>';
+        str += '<h4>' + t('web.techs.researchTitle') + '</h4><div>';
         for (const rkey in obj.researches) {
             str += '<span style="display:inline-block; text-align:center; margin:3px 6px;">';
             str += '<img src="/img/ogame/mini/research_' + rkey + '.png"><br>';
@@ -5019,14 +5082,14 @@ function parsePlayerResearchs(json, mode) {
         str += '</div>';
 
         // Ship bonuses (from lifeform researches)
-        str += '<h4>Ship bonuses</h4>';
-        str += '<table width="60%" border="1"><tr><td style="padding: 5px" align="center">Ships</td>';
-        str+='<td style="padding: 5px" align="center"><img src="/img/ogame/speed.png" width="30px"><br>Speed</td>';
-        str+='<td style="padding: 5px" align="center"><img src="/img/ogame/armor.png" width="30px"><br>Armor</td>';
-        str+='<td style="padding: 5px" align="center"><img src="/img/ogame/shield.png" width="30px"><br>Shield</td>';
-        str+='<td style="padding: 5px" align="center"><img src="/img/ogame/weapon.png" width="30px"><br>Weapon</td>';
-        str+='<td style="padding: 5px" align="center"><img src="/img/ogame/cargo.png" width="30px"><br>Cargo</td>';
-        str+='<td style="padding: 5px" align="center"><br>Fuel</td></tr>';
+        str += '<h4>' + t('web.techs.shipBonusesTitle') + '</h4>';
+        str += '<table width="60%" border="1"><tr><td style="padding: 5px" align="center">' + t('web.techs.ships') + '</td>';
+        str+='<td style="padding: 5px" align="center"><img src="/img/ogame/speed.png" width="30px"><br>' + t('web.techs.speed') + '</td>';
+        str+='<td style="padding: 5px" align="center"><img src="/img/ogame/armor.png" width="30px"><br>' + t('web.techs.armor') + '</td>';
+        str+='<td style="padding: 5px" align="center"><img src="/img/ogame/shield.png" width="30px"><br>' + t('web.techs.shield') + '</td>';
+        str+='<td style="padding: 5px" align="center"><img src="/img/ogame/weapon.png" width="30px"><br>' + t('web.techs.weapon') + '</td>';
+        str+='<td style="padding: 5px" align="center"><img src="/img/ogame/cargo.png" width="30px"><br>' + t('web.techs.cargo') + '</td>';
+        str+='<td style="padding: 5px" align="center"><br>' + t('web.techs.fuel') + '</td></tr>';
     } else {
         out["0"] = {
             "class": characterClassId,
@@ -5357,10 +5420,10 @@ function parseConfigImport(text) {
     try {
         data = JSON.parse(text);
     } catch (e) {
-        throw new Error('Invalid file: this is not a JSON file.');
+        throw new Error(t('maint.import.notJson'));
     }
     if (!data || data.tool !== ptreToolName || data.type !== 'config' || !data.universes || typeof data.universes !== 'object') {
-        throw new Error('Invalid file: this is not an EasyPTRE configuration export.');
+        throw new Error(t('maint.import.notConfigExport'));
     }
     const universes = {};
     Object.keys(data.universes).forEach(function(uniKey) {
@@ -5370,7 +5433,7 @@ function parseConfigImport(text) {
         }
     });
     if (Object.keys(universes).length === 0) {
-        throw new Error('Invalid file: no universe configuration found.');
+        throw new Error(t('maint.import.noUniverse'));
     }
     const global = {};
     const panelPosition = data.global ? data.global.mainPanelPosition : null;
@@ -5698,11 +5761,16 @@ function ptreRequest(url, options = {}) {
     const startMiliTS = performance.now();
 
     return new Promise(function(resolve, reject) {
-        const fail = function(reason) {
+        // reason: English (logs), playerMessage: translated text displayed by getPTRERequestErrorLabel (reason if not given)
+        const fail = function(reason, playerMessage) {
             const duration = Math.round(performance.now() - startMiliTS);
             consoleDebug('[HTTP] ' + method + ' ' + endpoint + ' failed after ' + duration + ' ms: ' + reason);
             addToLogs('[HTTP] ' + endpoint + ': ' + reason);
-            reject(new Error(reason));
+            const error = new Error(reason);
+            if (playerMessage) {
+                error.playerMessage = playerMessage;
+            }
+            reject(error);
         };
 
         GM_xmlhttpRequest({
@@ -5724,7 +5792,7 @@ function ptreRequest(url, options = {}) {
                     json = JSON.parse(response.responseText);
                 } catch (e) {
                     consoleDebug('[HTTP] ' + endpoint + ' invalid JSON sample: ' + response.responseText.slice(0, 300));
-                    fail('Invalid JSON response (HTTP ' + response.status + ')');
+                    fail('Invalid JSON response (HTTP ' + response.status + ')', t('http.error.invalidResponse', {status: response.status}));
                     return;
                 }
                 consoleDebug('[HTTP] ' + method + ' ' + endpoint + ' -> ' + response.status + ' in ' + duration + ' ms');
@@ -5732,10 +5800,10 @@ function ptreRequest(url, options = {}) {
                 resolve(json);
             },
             onerror: function() {
-                fail('Unable to reach PTRE');
+                fail('Unable to reach PTRE', t('http.error.unreachable'));
             },
             ontimeout: function() {
-                fail('Timeout');
+                fail('Timeout', t('http.error.timeout'));
             }
         });
     });
@@ -5743,7 +5811,7 @@ function ptreRequest(url, options = {}) {
 
 // HTML label to display when a PTRE request failed
 function getPTRERequestErrorLabel(error) {
-    return '<span class="ptreError">PTRE request failed: ' + error.message + '</span>';
+    return '<span class="ptreError">' + t('http.error.requestFailed', {reason: error.playerMessage || error.message}) + '</span>';
 }
 // ****************************************
 // UI HELPERS
@@ -5828,7 +5896,7 @@ function ptreButton(id, label, className = '') {
     return '<div id="' + id + '" class="button btn_blue ptreButton' + (className ? ' ' + className : '') + '">' + label + '</div>';
 }
 
-function ptreLoading(text = 'Loading...') {
+function ptreLoading(text = t('common.loading')) {
     return '<div class="ptreLoading"><span class="ptreSpinner"></span>' + text + '</div>';
 }
 
@@ -6006,8 +6074,9 @@ function addOrionDeliveryTransporters() {
         line.dataset.ptreOrionKey = key;
         const box = document.createElement('span');
         box.className = 'ptreOrionTransportersBox tooltip';
-        box.title = 'EasyPTRE: transporters needed for the biggest wave (' + biggest.number + ')<br>Wave cargo: ' + biggest.cargo.toLocaleString()
-            + needed.map(ship => '<br>' + ptreShipNames[ship.id] + ': ' + ship.amount.toLocaleString() + ' (' + cargo[ship.id].toLocaleString() + ' each)').join('');
+        box.title = t('orion.transporters.title', {wave: biggest.number})
+            + '<br>' + t('orion.transporters.waveCargo', {cargo: biggest.cargo.toLocaleString()})
+            + needed.map(ship => '<br>' + t('orion.transporters.ship', {ship: getShipName(ship.id), amount: ship.amount.toLocaleString(), cargo: cargo[ship.id].toLocaleString()})).join('');
         box.innerHTML = '<img src="' + imgPTREOK + '" width="16" height="16">'
             + needed.map(ship => '<technology-icon regular ' + ptreOrionTransporterIcons[ship.id] + ' sq20></technology-icon>'
                 + '<span>' + ship.amount.toLocaleString() + '</span>').join('');
@@ -6257,7 +6326,7 @@ function createOrionInfosButton(coords) {
     const btn = document.createElement('img');
     btn.className = 'ptreOrionButton ptreIconAnim';
     // No title: hovering already displays the anomaly infos popup
-    btn.setAttribute('aria-label', 'EasyPTRE: anomaly infos');
+    btn.setAttribute('aria-label', t('orion.button.label'));
     btn.src = imgPTREOK;
     btn.width = 16;
     btn.height = 16;
@@ -6312,7 +6381,7 @@ function addOrionDangerBadge(coords, container, before) {
     icon.height = 12;
     const text = document.createElement('span');
     text.className = {danger: 'ptreError', warning: 'ptreWarning', safe: 'ptreSuccess'}[level];
-    text.textContent = level;
+    text.textContent = {danger: t('orion.danger.danger'), warning: t('orion.danger.warning'), safe: t('orion.danger.safe')}[level];
     badge.append(icon, text);
     bindOrionInfosPopUp(badge, coords, icon);
     container.insertBefore(badge, before);
@@ -6322,7 +6391,7 @@ function addOrionDangerBadge(coords, container, before) {
 function createOrionDisableInfo() {
     const info = document.createElement('span');
     info.className = 'tooltip ptreToolbarTitle';
-    info.title = 'EasyPTRE Orion Helper: it can be disabled<br>in EasyPTRE settings (Enable Orion Helper).';
+    info.title = t('orion.helper.disableInfo');
     info.innerHTML = '&#9432;';
     return info;
 }
@@ -6437,24 +6506,24 @@ function improveOrionScannerResults() {
             box.appendChild(badge);
         };
         if (rewards.hasPremium) {
-            addBadge('Premium item', 'ptreWarning', 'EasyPTRE: Premium item in possible rewards');
+            addBadge(t('orion.badge.premium'), 'ptreWarning', t('orion.badge.premiumTooltip'));
         }
         if (rewards.hasLithium) {
-            addBadge('Lithium', 'ptreWarning', 'EasyPTRE: Lithium in possible rewards' + (rewards.lithium ? '<br>Lithium reward: ' + rewards.lithium.toLocaleString() : ''));
+            addBadge(t('orion.badge.lithium'), 'ptreWarning', t('orion.badge.lithiumTooltip')
+                + (rewards.lithium ? '<br>' + t('orion.badge.lithiumReward', {amount: rewards.lithium.toLocaleString()}) : ''));
         }
         if (rewards.randomShips) {
-            addBadge('Random ships', 'ptreWarning', 'EasyPTRE: Random ships in possible rewards: ' + escapeHTML(rewards.randomShips)
-                + '<br>Unknown types: not counted in MSU/Li');
+            addBadge(t('orion.badge.randomShips'), 'ptreWarning', t('orion.badge.randomShipsTooltip', {ships: escapeHTML(rewards.randomShips)}));
         }
         if (!isNaN(ratio)) {
-            addBadge(ratio.toFixed(2) + ' MSU/Li' + (isNaN(hours) ? '' : ' (' + hours + 'h)'),
+            const costText = Math.round(cost).toLocaleString();
+            addBadge(isNaN(hours) ? t('orion.badge.msuLi', {ratio: ratio.toFixed(2)}) : t('orion.badge.msuLiHours', {ratio: ratio.toFixed(2), hours: hours}),
                 ratio >= target ? 'ptreSuccess' : ratio >= target * 0.75 ? 'ptreWarning' : 'ptreError',
-                'MSU: ' + Math.round(rewards.msu).toLocaleString()
-                + '<br>Lithium cost: ' + Math.round(cost).toLocaleString()
-                + (isNaN(hours) ? '' : ' (' + hours + 'h of production: ' + prod.toLocaleString() + '/h)')
-                + (rewards.lithium ? '<br>Lithium reward: ' + rewards.lithium.toLocaleString() : '')
-                + (rewards.randomShips ? '<br>Random ships: not counted' : '')
-                + '<br>Target: ' + target + ' MSU/Li (EasyPTRE settings)');
+                t('orion.msu.msu', {msu: Math.round(rewards.msu).toLocaleString()})
+                + '<br>' + (isNaN(hours) ? t('orion.msu.cost', {cost: costText}) : t('orion.msu.costHours', {cost: costText, hours: hours, prod: prod.toLocaleString()}))
+                + (rewards.lithium ? '<br>' + t('orion.badge.lithiumReward', {amount: rewards.lithium.toLocaleString()}) : '')
+                + (rewards.randomShips ? '<br>' + t('orion.msu.randomShips') : '')
+                + '<br>' + t('orion.msu.target', {target: target}));
         }
         if (box.childElementCount > 0) {
             box.appendChild(createOrionDisableInfo());
@@ -6470,9 +6539,9 @@ function improveOrionScannerResults() {
 
 // Scanner sort options (Orion Helper feature), saved in config: also in EasyPTRE settings
 const ptreOrionSortOptions = [
-    {name: 'orionSortMsuLi', label: 'Sort by MSU/Li'},
-    {name: 'orionSortMsu', label: 'Sort by MSU'},
-    {name: 'orionDeliveryFirst', label: 'Delivery missions first'},
+    {name: 'orionSortMsuLi', labelKey: 'orion.sort.msuLi'},
+    {name: 'orionSortMsu', labelKey: 'orion.sort.msu'},
+    {name: 'orionDeliveryFirst', labelKey: 'orion.sort.deliveryFirst'},
 ];
 
 // Settings to save for a sort option: both sorts are exclusive, enabling one disables the other
@@ -6516,7 +6585,7 @@ function addOrionScannerSortBar() {
                 updateOrionScannerSortBar();
                 sortOrionScannerResults();
             });
-            label.append(input, option.label);
+            label.append(input, t(option.labelKey));
             bar.appendChild(label);
         });
         bar.appendChild(createOrionDisableInfo());
@@ -6585,10 +6654,10 @@ function openPTREOrionPopUp(coords, html, anchor, pinned) {
     panel.id = 'ptreOrionPopUp';
     panel.className = 'ptrePopup';
     // Anomaly content is HTML from PTRE, displayed as-is
-    panel.innerHTML = '<div class="ptrePopupHeader"><span class="ptrePopupTitle">EasyPTRE Orion Box</span>'
-        + '<div id="btnCloseOrionPopUp" class="button btn_blue ptreHeaderBtn" title="Close">&#10005; Close</div></div>'
-        + '<div class="ptrePopupBody">' + ptreSection('Anomaly [' + coords + ']', html) + '</div>'
-        + '<div class="ptrePopupFooter ptreSmall">Hover an anomaly PTRE icon to preview its infos. Click it to pin this pop-up (or replace the pinned one).</div>';
+    panel.innerHTML = '<div class="ptrePopupHeader"><span class="ptrePopupTitle">' + t('orion.popup.title') + '</span>'
+        + '<div id="btnCloseOrionPopUp" class="button btn_blue ptreHeaderBtn" title="' + t('orion.popup.close') + '">&#10005; ' + t('orion.popup.close') + '</div></div>'
+        + '<div class="ptrePopupBody">' + ptreSection(t('orion.popup.anomaly', {coords: coords}), html) + '</div>'
+        + '<div class="ptrePopupFooter ptreSmall">' + t('orion.popup.footer') + '</div>';
     document.body.appendChild(panel);
     anchor.classList.add('ptreIconActive');
 
@@ -6710,23 +6779,23 @@ function displayCombatSimBox() {
     }
     box.classList.toggle('ptreMinimized', ptreCombatSimBoxMinimized);
     if (ptreCombatSimBoxMinimized) {
-        box.innerHTML = '<img class="ptreButton ptreCombatSimToggle" src="' + imgPTRE + '" width="26" height="26" title="Show EasyPTRE Simulator Helper">';
+        box.innerHTML = '<img class="ptreButton ptreCombatSimToggle" src="' + imgPTRE + '" width="26" height="26" title="' + t('simulator.box.show') + '">';
         box.querySelector('.ptreCombatSimToggle').addEventListener('click', toggleCombatSimBox);
         return;
     }
     const fleet = ptreCombatSimFleet;
-    let loadStep = 'Load your fleet: reload button next to your planet (Attacker side)';
+    let loadStep = t('simulator.step.load');
     let shipTable = '';
     if (fleet) {
         const total = Object.values(fleet).reduce((sum, amount) => sum + amount, 0);
-        loadStep += ' <span class="ptreSuccess">&#10004; ' + total.toLocaleString() + ' ships</span>';
+        loadStep += ' <span class="ptreSuccess">&#10004; ' + t('simulator.step.loadedShips', {amount: total.toLocaleString()}) + '</span>';
         const types = ptreCombatSimShipTypes.filter(type => fleet[type.id] > 0);
         if (types.length === 0) {
-            shipTable = '<div class="ptreWarning">None of these ship types in your fleet</div>';
+            shipTable = '<div class="ptreWarning">' + t('simulator.noShipType') + '</div>';
         } else {
             // Columns: ship types (icon and available amount), rows: amounts
             shipTable = '<table class="ptreCombatSimTable"><tr><th></th>'
-                + types.map(type => '<th title="' + ptreShipNames[type.id] + '"><technology-icon regular ' + type.icon + ' sq28 bordered></technology-icon>'
+                + types.map(type => '<th title="' + getShipName(type.id) + '"><technology-icon regular ' + type.icon + ' sq28 bordered></technology-icon>'
                     + '<div class="ptreSmall">' + fleet[type.id].toLocaleString() + '</div></th>').join('')
                 + '</tr>'
                 + ptreCombatSimAmounts.map(row => '<tr><th>' + row.label + '</th>' + types.map(type => {
@@ -6742,12 +6811,12 @@ function displayCombatSimBox() {
         }
     }
     box.innerHTML = '<div class="ptrePopupHeader"><span class="ptrePopupTitle">EasyPTRE Simulator Helper</span>'
-        + '<div class="button btn_blue ptreHeaderBtn ptreCombatSimToggle" title="Minimize">&#8211;</div></div>'
+        + '<div class="button btn_blue ptreHeaderBtn ptreCombatSimToggle" title="' + t('simulator.box.minimize') + '">&#8211;</div></div>'
         + '<div class="ptrePopupBody"><ol class="ptreList">'
         + '<li>' + loadStep + '</li>'
-        + '<li>Select your ship type and amount' + shipTable + '</li>'
-        + '<li>Save</li>'
-        + '<li>Simulate until no loss</li>'
+        + '<li>' + t('simulator.step.select') + shipTable + '</li>'
+        + '<li>' + t('simulator.step.save') + '</li>'
+        + '<li>' + t('simulator.step.simulate') + '</li>'
         + '</ol></div>';
     box.querySelector('.ptreCombatSimToggle').addEventListener('click', toggleCombatSimBox);
     box.querySelectorAll('.ptreCombatSimShip').forEach(btn => {
