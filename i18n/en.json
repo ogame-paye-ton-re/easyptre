@@ -334,7 +334,7 @@
     "targets.agr.desc": "Based on your AGR lists (targets: {count})",
     "targets.agr.empty": "No AGR target.",
     "targets.ptre.title": "PTRE Team target list",
-    "targets.ptre.desc": "Shared with your Team ({targets} targets, {hot} <span class=\"ptreSuccess\">HOT</span>: recently spied by your Team)",
+    "targets.ptre.desc": "Shared with your Team (targets: {targets}, <span class=\"ptreSuccess\">HOT</span> recently spied by your Team: {hot})",
     "targets.ptre.empty": "No PTRE target: sync targets to get your Team list.",
     "targets.ptre.hot": "HOT",
     "targets.ptre.hotTitle": "Recently spied and shared with PTRE by your Team",
