@@ -49,7 +49,11 @@ Full compatibility table:
 
 ## Changelog
 
-See [CHANGELOG.md](CHANGELOG.md). It is also displayed ingame (EasyPTRE menu > Changelog), generated at build time.
+See [CHANGELOG.md](CHANGELOG.md). Its last 10 versions are also displayed ingame (EasyPTRE menu > Changelog), generated at build time.
+
+## Translations
+
+EasyPTRE texts are in `i18n/<lang>.json` (`en.json` is the reference, missing keys are displayed in English). The language is chosen in EasyPTRE Settings (Auto: OGame language).
 
 To prepare the next release notes, `node scripts/changelog-draft.js` prints a draft of the `[Unreleased]` section from the commits since the last release.
 

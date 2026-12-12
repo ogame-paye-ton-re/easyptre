@@ -44,11 +44,16 @@ function ptreRequest(url, options = {}) {
     const startMiliTS = performance.now();
 
     return new Promise(function(resolve, reject) {
-        const fail = function(reason) {
+        // reason: English (logs), playerMessage: translated text displayed by getPTRERequestErrorLabel (reason if not given)
+        const fail = function(reason, playerMessage) {
             const duration = Math.round(performance.now() - startMiliTS);
             consoleDebug('[HTTP] ' + method + ' ' + endpoint + ' failed after ' + duration + ' ms: ' + reason);
             addToLogs('[HTTP] ' + endpoint + ': ' + reason);
-            reject(new Error(reason));
+            const error = new Error(reason);
+            if (playerMessage) {
+                error.playerMessage = playerMessage;
+            }
+            reject(error);
         };
 
         GM_xmlhttpRequest({
@@ -70,7 +75,7 @@ function ptreRequest(url, options = {}) {
                     json = JSON.parse(response.responseText);
                 } catch (e) {
                     consoleDebug('[HTTP] ' + endpoint + ' invalid JSON sample: ' + response.responseText.slice(0, 300));
-                    fail('Invalid JSON response (HTTP ' + response.status + ')');
+                    fail('Invalid JSON response (HTTP ' + response.status + ')', t('http.error.invalidResponse', {status: response.status}));
                     return;
                 }
                 consoleDebug('[HTTP] ' + method + ' ' + endpoint + ' -> ' + response.status + ' in ' + duration + ' ms');
@@ -78,10 +83,10 @@ function ptreRequest(url, options = {}) {
                 resolve(json);
             },
             onerror: function() {
-                fail('Unable to reach PTRE');
+                fail('Unable to reach PTRE', t('http.error.unreachable'));
             },
             ontimeout: function() {
-                fail('Timeout');
+                fail('Timeout', t('http.error.timeout'));
             }
         });
     });
@@ -89,5 +94,5 @@ function ptreRequest(url, options = {}) {
 
 // HTML label to display when a PTRE request failed
 function getPTRERequestErrorLabel(error) {
-    return '<span class="ptreError">PTRE request failed: ' + error.message + '</span>';
+    return '<span class="ptreError">' + t('http.error.requestFailed', {reason: error.playerMessage || error.message}) + '</span>';
 }

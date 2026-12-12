@@ -77,7 +77,7 @@ function buildLinkToGalaxy(galaxy, system, position) {
 }
 
 function buildLinkToMoonBuilding(moonID) {
-    return '<a href="https://s'+universe+'-'+country+'.ogame.gameforge.com/game/index.php?page=ingame&component=facilities&cp='+moonID+'">Visit another Moon buildings</a>';
+    return '<a href="https://s'+universe+'-'+country+'.ogame.gameforge.com/game/index.php?page=ingame&component=facilities&cp='+moonID+'">' + t('tools.link.otherMoonFacilities') + '</a>';
 }
 
 function consoleDebug(message) {
@@ -94,56 +94,42 @@ function setNumber(x) {
     return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
 }
 
+// Elapsed time label (IG or Unix: both timestamps of the same type), colored by age
+function getElapsedTimeLabel(currentTS, ts) {
+    const nbMin = (currentTS - ts) / 60;
+    if (nbMin <= 1) {
+        return '<span class="ptreSuccess">' + t('tools.time.now') + '</span>';
+    } else if (nbMin < 60) {
+        const minutes = Number(round(nbMin, 0));
+        return '<span class="ptreSuccess">' + t('tools.time.minAgo', {count: minutes}) + '</span>';
+    } else if (nbMin < 24*60) {
+        const hours = Number(round((currentTS - ts) / 3600, 0));
+        return '<span class="ptreWarning">' + t('tools.time.hoursAgo', {count: hours}) + '</span>';
+    }
+    const days = Number(round(nbMin/(24*60), 1));
+    return '<span class="ptreError">' + t('tools.time.daysAgo', {count: days, days: days.toLocaleString(ptreLang)}) + '</span>';
+}
+
 function getLastUpdateLabel(ts) {
-    var temp = "";
     const currentTime = getIGCurrentTS();
 
     if (ts == 0) {
-        return '<span class="ptreError">never updated</span>';
+        return '<span class="ptreError">' + t('common.never') + '</span>';
     } else if (currentTime >= ts) {
-        var nb_min = (currentTime - ts) / 60;
-        if (nb_min <= 1) {
-            temp = '<span class="ptreSuccess">updated now</span>';
-        } else if (nb_min < 60) {
-            temp = '<span class="ptreSuccess">updated ' + round(nb_min, 0) + ' mins ago</span>';
-        } else if (nb_min < 24*60) {
-            var nb_h = (currentTime - ts) / 3600;
-            temp = '<span class="ptreWarning">updated ' + round(nb_h, 0) + ' hours ago</span>';
-        } else {
-            temp = '<span class="ptreError">updated ' + round(nb_min/(24*60), 1) + ' days ago</span>';
-        }
-        return temp;
-    } else {
-        let inSec = ts - currentTime;
-        return "In " + inSec + " secs";
+        return getElapsedTimeLabel(currentTime, ts);
     }
-    return temp;
+    return t('tools.time.inSec', {count: ts - currentTime});
 }
 
 function getUnixTSLabel(ts) {
-    var temp = "";
     const currentUnixTS = getCurrentUnixTS();
 
     if (ts == 0) {
         return '<span class="ptreError">???</span>';
     } else if (currentUnixTS >= ts) {
-        var nb_min = (currentUnixTS - ts) / 60;
-        if (nb_min <= 1) {
-            temp = '<span class="ptreSuccess">now</span>';
-        } else if (nb_min < 60) {
-            temp = '<span class="ptreSuccess">' + round(nb_min, 0) + ' mins ago</span>';
-        } else if (nb_min < 24*60) {
-            var nb_h = (currentUnixTS - ts) / 3600;
-            temp = '<span class="ptreWarning">' + round(nb_h, 0) + ' hours ago</span>';
-        } else {
-            temp = '<span class="ptreError">' + round(nb_min/(24*60), 1) + ' days ago</span>';
-        }
-        return temp;
-    } else {
-        let inSec = ts - currentUnixTS;
-        return "In " + inSec + " secs";
+        return getElapsedTimeLabel(currentUnixTS, ts);
     }
-    return temp;
+    return t('tools.time.inSec', {count: ts - currentUnixTS});
 }
 
 // Decode a base64 string containing UTF-8 bytes (atob alone breaks non-ASCII chars)

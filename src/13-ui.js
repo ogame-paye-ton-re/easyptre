@@ -81,7 +81,7 @@ function ptreButton(id, label, className = '') {
     return '<div id="' + id + '" class="button btn_blue ptreButton' + (className ? ' ' + className : '') + '">' + label + '</div>';
 }
 
-function ptreLoading(text = 'Loading...') {
+function ptreLoading(text = t('common.loading')) {
     return '<div class="ptreLoading"><span class="ptreSpinner"></span>' + text + '</div>';
 }
 

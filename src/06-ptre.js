@@ -117,7 +117,7 @@ function processGalaxyUpdates(galaxy, system, newSystemInfos, additionnalSSInfos
                 }
             })
             .catch(function(error) {
-                displayGalaxyMiniMessage('Galaxy push failed (' + error.message + ')');
+                displayGalaxyMiniMessage(t('sync.galaxy.pushFailed', {reason: error.playerMessage || error.message}));
             });
         consoleDebug('[GALAXY] [' + galaxy + ':' + system + '] Pushing ' + updatedPositions + ' Galaxy updates to PTRE');
     }
@@ -142,7 +142,7 @@ function processPlayerActivities(galaxy, system, activityTab) {
             }
         })
         .catch(function(error) {
-            displayGalaxyMiniMessage('Activities push failed (' + error.message + ')');
+            displayGalaxyMiniMessage(t('sync.activities.pushFailed', {reason: error.playerMessage || error.message}));
         });
     consoleDebug('[GALAXY] [' + galaxy + ':' + system + '] Pushing Activities to PTRE');
 }
@@ -152,7 +152,7 @@ function processPlayerActivities(galaxy, system, activityTab) {
 function getPlayerInfos(playerID, pseudo) {
     const TKey = getConfig('teamKey');
     ptreCurrentView = () => getPlayerInfos(playerID, pseudo);
-    setupMainBox("Player " + pseudo, null);
+    setupMainBox(t('sync.player.title', {player: pseudo}), null);
     if (TKey == '') {
         displayPTREPopUpMessage(ptreMissingTKMessage, 'error');
         updateHtmlById('ptreMainContent', ptreMessageBlock('error', ptreMissingTKMessage));
@@ -163,12 +163,12 @@ function getPlayerInfos(playerID, pseudo) {
             var content = '';
             if (reponse.code == 1) {
                 const rows = reponse.fleet_json.map(function(item) {
-                    const shipName = ptreShipNames[item.ship_type] || 'Ship ' + item.ship_type;
+                    const shipName = getShipName(item.ship_type);
                     return [shipName, {html: '<span class="ptre_ship ptre_ship_' + item.ship_type + '"></span>', align: 'center'}, {html: '<span class="ptreBold">' + setNumber(item.count) + '</span>', align: 'right'}];
                 });
-                content = ptreSection('Best known fleet',
-                    'Player: ' + pseudo + ' | Fleet points: <b>' + setNumber(reponse.top_sr_fleet_points) + '</b> | <a href="' + buildPTRELinkToPlayer(playerID) + '" target="_blank">PTRE Profile</a> | <a href="' + reponse.top_sr_link + '" target="_blank">Best Spy Report</a><br><br>'
-                    + ptreTable(rows, {header: ['Ship', '', 'Count'], empty: '-'}));
+                content = ptreSection(t('sync.fleet.title'),
+                    t('sync.fleet.summary', {player: pseudo, points: setNumber(reponse.top_sr_fleet_points), profileUrl: buildPTRELinkToPlayer(playerID), reportUrl: reponse.top_sr_link}) + '<br><br>'
+                    + ptreTable(rows, {header: [t('sync.fleet.ship'), '', t('sync.fleet.count')], empty: '-'}));
             } else {
                 content = ptreMessageBlock('error', reponse.message);
                 addToLogs('[PLAYER INFOS] ' + reponse.message);
@@ -186,8 +186,8 @@ function updateGalaxyBoxWithEventsAndPlayerNote(playerId, galaxy, system, pos) {
         // Check if Galaxy Box is still waiting the infos
         if (document.getElementById("ptreGalaxyPlayerNoteStatus-" + playerId) || document.getElementById("ptreGalaxyPosEvent-" + galaxy + ":" + system + ":" + pos)) {
             consoleDebug("[POP-UP] Getting Player notes");
-            updateHtmlById("ptreGalaxyPlayerNoteStatus-" + playerId, "Loading note...");
-            updateHtmlById("ptreGalaxyPosEvent-" + galaxy + ":" + system + ":" + pos, ptreLoading("Loading events..."));
+            updateHtmlById("ptreGalaxyPlayerNoteStatus-" + playerId, t('sync.note.loading'));
+            updateHtmlById("ptreGalaxyPosEvent-" + galaxy + ":" + system + ":" + pos, ptreLoading(t('sync.events.loading')));
             ptreRequest(urlPTREIngamePopUp, {params: {team_key: TKey, action: 'get', player_id: playerId, galaxy: galaxy, system: system, pos: pos}})
                 .then(function (reponseDecode) {
                     consoleDebug("[POP-UP] [FROM PTRE] " + reponseDecode.message);
@@ -220,7 +220,7 @@ function pushPlayerNote(playerId) {
     if (TKey != '') {
         if (document.getElementById("ptreGalaxyPlayerNote-" + playerId)) {
             if (document.getElementById("ptreGalaxyPlayerNoteStatus-" + playerId)) {
-                document.getElementById("ptreGalaxyPlayerNoteStatus-" + playerId).innerHTML = "Saving note...";
+                document.getElementById("ptreGalaxyPlayerNoteStatus-" + playerId).innerHTML = t('sync.note.saving');
             }
             const note = document.getElementById("ptreGalaxyPlayerNote-" + playerId).value;
             consoleDebug("[IG NOTES] Saving note for " + playerId);
@@ -245,7 +245,7 @@ function updateGalaxyBoxWithPlayerRanks(playerId) {
             consoleDebug("[POP-UP] Rank update canceled");
             return;
         }
-        updateHtmlById("ptreGalaxyPlayerRanksPopUp", ptreLoading("Loading ranks..."));
+        updateHtmlById("ptreGalaxyPlayerRanksPopUp", ptreLoading(t('sync.ranks.loading')));
         ptreRequest(urlPTREGetRanks, {params: {team_key: TKey, player_id: playerId}})
             .then(function(reponseDecode) {
                 consoleDebug("[POP-UP] [FROM PTRE] " + reponseDecode.message);
@@ -264,11 +264,11 @@ function updateGalaxyBoxWithPlayerRanks(playerId) {
                                 diff = "+" + setNumber(Number(rank.total_score) - Number(previousRank.total_score));
                             }
                         }
-                        const when = (i == 0) ? "at midnight" : i + " days ago";
-                        return [{html: when, align: 'center'}, {html: setNumber(rank.total_score) + ' pts', align: 'right'},
+                        const when = (i == 0) ? t('sync.ranks.midnight') : t('sync.ranks.daysAgo', {count: i});
+                        return [{html: when, align: 'center'}, {html: t('sync.ranks.points', {points: setNumber(rank.total_score)}), align: 'right'},
                             {html: '<span class="' + classR + '">' + diff + '</span>', align: 'right'}, {html: '#' + rank.total_rank, align: 'center'}];
                     });
-                    updateHtmlById("ptreGalaxyPlayerRanksPopUp", ptreTable(rows, {header: ['Date', 'Points', 'Points diff', 'Global rank'], empty: '-'}));
+                    updateHtmlById("ptreGalaxyPlayerRanksPopUp", ptreTable(rows, {header: [t('sync.ranks.date'), t('sync.ranks.pointsHeader'), t('sync.ranks.diff'), t('sync.ranks.rank')], empty: '-'}));
                 } else {
                     updateHtmlById("ptreGalaxyPlayerRanksPopUp", ptreMessageBlock('error', reponseDecode.message));
                     addToLogs('[RANKS] ' + reponseDecode.message);
@@ -295,8 +295,8 @@ function getPhalanxInfosFromGala() {
     }
     var warning = '';
     ptreCurrentView = getPhalanxInfosFromGala;
-    setupMainBox('Friends & Phalanx', 'FriendsPhalanx');
-    document.getElementById('ptreMainContent').innerHTML = ptreLoading("Loading info for " + galaxy + ":" + system + "...");
+    setupMainBox(t('nav.friendsPhalanx'), 'FriendsPhalanx');
+    document.getElementById('ptreMainContent').innerHTML = ptreLoading(t('sync.loadingCoords', {coords: galaxy + ':' + system}));
     const teamKey = getConfig('teamKey');
 
     if (teamKey == '') {
@@ -310,13 +310,13 @@ function getPhalanxInfosFromGala() {
         dataJSON = GM_getValue(ptreBuddiesList, '');
         if (dataJSON != '') {
             if ((currentTime - getConfig('buddiesListLastRefresh')) > 7*24*60*60) {
-                warning = ptreMessageBlock('warning', '<span class="ptreWarning">Buddies list might be outdated: </span> <a href="/game/index.php?page=ingame&component=buddies">Visit buddies page to update your friends list</a>');
+                warning = ptreMessageBlock('warning', t('sync.buddies.outdated', {url: '/game/index.php?page=ingame&component=buddies'}));
             }
         } else {
-            warning = ptreMessageBlock('warning', '<span class="ptreWarning">Buddies list is empty: </span> <a href="/game/index.php?page=ingame&component=buddies">Visit buddies page to add your friends to this view</a>');
+            warning = ptreMessageBlock('warning', t('sync.buddies.empty', {url: '/game/index.php?page=ingame&component=buddies'}));
         }
     } else {
-        warning = ptreMessageBlock('warning', '<span class="ptreWarning">Buddies list is not managed: you may enable it in EasyPTRE settings</span>');
+        warning = ptreMessageBlock('warning', '<span class="ptreWarning">' + t('sync.buddies.disabled') + '</span>');
     }
 
     ptreRequest(urlPTREGetPhalanxInfos, {params: {team_key: teamKey, galaxy: galaxy, system: system}, body: dataJSON})
@@ -339,8 +339,8 @@ function getGEEInfosFromGala() {
     var system = splitted[1];
     var position = splitted[2];
     ptreCurrentView = getGEEInfosFromGala;
-    setupMainBox('Galaxy Events Explorer', 'GalaxyEvents');
-    document.getElementById('ptreMainContent').innerHTML = ptreLoading("Loading info for " + galaxy + ":" + system + ":" + position + "...");
+    setupMainBox(t('nav.galaxyEvents'), 'GalaxyEvents');
+    document.getElementById('ptreMainContent').innerHTML = ptreLoading(t('sync.loadingCoords', {coords: galaxy + ':' + system + ':' + position}));
     const teamKey = getConfig('teamKey');
     if (teamKey == '') {
         document.getElementById('ptreMainContent').innerHTML = ptreMessageBlock('error', ptreMissingTKMessage);
@@ -362,7 +362,7 @@ function getGEEInfosFromGala() {
 // This function fetchs last multi-player Fight Events for the current universe (proxied via PTRE to XPD)
 function getFightEventsFromXPD() {
     ptreCurrentView = getFightEventsFromXPD;
-    setupMainBox('Fight Events', 'FightEvents');
+    setupMainBox(t('nav.fightEvents'), 'FightEvents');
     const teamKey = getConfig('teamKey');
     if (teamKey == '') {
         document.getElementById('ptreMainContent').innerHTML = ptreMessageBlock('error', ptreMissingTKMessage);
@@ -472,7 +472,7 @@ function syncWithPTRE({push = [], pull = [], mode = 'auto'} = {}) {
                     updateHtmlById("ptreLastTeamDataSyncField", getLastUpdateLabel(currentTime));
                 }
                 if (mode == 'manual') {
-                    displayPTREPopUpMessage(reponseDecode.message_debug + (privateTargetsCount > 0 ? ' (' + privateTargetsCount + ' private targets not sent)' : ''), 'success');
+                    displayPTREPopUpMessage(reponseDecode.message_debug + (privateTargetsCount > 0 ? ' ' + t('sync.targets.privateNotSent', {count: privateTargetsCount}) : ''), 'success');
                 }
             } else {
                 addToLogs('[SYNC] ' + reponseDecode.message_debug);
@@ -614,8 +614,8 @@ function updateDataFromEmpireMoonPage(mode = 'auto') {
         var moons = data.moons;
         if (!moons || Object.keys(moons).length === 0) {
             addToLogs('[EMPIRE] No moons found in Account Info');
-            updateHtmlById("ptreEmpireMoonLastRefreshField", 'No phalanx data found in Account Info');
-            return done('warning', 'No phalanx data found in Account Info');
+            updateHtmlById("ptreEmpireMoonLastRefreshField", t('sync.phalanx.notFound'));
+            return done('warning', t('sync.phalanx.notFound'));
         }
 
         var newPhalanxList = [];
@@ -650,16 +650,16 @@ function updateDataFromEmpireMoonPage(mode = 'auto') {
             updateHtmlById("ptreEmpireMoonLastRefreshField", getLastUpdateLabel(currentTime));
 
             addToLogs('[EMPIRE] Updated ' + newPhalanxList.length + ' phalanx (min: ' + levelMin + ' | max: ' + levelMax + ')');
-            return done('success', 'Phalanx updated: ' + newPhalanxList.length + ' moons (min: ' + levelMin + ' | max: ' + levelMax + ')');
+            return done('success', t('sync.phalanx.updated', {count: newPhalanxList.length, min: levelMin, max: levelMax}));
         } else {
             addToLogs('[EMPIRE] No phalanx found in Account Info response');
-            updateHtmlById("ptreEmpireMoonLastRefreshField", 'No phalanx data found in Account Info');
-            return done('warning', 'No phalanx data found in Account Info');
+            updateHtmlById("ptreEmpireMoonLastRefreshField", t('sync.phalanx.notFound'));
+            return done('warning', t('sync.phalanx.notFound'));
         }
     })
     .catch(function(error) {
         console.error("[EasyPTRE] Can't fetch account info ", error);
-        updateHtmlById("ptreEmpireMoonLastRefreshField", 'Failed to fetch Account Info');
-        return done('error', 'Failed to fetch Account Info');
+        updateHtmlById("ptreEmpireMoonLastRefreshField", t('sync.phalanx.fetchFailed'));
+        return done('error', t('sync.phalanx.fetchFailed'));
     });
 }
