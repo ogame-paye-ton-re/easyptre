@@ -6,28 +6,9 @@
 function improvePageAny() {
     console.log("[EasyPTRE] Improving Any Page");
 
-    // Setup Menu Button
-    var ptreMenuName = ptreToolName;
-    var lastAvailableVersion = GM_getValue(ptreLastAvailableVersion, -1);
-    var updateClass = '';
-    var ptreStoredTK = getConfig('teamKey');
-    var configAlertActive = (lastAvailableVersion != -1 && isNewerVersion(lastAvailableVersion, GM_info.script.version)) || ptreStoredTK == '' || !isValidTeamKey(ptreStoredTK);
-    if (configAlertActive) {
-        ptreMenuName = "CLICK ME";
-        updateClass = " ptreError";
-    }
-    // When alert is active, clicking the icon opens EasyPTRE settings instead of the PTRE website
-    var iconLink = configAlertActive
-        ? '<a id="ptreMenuIcon" href="#" target="_self">'
-        : '<a id="ptreMenuIcon" href="https://ptre.chez.gg" target="blank_">';
-    var aff_option = '<span class="menu_icon">' + iconLink + '<img id="ptreMenuImg" class="mouseSwitch" src="' + imgPTRE + '" height="26" width="26"></a></span>';
-    aff_option += '<a id="ptreMenuText" class="menubutton " href="#" accesskey="" target="_self"><span class="textlabel' + updateClass + '" id="ptreMenuName">' + ptreMenuName + '</span></a>';
-    if (configAlertActive) {
-        var badgeTitle = (ptreStoredTK == '')
-            ? 'EasyPTRE: No Team Key set. Click to configure.'
-            : 'EasyPTRE: Update available. Click to open settings.';
-        aff_option += '<span id="ptreMissingTKBadge" title="' + badgeTitle + '">!</span>';
-    }
+    // Setup Menu Button (label, link and state are set by refreshMenuButton())
+    var aff_option = '<span class="menu_icon"><a id="ptreMenuIcon" href="https://ptre.chez.gg" target="_blank"><img id="ptreMenuImg" class="mouseSwitch" src="' + imgPTRE + '" height="26" width="26"></a></span>';
+    aff_option += '<a id="ptreMenuText" class="menubutton" href="#" target="_self"><span class="textlabel" id="ptreMenuName">' + ptreToolName + '</span></a>';
 
     var tab = document.createElement("li");
     tab.innerHTML = aff_option;
@@ -35,18 +16,16 @@ function improvePageAny() {
     document.getElementById('menuTableTools').appendChild(tab);
 
     document.getElementById('ptreMenuText').addEventListener("click", function (event) {
+        event.preventDefault();
         displayOverview();
     }, true);
-
-    if (configAlertActive) {
-        document.getElementById('ptreMenuIcon').addEventListener("click", function (event) {
+    // Error mode: icon opens the Overview (error details) instead of the PTRE website
+    document.getElementById('ptreMenuIcon').addEventListener("click", function (event) {
+        if (getCurrentError() != '') {
             event.preventDefault();
-            displaySettings();
-        }, true);
-        document.getElementById('ptreMissingTKBadge').addEventListener("click", function (event) {
-            displaySettings();
-        }, true);
-    }
+            displayOverview();
+        }
+    }, true);
 
     // Add fixed button in top right corner
     var badge = document.createElement("div");
@@ -57,6 +36,8 @@ function improvePageAny() {
     document.getElementById('ptreTopRightMenuButton').addEventListener("click", function (event) {
         displayOverview();
     });
+
+    refreshMenuButton();
 
     if (isAGREnabled() && !isOGLorOGIEnabled()) {
         if (document.getElementById('ago_panel_Player')) {

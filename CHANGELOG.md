@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 This file is also displayed ingame (EasyPTRE menu > Changelog): it is converted at build time by `scripts/changelog-to-html.js`.
 
+## [0.24.0] - 2026-12-12
+
+### Changed
+- Rework error notifications: EasyPTRE menu displays "ERROR" (details in Overview) or "UPDATE ME" (no alert anymore without Team Key)
+
 ## [0.23.3] - 2026-12-11
 
 ### Added

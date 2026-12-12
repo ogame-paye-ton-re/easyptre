@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         EasyPTRE
 // @namespace    https://openuserjs.org/users/GeGe_GM
-// @version      0.23.3
+// @version      0.24.0
 // @description  Plugin to use PTRE's features with AGR / OGL / OGI. Check https://ptre.chez.gg/
 // @author       GeGe_GM
 // @license      MIT
@@ -26,11 +26,11 @@
 // ==/UserScript==
 
 // ****************************************
-// Build date: ven. 11 déc. 2026 18:08:09 CET
+// Build date: sam. 12 déc. 2026 17:32:29 CET
 // ****************************************
 
 // Generated from CHANGELOG.md by scripts/changelog-to-html.js
-const ptreChangelogHTML = "<div class=\"ptreSubTitle\">0.23.3 (2026-12-11)</div>- [Added] Orion: cache Orion results (30 minutes)<br>- [Changed] Reduce toast notifications<br>- [Fixed] Team name is reset when the Team Key is removed or changed, and displayed as soon as a new Team Key is saved<div class=\"ptreSubTitle\">0.23.2 (2026-12-05)</div>- [Added] Orion scanner: sort missions by MSU/Li or by MSU, and display delivery missions first (in the scanner tab)<br>- [Changed] Settings: saved automatically, no more SAVE button<br>- [Changed] Settings: rework Orion parameters<div class=\"ptreSubTitle\">0.23.1 (2026-12-04)</div>- [Added] Orion scanner and missions: danger badge on each anomaly (military top players in the system or within the systems range), hover or click it to display the anomaly details<br>- [Added] Orion: allies (yourself, your alliance members and your PTRE Team members with shared phalanx) are ignored in the danger level<div class=\"ptreSubTitle\">0.23.0 (2026-12-04)</div>- [Added] Menu: Previous button, to go back to the previous view<br>- [Changed] Sync: rework sync mechanism<br>- [Changed] PTRE Targets: Hot targets (recently spied by the Team) are listed with PTRE targets<div><hr></div><div class=\"ptreSubTitle\">0.22.1 (2026-12-03)</div>- [Added] Orion missions: transporters needed on delivery missions (Small and Large Cargo)<br>- [Added] Combat simulator (anomaly waves): EasyPTRE Orion Helper box, to keep only one ship type of your loaded fleet with a chosen amount<br>- [Changed] Orion: tab detection refactored, every tab is handled without page reload<br>- [Fixed] Orion scanner: MSU/Li badge tooltips were not always displayed<div class=\"ptreSubTitle\">0.22.0 (2026-12-01)</div>- [Added] Orion scanner: MSU per Lithium badge on each mission, colored according to a target set in the settings (default: 20, 0 = disabled)<br>- [Added] Configuration export / import<br>- [Added] Logs export<br>- [Changed] Configuration of each universe is now stored in a single key (<code>ptre-&lt;country&gt;-&lt;universe&gt;-Config</code>). It is migrated automatically the first time each universe is played with this version<br>- [Fixed] Orion: PTRE button was also displayed on our own coords on missions tab, it is now only displayed on the anomaly coords<div><hr></div><div class=\"ptreSubTitle\">0.21.1 (2026-11-25)</div>- [Changed] Galaxy toolbar: more compact, stats on their own line, pop-up legend displayed on hover or click<br>- [Fixed] OGInfinity was sometimes detected too late on the galaxy page: activities and galaxy events were sent by both EasyPTRE and OGI<div class=\"ptreSubTitle\">0.21.0 (2026-11-22)</div>- [Changed] Redesigned EasyPTRE panel: cleaner layout, adapts to small screens, can be moved (drag the title, double-click to reset), closes with Escape<br>- [Changed] New notifications: colored by type (success, warning, error), can be closed, stay displayed while hovered<br>- [Changed] Galaxy toolbar, galaxy pop-up and Orion pop-up redesigned with the same look<div><hr></div><div class=\"ptreSubTitle\">0.20.0 (2026-11-22)</div>- [Added] Inactive universes are automatically cleaned: galaxy data after 7 days of inactivity, every key (except Team Key) after 1 year<br>- [Added] TM Keys menu: option to also delete the Team Key when purging a universe<br>- [Added] Changelog is now available on <a href=\"https://github.com/ogame-paye-ton-re/easyptre/blob/master/CHANGELOG.md\" target=\"_blank\">GitHub</a><br>- [Changed] All calls to PTRE now use a single HTTP client: an error message is displayed instead of an endless &quot;Loading...&quot; when PTRE cannot be reached<br>- [Changed] Galaxy storage is written after 2 seconds of inactivity instead of after each system<br>- [Changed] Live check is paused while the OGame tab is hidden<br>- [Changed] Notifications: each message is removed independently<br>- [Removed] jQuery library<br>- [Removed] OGame V12 compatibility code<div><hr></div><div class=\"ptreSubTitle\">0.19.1 (2026-11-06)</div>- [Fixed] Orion: PTRE button moved to the lithium cost cell on scanner page<div class=\"ptreSubTitle\">0.19.0 (2026-11-06)</div>- [Added] Orion: PTRE button on scanner and missions anomalies, showing players of the system and the military top X within Y systems (settings)<div><hr></div><div class=\"ptreSubTitle\">0.18.1 (2026-11-05)</div>- [Fixed] Lifeform researches not saved anymore from fleet page (OGame changed the fleet API tooltip format)<div class=\"ptreSubTitle\">0.18.0 (2026-08-06)</div>- [Added] Integrate Fight Events module from <a href=\"https://www.expedetector.eu\" target=\"_blank\">Expedetector.eu</a><div><hr></div><div class=\"ptreSubTitle\">0.17.1 (2026-08-06)</div>- [Fixed] Missing menu reload for GEE and F&amp;P<div class=\"ptreSubTitle\">0.17.0 (2026-08-02)</div>- [Added] Full rework of the Galaxy Events Explorer (GEE)<br>- [Changed] Integrate Friends &amp; Phalanx to main menu<br>- [Changed] Rework menu icons<div><hr></div><div class=\"ptreSubTitle\">0.16.0 (2026-07-28)</div>- [Changed] Phalanx list sorted by coordinates<br>- [Fixed] OGame V13 compatibility (should still work on V12)<br>- [Fixed] Lifeform researches are now auto-injected into the simulator when you open a PTRE spy report link (from Discord / Website)<div><hr></div><div class=\"ptreSubTitle\">0.15.1 (2026-04-05)</div>- [Changed] Add pop-up button legend<br>- [Fixed] Disable galaxy pop-up button when no Team Key<div class=\"ptreSubTitle\">0.15.0 (2026-03-29)</div>- [Added] Ingame notes menu<br>- [Added] Improve Phalanx update (all at once)<br>- [Added] Move galaxy pop-up feature from Beta to release<br>- [Added] Setting to disable galaxy pop-up<br>- [Added] Tampermonkey Keys management menu<br>- [Changed] Refacto menus and design<br>- [Fixed] Galaxy pop-up conflict with OGLight<div><hr></div><div class=\"ptreSubTitle\">0.14.3 (2026-03-25)</div>- [Fixed] Add openuserjs.org to connect list<div class=\"ptreSubTitle\">0.14.2 (2026-03-22)</div>- [Added] In-memory cache during galaxy browsing<br>- [Added] Little alert when Team Key is missing or EasyPTRE is not up-to-date<br>- [Fixed] Timestamp management<br>- [Fixed] Several code cleaning and optimizations<div class=\"ptreSubTitle\">0.14.0 (2026-01-13)</div>- [Changed] Global code refacto and polish<div><hr></div><div class=\"ptreSubTitle\">0.13.3 (2026-01-13)</div>- [Fixed] Several bugfix and polish<div class=\"ptreSubTitle\">0.13.0 (2026-01-07)</div>- [Added] Sync galaxy events and recent targets from PTRE<br>- [Added] Highlight galaxy events and targets in galaxy view (beta)<br>- [Added] Improve galaxy pop-up (beta)<br>- [Added] Send debris fields alongside activities<br>- [Changed] Improve galaxy info storage<div><hr></div><div class=\"ptreSubTitle\">0.12.2 (2026-01-03)</div>- [Added] Ingame shared notes, linked to targets (beta)<div class=\"ptreSubTitle\">0.12.0 (2026-01-02)</div>- [Added] Improve galaxy view with recent targets highlighting and ranks (beta)<br>- [Added] Do Not Probe feature (beta)<br>- [Added] Setting: Toggle events on Overview page<br>- [Added] Setting: Miner mode (if you want to help your Team without every UX improvements)<br>- [Added] Setting: Beta mode (to get Tech Preview features in advance)<br>- [Added] Logs system (for debug)<br>- [Changed] Refacto targets display<br>- [Changed] A lot of background improvements<div><hr></div><div class=\"ptreSubTitle\">0.11.4 (2025-10-21)</div>- [Fixed] Phalanx purge and update<div class=\"ptreSubTitle\">0.11.3 (2025-10-20)</div>- [Added] Manual update procedure<br>- [Changed] Improve update visibility<div class=\"ptreSubTitle\">0.11.2 (2024-11-10)</div>- [Fixed] Galaxy pushs<div class=\"ptreSubTitle\">0.11.1 (2024-10-23)</div>- [Added] Buddies in Friends &amp; Phalanx feature<br>- [Added] Filters in Friends &amp; Phalanx feature<div class=\"ptreSubTitle\">0.11.0 (2024-10-21)</div>- [Added] Friends &amp; Phalanx feature<div><hr></div><div class=\"ptreSubTitle\">0.10.4 (2024-10-19)</div>- [Added] Changelog feature<br>- [Fixed] Some minor CSS issues<div class=\"ptreSubTitle\">0.10.3 (2024-10-18)</div>- [Added] Manage moon ID and relocation related to phalanx sharing<br>- [Changed] Rework global design<div class=\"ptreSubTitle\">0.10.2 (2024-10-17)</div>- [Fixed] Counter-spy timestamp after V12 update<div class=\"ptreSubTitle\">0.10.1 (2024-09-16)</div>- [Added] Allow removing Team Key from settings<div class=\"ptreSubTitle\">0.10.0 (2024-09-09)</div>- [Added] Galaxy events tracking and sharing (same feature as OGL/OGI but for AGR)<br>- [Added] Share Phalanx level with PTRE Team (AGR/OGL/OGI)<br>- [Added] PTRE Toolbar in galaxy view (AGR/OGL/OGI)<br>- [Added] New button to fetch events from Galaxy Event Explorer (AGR/OGL/OGI)<br>- [Added] New button to fetch closest friend Phalanx (AGR/OGL/OGI)<br>- [Added] Save lifeform researches to PTRE in order to send them from website to simulator (AGR/OGL/OGI)<br>- [Changed] Rework buttons and UI<div><hr></div><div class=\"ptreSubTitle\">0.8.0 (2024-06-28)</div>- [Added] Send counter spy messages as activities<br>- [Fixed] AGR spy table customization (following message page rework)<br>- [Fixed] Send spy report button in message page (following message page rework)<div><hr></div><div class=\"ptreSubTitle\">0.7.6 (2024-01-09)</div>- [Added] Import AGR custom lists to PTRE tracking list (in addition of basic lists)<br>- [Changed] Improve notification system (keep 5 sec history)<div class=\"ptreSubTitle\">0.7.5 (2023-12-25)</div>- [Added] Display target top fleet directly into EasyPTRE panel<br>- [Added] Help menu<div class=\"ptreSubTitle\">0.7.4 (2023-11-30)</div>- [Added] Sync AGR/PTRE targets list with teammates via PTRE (non-mandatory)<br>- [Added] Private targets list management system (in order to not share)<br>- [Added] Debug mode option<br>- [Added] Script will check, once a day, for updates and display a label<br>- [Fixed] Pushing activities when refreshing same system<br>- [Fixed] Remove AGR &quot;Traders&quot; from targets lists (&quot;Friends&quot; were already removed)<br>- [Fixed] Galaxy page detection (depending on from where player clicks)<br>- [Fixed] Add scrollbar to targets list<br>- [Fixed] Move EasyPTRE panel to right side in order to not overlap with AGR";
+const ptreChangelogHTML = "<div class=\"ptreSubTitle\">0.24.0 (2026-12-12)</div>- [Changed] Rework error notifications: EasyPTRE menu displays &quot;ERROR&quot; (details in Overview) or &quot;UPDATE ME&quot; (no alert anymore without Team Key)<div><hr></div><div class=\"ptreSubTitle\">0.23.3 (2026-12-11)</div>- [Added] Orion: cache Orion results (30 minutes)<br>- [Changed] Reduce toast notifications<br>- [Fixed] Team name is reset when the Team Key is removed or changed, and displayed as soon as a new Team Key is saved<div class=\"ptreSubTitle\">0.23.2 (2026-12-05)</div>- [Added] Orion scanner: sort missions by MSU/Li or by MSU, and display delivery missions first (in the scanner tab)<br>- [Changed] Settings: saved automatically, no more SAVE button<br>- [Changed] Settings: rework Orion parameters<div class=\"ptreSubTitle\">0.23.1 (2026-12-04)</div>- [Added] Orion scanner and missions: danger badge on each anomaly (military top players in the system or within the systems range), hover or click it to display the anomaly details<br>- [Added] Orion: allies (yourself, your alliance members and your PTRE Team members with shared phalanx) are ignored in the danger level<div class=\"ptreSubTitle\">0.23.0 (2026-12-04)</div>- [Added] Menu: Previous button, to go back to the previous view<br>- [Changed] Sync: rework sync mechanism<br>- [Changed] PTRE Targets: Hot targets (recently spied by the Team) are listed with PTRE targets<div><hr></div><div class=\"ptreSubTitle\">0.22.1 (2026-12-03)</div>- [Added] Orion missions: transporters needed on delivery missions (Small and Large Cargo)<br>- [Added] Combat simulator (anomaly waves): EasyPTRE Orion Helper box, to keep only one ship type of your loaded fleet with a chosen amount<br>- [Changed] Orion: tab detection refactored, every tab is handled without page reload<br>- [Fixed] Orion scanner: MSU/Li badge tooltips were not always displayed<div class=\"ptreSubTitle\">0.22.0 (2026-12-01)</div>- [Added] Orion scanner: MSU per Lithium badge on each mission, colored according to a target set in the settings (default: 20, 0 = disabled)<br>- [Added] Configuration export / import<br>- [Added] Logs export<br>- [Changed] Configuration of each universe is now stored in a single key (<code>ptre-&lt;country&gt;-&lt;universe&gt;-Config</code>). It is migrated automatically the first time each universe is played with this version<br>- [Fixed] Orion: PTRE button was also displayed on our own coords on missions tab, it is now only displayed on the anomaly coords<div><hr></div><div class=\"ptreSubTitle\">0.21.1 (2026-11-25)</div>- [Changed] Galaxy toolbar: more compact, stats on their own line, pop-up legend displayed on hover or click<br>- [Fixed] OGInfinity was sometimes detected too late on the galaxy page: activities and galaxy events were sent by both EasyPTRE and OGI<div class=\"ptreSubTitle\">0.21.0 (2026-11-22)</div>- [Changed] Redesigned EasyPTRE panel: cleaner layout, adapts to small screens, can be moved (drag the title, double-click to reset), closes with Escape<br>- [Changed] New notifications: colored by type (success, warning, error), can be closed, stay displayed while hovered<br>- [Changed] Galaxy toolbar, galaxy pop-up and Orion pop-up redesigned with the same look<div><hr></div><div class=\"ptreSubTitle\">0.20.0 (2026-11-22)</div>- [Added] Inactive universes are automatically cleaned: galaxy data after 7 days of inactivity, every key (except Team Key) after 1 year<br>- [Added] TM Keys menu: option to also delete the Team Key when purging a universe<br>- [Added] Changelog is now available on <a href=\"https://github.com/ogame-paye-ton-re/easyptre/blob/master/CHANGELOG.md\" target=\"_blank\">GitHub</a><br>- [Changed] All calls to PTRE now use a single HTTP client: an error message is displayed instead of an endless &quot;Loading...&quot; when PTRE cannot be reached<br>- [Changed] Galaxy storage is written after 2 seconds of inactivity instead of after each system<br>- [Changed] Live check is paused while the OGame tab is hidden<br>- [Changed] Notifications: each message is removed independently<br>- [Removed] jQuery library<br>- [Removed] OGame V12 compatibility code<div><hr></div><div class=\"ptreSubTitle\">0.19.1 (2026-11-06)</div>- [Fixed] Orion: PTRE button moved to the lithium cost cell on scanner page<div class=\"ptreSubTitle\">0.19.0 (2026-11-06)</div>- [Added] Orion: PTRE button on scanner and missions anomalies, showing players of the system and the military top X within Y systems (settings)<div><hr></div><div class=\"ptreSubTitle\">0.18.1 (2026-11-05)</div>- [Fixed] Lifeform researches not saved anymore from fleet page (OGame changed the fleet API tooltip format)<div class=\"ptreSubTitle\">0.18.0 (2026-08-06)</div>- [Added] Integrate Fight Events module from <a href=\"https://www.expedetector.eu\" target=\"_blank\">Expedetector.eu</a><div><hr></div><div class=\"ptreSubTitle\">0.17.1 (2026-08-06)</div>- [Fixed] Missing menu reload for GEE and F&amp;P<div class=\"ptreSubTitle\">0.17.0 (2026-08-02)</div>- [Added] Full rework of the Galaxy Events Explorer (GEE)<br>- [Changed] Integrate Friends &amp; Phalanx to main menu<br>- [Changed] Rework menu icons<div><hr></div><div class=\"ptreSubTitle\">0.16.0 (2026-07-28)</div>- [Changed] Phalanx list sorted by coordinates<br>- [Fixed] OGame V13 compatibility (should still work on V12)<br>- [Fixed] Lifeform researches are now auto-injected into the simulator when you open a PTRE spy report link (from Discord / Website)<div><hr></div><div class=\"ptreSubTitle\">0.15.1 (2026-04-05)</div>- [Changed] Add pop-up button legend<br>- [Fixed] Disable galaxy pop-up button when no Team Key<div class=\"ptreSubTitle\">0.15.0 (2026-03-29)</div>- [Added] Ingame notes menu<br>- [Added] Improve Phalanx update (all at once)<br>- [Added] Move galaxy pop-up feature from Beta to release<br>- [Added] Setting to disable galaxy pop-up<br>- [Added] Tampermonkey Keys management menu<br>- [Changed] Refacto menus and design<br>- [Fixed] Galaxy pop-up conflict with OGLight<div><hr></div><div class=\"ptreSubTitle\">0.14.3 (2026-03-25)</div>- [Fixed] Add openuserjs.org to connect list<div class=\"ptreSubTitle\">0.14.2 (2026-03-22)</div>- [Added] In-memory cache during galaxy browsing<br>- [Added] Little alert when Team Key is missing or EasyPTRE is not up-to-date<br>- [Fixed] Timestamp management<br>- [Fixed] Several code cleaning and optimizations<div class=\"ptreSubTitle\">0.14.0 (2026-01-13)</div>- [Changed] Global code refacto and polish<div><hr></div><div class=\"ptreSubTitle\">0.13.3 (2026-01-13)</div>- [Fixed] Several bugfix and polish<div class=\"ptreSubTitle\">0.13.0 (2026-01-07)</div>- [Added] Sync galaxy events and recent targets from PTRE<br>- [Added] Highlight galaxy events and targets in galaxy view (beta)<br>- [Added] Improve galaxy pop-up (beta)<br>- [Added] Send debris fields alongside activities<br>- [Changed] Improve galaxy info storage<div><hr></div><div class=\"ptreSubTitle\">0.12.2 (2026-01-03)</div>- [Added] Ingame shared notes, linked to targets (beta)<div class=\"ptreSubTitle\">0.12.0 (2026-01-02)</div>- [Added] Improve galaxy view with recent targets highlighting and ranks (beta)<br>- [Added] Do Not Probe feature (beta)<br>- [Added] Setting: Toggle events on Overview page<br>- [Added] Setting: Miner mode (if you want to help your Team without every UX improvements)<br>- [Added] Setting: Beta mode (to get Tech Preview features in advance)<br>- [Added] Logs system (for debug)<br>- [Changed] Refacto targets display<br>- [Changed] A lot of background improvements<div><hr></div><div class=\"ptreSubTitle\">0.11.4 (2025-10-21)</div>- [Fixed] Phalanx purge and update<div class=\"ptreSubTitle\">0.11.3 (2025-10-20)</div>- [Added] Manual update procedure<br>- [Changed] Improve update visibility<div class=\"ptreSubTitle\">0.11.2 (2024-11-10)</div>- [Fixed] Galaxy pushs<div class=\"ptreSubTitle\">0.11.1 (2024-10-23)</div>- [Added] Buddies in Friends &amp; Phalanx feature<br>- [Added] Filters in Friends &amp; Phalanx feature<div class=\"ptreSubTitle\">0.11.0 (2024-10-21)</div>- [Added] Friends &amp; Phalanx feature<div><hr></div><div class=\"ptreSubTitle\">0.10.4 (2024-10-19)</div>- [Added] Changelog feature<br>- [Fixed] Some minor CSS issues<div class=\"ptreSubTitle\">0.10.3 (2024-10-18)</div>- [Added] Manage moon ID and relocation related to phalanx sharing<br>- [Changed] Rework global design<div class=\"ptreSubTitle\">0.10.2 (2024-10-17)</div>- [Fixed] Counter-spy timestamp after V12 update<div class=\"ptreSubTitle\">0.10.1 (2024-09-16)</div>- [Added] Allow removing Team Key from settings<div class=\"ptreSubTitle\">0.10.0 (2024-09-09)</div>- [Added] Galaxy events tracking and sharing (same feature as OGL/OGI but for AGR)<br>- [Added] Share Phalanx level with PTRE Team (AGR/OGL/OGI)<br>- [Added] PTRE Toolbar in galaxy view (AGR/OGL/OGI)<br>- [Added] New button to fetch events from Galaxy Event Explorer (AGR/OGL/OGI)<br>- [Added] New button to fetch closest friend Phalanx (AGR/OGL/OGI)<br>- [Added] Save lifeform researches to PTRE in order to send them from website to simulator (AGR/OGL/OGI)<br>- [Changed] Rework buttons and UI<div><hr></div><div class=\"ptreSubTitle\">0.8.0 (2024-06-28)</div>- [Added] Send counter spy messages as activities<br>- [Fixed] AGR spy table customization (following message page rework)<br>- [Fixed] Send spy report button in message page (following message page rework)<div><hr></div><div class=\"ptreSubTitle\">0.7.6 (2024-01-09)</div>- [Added] Import AGR custom lists to PTRE tracking list (in addition of basic lists)<br>- [Changed] Improve notification system (keep 5 sec history)<div class=\"ptreSubTitle\">0.7.5 (2023-12-25)</div>- [Added] Display target top fleet directly into EasyPTRE panel<br>- [Added] Help menu<div class=\"ptreSubTitle\">0.7.4 (2023-11-30)</div>- [Added] Sync AGR/PTRE targets list with teammates via PTRE (non-mandatory)<br>- [Added] Private targets list management system (in order to not share)<br>- [Added] Debug mode option<br>- [Added] Script will check, once a day, for updates and display a label<br>- [Fixed] Pushing activities when refreshing same system<br>- [Fixed] Remove AGR &quot;Traders&quot; from targets lists (&quot;Friends&quot; were already removed)<br>- [Fixed] Galaxy page detection (depending on from where player clicks)<br>- [Fixed] Add scrollbar to targets list<br>- [Fixed] Move EasyPTRE panel to right side in order to not overlap with AGR";
 
 // ****************************************
 // INIT
@@ -81,6 +81,8 @@ const ptreShipNames = {202:"Small Cargo",203:"Large Cargo",204:"Light Fighter",2
 const ptreToolName = 'EasyPTRE';
 const ptreID = "ptre-id";
 const ptreMissingTKMessage = "NO PTRE TEAM KEY: Add a Team Key via EasyPTRE settings";
+const ptreTeamKeyRejectedCodes = [21]; // PTRE return codes of a Team Key unknown by PTRE: Team name is removed
+const ptreUpdateUrl = "https://openuserjs.org/scripts/GeGe_GM/EasyPTRE";
 
 // Variables
 var ogameVersion = "";
@@ -203,6 +205,7 @@ const ptreConfigSchema = [
     // Team
     {name: 'teamKey',                       label: 'PTRE Team Key',                       type: 'string', default: '',    legacy: 'TK'},
     {name: 'teamName',                      label: 'Team Name',                           type: 'string', default: '',    legacy: 'TeamName'},
+    {name: 'lastError',                     label: 'Last error sent by PTRE',             type: 'string', default: ''},
     {name: 'playerId',                      label: 'Player ID',                           type: 'number', default: -1,    legacy: 'PlayerID'},
     // Settings (EasyPTRE Settings menu)
     {name: 'improveAGRSpyTable',            label: 'Improve AGR Spy Table',               type: 'bool',   default: true,  legacy: 'ImproveAGRSpyTable'},
@@ -1169,8 +1172,22 @@ ul.ptreList {
     0%, 100% { transform: scale(1); filter: drop-shadow(0 0 0 var(--ptre-title)); }
     50% { transform: scale(1.3); filter: drop-shadow(0 0 4px var(--ptre-title)); }
 }
-#optionPTRE {
-    position: relative;
+/* Error / update modes (same display): top right button background (OGame sprite) replaced by a plain color */
+#ptreTopRightMenuButton[data-state="error"],
+#ptreTopRightMenuButton[data-state="update"] {
+    background: var(--ptre-error) !important;
+    border-radius: 4px;
+    color: white !important;
+    font-weight: bold;
+}
+#ptreTopRightMenuButton[data-state="error"]:hover,
+#ptreTopRightMenuButton[data-state="update"]:hover {
+    filter: brightness(1.15);
+}
+/* Error / update modes: menu entry keeps OGame style, only its icon pulses (label color set by refreshMenuButton()) */
+#optionPTRE[data-state="error"] #ptreMenuImg,
+#optionPTRE[data-state="update"] #ptreMenuImg {
+    animation: ptreIconPulse 1.5s ease-in-out infinite;
 }
 #ptreTopRightMenuButton {
     position: fixed;
@@ -1178,22 +1195,6 @@ ul.ptreList {
     right: 10px;
     z-index: 10000;
     padding: 3px 0;
-    cursor: pointer;
-}
-#ptreMissingTKBadge {
-    position: absolute;
-    top: 2px;
-    right: 2px;
-    background-color: var(--ptre-error);
-    color: white;
-    border-radius: 50%;
-    width: 14px;
-    height: 14px;
-    font-size: 9px;
-    font-weight: bold;
-    text-align: center;
-    line-height: 14px;
-    z-index: 10000;
     cursor: pointer;
 }
 `);
@@ -1206,28 +1207,9 @@ ul.ptreList {
 function improvePageAny() {
     console.log("[EasyPTRE] Improving Any Page");
 
-    // Setup Menu Button
-    var ptreMenuName = ptreToolName;
-    var lastAvailableVersion = GM_getValue(ptreLastAvailableVersion, -1);
-    var updateClass = '';
-    var ptreStoredTK = getConfig('teamKey');
-    var configAlertActive = (lastAvailableVersion != -1 && isNewerVersion(lastAvailableVersion, GM_info.script.version)) || ptreStoredTK == '' || !isValidTeamKey(ptreStoredTK);
-    if (configAlertActive) {
-        ptreMenuName = "CLICK ME";
-        updateClass = " ptreError";
-    }
-    // When alert is active, clicking the icon opens EasyPTRE settings instead of the PTRE website
-    var iconLink = configAlertActive
-        ? '<a id="ptreMenuIcon" href="#" target="_self">'
-        : '<a id="ptreMenuIcon" href="https://ptre.chez.gg" target="blank_">';
-    var aff_option = '<span class="menu_icon">' + iconLink + '<img id="ptreMenuImg" class="mouseSwitch" src="' + imgPTRE + '" height="26" width="26"></a></span>';
-    aff_option += '<a id="ptreMenuText" class="menubutton " href="#" accesskey="" target="_self"><span class="textlabel' + updateClass + '" id="ptreMenuName">' + ptreMenuName + '</span></a>';
-    if (configAlertActive) {
-        var badgeTitle = (ptreStoredTK == '')
-            ? 'EasyPTRE: No Team Key set. Click to configure.'
-            : 'EasyPTRE: Update available. Click to open settings.';
-        aff_option += '<span id="ptreMissingTKBadge" title="' + badgeTitle + '">!</span>';
-    }
+    // Setup Menu Button (label, link and state are set by refreshMenuButton())
+    var aff_option = '<span class="menu_icon"><a id="ptreMenuIcon" href="https://ptre.chez.gg" target="_blank"><img id="ptreMenuImg" class="mouseSwitch" src="' + imgPTRE + '" height="26" width="26"></a></span>';
+    aff_option += '<a id="ptreMenuText" class="menubutton" href="#" target="_self"><span class="textlabel" id="ptreMenuName">' + ptreToolName + '</span></a>';
 
     var tab = document.createElement("li");
     tab.innerHTML = aff_option;
@@ -1235,18 +1217,16 @@ function improvePageAny() {
     document.getElementById('menuTableTools').appendChild(tab);
 
     document.getElementById('ptreMenuText').addEventListener("click", function (event) {
+        event.preventDefault();
         displayOverview();
     }, true);
-
-    if (configAlertActive) {
-        document.getElementById('ptreMenuIcon').addEventListener("click", function (event) {
+    // Error mode: icon opens the Overview (error details) instead of the PTRE website
+    document.getElementById('ptreMenuIcon').addEventListener("click", function (event) {
+        if (getCurrentError() != '') {
             event.preventDefault();
-            displaySettings();
-        }, true);
-        document.getElementById('ptreMissingTKBadge').addEventListener("click", function (event) {
-            displaySettings();
-        }, true);
-    }
+            displayOverview();
+        }
+    }, true);
 
     // Add fixed button in top right corner
     var badge = document.createElement("div");
@@ -1257,6 +1237,8 @@ function improvePageAny() {
     document.getElementById('ptreTopRightMenuButton').addEventListener("click", function (event) {
         displayOverview();
     });
+
+    refreshMenuButton();
 
     if (isAGREnabled() && !isOGLorOGIEnabled()) {
         if (document.getElementById('ago_panel_Player')) {
@@ -2622,7 +2604,13 @@ function displayOverview() {
     const toolRows = [
         {label: 'Detected tool:', description: 'Other tools running', value: toolComment || '-'},
     ];
-    var divOV = ptreSection('Team', ptreInfoTable(teamRows), ptreButton('synctDataWithPTRE', '&#8635; SYNC DATA'));
+    var divOV = '';
+    const currentError = getCurrentError();
+    if (currentError != '') {
+        divOV += ptreMessageBlock('error', '<span class="ptreBold">ERROR:</span> ' + escapeHTML(currentError)
+            + '<br><span class="ptreSmall">Removed by the next successful sync or when the Team Key is changed.</span>');
+    }
+    divOV += ptreSection('Team', ptreInfoTable(teamRows), ptreButton('synctDataWithPTRE', '&#8635; SYNC DATA'));
     divOV += ptreSection('Synchronization', ptreInfoTable(syncRows));
     divOV += ptreSection('Tools', ptreInfoTable(toolRows));
 
@@ -2763,6 +2751,7 @@ function saveTeamKeyFromInput(input) {
         if (description) {
             description.innerHTML = getTeamKeyDescription(newTK);
         }
+        refreshMenuButton();
         flashMenuSaveIcon();
         showSavedMark(input);
         // New Team Key: get the Team name and Team data now (result displayed in a toast)
@@ -3905,6 +3894,7 @@ function syncWithPTRE({push = [], pull = [], mode = 'auto'} = {}) {
         .then(function(reponseDecode) {
             if (reponseDecode.code == 1) {
                 consoleDebug("[SYNC] " + reponseDecode.message_debug + " (" + reponseDecode.calculation_time_ms + " ms)");
+                setLastError('');
                 applySyncedData(reponseDecode, currentTime);
                 if (syncsTeamData) {
                     setConfig('lastTeamDataSync', currentTime);
@@ -4452,12 +4442,9 @@ function updateLastAvailableVersion(force = false) {
                     consoleDebug("[OPENJS] Last version: " + availableVersion);
                     GM_setValue(ptreLastAvailableVersion, availableVersion);
                     GM_setValue(ptreLastAvailableVersionRefresh, currentUnixTS);
+                    refreshMenuButton();
                     if (isNewerVersion(availableVersion, GM_info.script.version)) {
                         displayUpdateVersionMessage('<span class="ptreError">New version '+ availableVersion + ' is available. You need to update <a href="https://openuserjs.org/scripts/GeGe_GM/EasyPTRE" target="_blank">EasyPTRE</a> version.</span>');
-                        if (document.getElementById('ptreMenuName')) {
-                            document.getElementById('ptreMenuName').innerHTML = 'CLICK ME';
-                            document.getElementById('ptreMenuName').classList.add('ptreError');
-                        }
                         displayPTREPopUpMessage("New EasyPTRE version available. Please update it.", 'warning');
                         consoleDebug('[OPENJS] Version ' + availableVersion + ' is available');
                     } else {
@@ -4929,6 +4916,71 @@ function cleanGalaxyMiniMessage() {
     updateHtmlById("fleetstatusrow", '');
 }
 
+
+// ****************************************
+// ERROR MODE (EasyPTRE menu entry)
+// ****************************************
+
+// Current error ('' if none): last error sent by PTRE ("alert" field) or invalid stored Team Key
+function getCurrentError() {
+    const teamKey = getConfig('teamKey');
+    if (teamKey != '' && !isValidTeamKey(teamKey)) {
+        return 'Invalid Team Key format: update it in EasyPTRE settings (looks like TM-XXXX-XXXX-XXXX-XXXX).';
+    }
+    return getConfig('lastError');
+}
+
+function isUpdateAvailable() {
+    const lastAvailableVersion = GM_getValue(ptreLastAvailableVersion, -1);
+    return lastAvailableVersion != -1 && isNewerVersion(lastAvailableVersion, GM_info.script.version);
+}
+
+// Menu entry and top right button: ERROR, then UPDATE ME, then EasyPTRE
+function refreshMenuButton() {
+    const tab = document.getElementById('optionPTRE');
+    if (!tab) {
+        return;
+    }
+    const error = getCurrentError();
+    const state = (error != '') ? 'error' : (isUpdateAvailable() ? 'update' : '');
+    const tooltip = (state == 'error')
+        ? '<span class="ptreError">EasyPTRE error:</span> ' + escapeHTML(error) + '<br>Click for details.'
+        : (state == 'update' ? 'New EasyPTRE version ' + escapeHTML(GM_getValue(ptreLastAvailableVersion, '')) + ' is available.<br>Click the PTRE icon to update.' : '');
+    tab.dataset.state = state;
+    const menuName = document.getElementById('ptreMenuName');
+    menuName.textContent = (state == 'error') ? 'ERROR' : (state == 'update' ? 'UPDATE ME' : ptreToolName);
+    menuName.classList.toggle('ptreError', state != '');
+    document.getElementById('ptreMenuIcon').href = (state == 'update') ? ptreUpdateUrl : 'https://ptre.chez.gg';
+    setPTRETooltip(document.getElementById('ptreMenuText'), tooltip, 'tooltipRight', '#optionPTRE');
+    const topRightButton = document.getElementById('ptreTopRightMenuButton');
+    if (topRightButton) {
+        topRightButton.dataset.state = state;
+    }
+}
+
+function setLastError(message) {
+    if (getConfig('lastError') == message) {
+        return;
+    }
+    setConfig('lastError', message);
+    refreshMenuButton();
+}
+
+// Called for every PTRE answer: "alert" (plain text) switches EasyPTRE to error mode
+// until the next successful sync or a Team Key change
+function handlePTREAlert(response) {
+    if (!response) {
+        return;
+    }
+    if (ptreTeamKeyRejectedCodes.includes(Number(response.code)) && getConfig('teamName') != '') {
+        setConfig('teamName', '');
+        updateHtmlById('ptreTeamNameField', '???');
+    }
+    if (typeof response.alert === 'string' && response.alert != '' && response.alert != getConfig('lastError')) {
+        addToLogs('[ERROR] ' + response.alert);
+        setLastError(response.alert);
+    }
+}
 // ****************************************
 // RUNNING ON WEBSITE
 // ****************************************
@@ -5149,11 +5201,17 @@ function setConfigs(values) {
             changed = true;
         }
     });
+    // Error sent by PTRE may come from the previous Team Key
+    const teamKeyChanged = (config.teamKey !== teamKeyBefore);
+    if (teamKeyChanged && config.lastError) {
+        config.lastError = '';
+        changed = true;
+    }
     if (changed) {
         GM_setValue(ptreConfig, config);
     }
     // Orion cache depends on the Team Key (team galaxy data)
-    if (Object.prototype.hasOwnProperty.call(values, 'teamKey') && config.teamKey !== teamKeyBefore) {
+    if (teamKeyChanged) {
         GM_deleteValue(ptreOrionCache);
     }
 }
@@ -5670,6 +5728,7 @@ function ptreRequest(url, options = {}) {
                     return;
                 }
                 consoleDebug('[HTTP] ' + method + ' ' + endpoint + ' -> ' + response.status + ' in ' + duration + ' ms');
+                handlePTREAlert(json);
                 resolve(json);
             },
             onerror: function() {
@@ -5790,6 +5849,25 @@ function initPTRETooltips(container) {
     if (typeof unsafeWindow.initTooltips === 'function' && typeof unsafeWindow.getTooltipSelector === 'function') {
         unsafeWindow.initTooltips(unsafeWindow.getTooltipSelector(container));
     }
+}
+
+// Sets the OGame tooltip (HTML) of an element, or removes it (html = '')
+// className: 'tooltip' | 'tooltipLeft' | 'tooltipRight' | 'tooltipBottom', container: selector of a parent of the element
+function setPTRETooltip(element, html, className, container) {
+    if (!element) {
+        return;
+    }
+    if (html == '') {
+        element.classList.remove(className);
+        element.removeAttribute('title');
+        element.removeAttribute('data-tooltip-title');
+        return;
+    }
+    element.classList.add(className);
+    // OGame moves the title to data-tooltip-title when the tooltip is initialized
+    element.title = html;
+    element.setAttribute('data-tooltip-title', html);
+    initPTRETooltips(container);
 }
 // ****************************************
 // ORION (page=ingame&component=orion)

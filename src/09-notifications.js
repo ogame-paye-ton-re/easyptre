@@ -63,3 +63,68 @@ function cleanGalaxyMiniMessage() {
     updateHtmlById("fleetstatusrow", '');
 }
 
+
+// ****************************************
+// ERROR MODE (EasyPTRE menu entry)
+// ****************************************
+
+// Current error ('' if none): last error sent by PTRE ("alert" field) or invalid stored Team Key
+function getCurrentError() {
+    const teamKey = getConfig('teamKey');
+    if (teamKey != '' && !isValidTeamKey(teamKey)) {
+        return 'Invalid Team Key format: update it in EasyPTRE settings (looks like TM-XXXX-XXXX-XXXX-XXXX).';
+    }
+    return getConfig('lastError');
+}
+
+function isUpdateAvailable() {
+    const lastAvailableVersion = GM_getValue(ptreLastAvailableVersion, -1);
+    return lastAvailableVersion != -1 && isNewerVersion(lastAvailableVersion, GM_info.script.version);
+}
+
+// Menu entry and top right button: ERROR, then UPDATE ME, then EasyPTRE
+function refreshMenuButton() {
+    const tab = document.getElementById('optionPTRE');
+    if (!tab) {
+        return;
+    }
+    const error = getCurrentError();
+    const state = (error != '') ? 'error' : (isUpdateAvailable() ? 'update' : '');
+    const tooltip = (state == 'error')
+        ? '<span class="ptreError">EasyPTRE error:</span> ' + escapeHTML(error) + '<br>Click for details.'
+        : (state == 'update' ? 'New EasyPTRE version ' + escapeHTML(GM_getValue(ptreLastAvailableVersion, '')) + ' is available.<br>Click the PTRE icon to update.' : '');
+    tab.dataset.state = state;
+    const menuName = document.getElementById('ptreMenuName');
+    menuName.textContent = (state == 'error') ? 'ERROR' : (state == 'update' ? 'UPDATE ME' : ptreToolName);
+    menuName.classList.toggle('ptreError', state != '');
+    document.getElementById('ptreMenuIcon').href = (state == 'update') ? ptreUpdateUrl : 'https://ptre.chez.gg';
+    setPTRETooltip(document.getElementById('ptreMenuText'), tooltip, 'tooltipRight', '#optionPTRE');
+    const topRightButton = document.getElementById('ptreTopRightMenuButton');
+    if (topRightButton) {
+        topRightButton.dataset.state = state;
+    }
+}
+
+function setLastError(message) {
+    if (getConfig('lastError') == message) {
+        return;
+    }
+    setConfig('lastError', message);
+    refreshMenuButton();
+}
+
+// Called for every PTRE answer: "alert" (plain text) switches EasyPTRE to error mode
+// until the next successful sync or a Team Key change
+function handlePTREAlert(response) {
+    if (!response) {
+        return;
+    }
+    if (ptreTeamKeyRejectedCodes.includes(Number(response.code)) && getConfig('teamName') != '') {
+        setConfig('teamName', '');
+        updateHtmlById('ptreTeamNameField', '???');
+    }
+    if (typeof response.alert === 'string' && response.alert != '' && response.alert != getConfig('lastError')) {
+        addToLogs('[ERROR] ' + response.alert);
+        setLastError(response.alert);
+    }
+}

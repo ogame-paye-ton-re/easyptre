@@ -47,6 +47,8 @@ const ptreShipNames = {202:"Small Cargo",203:"Large Cargo",204:"Light Fighter",2
 const ptreToolName = 'EasyPTRE';
 const ptreID = "ptre-id";
 const ptreMissingTKMessage = "NO PTRE TEAM KEY: Add a Team Key via EasyPTRE settings";
+const ptreTeamKeyRejectedCodes = [21]; // PTRE return codes of a Team Key unknown by PTRE: Team name is removed
+const ptreUpdateUrl = "https://openuserjs.org/scripts/GeGe_GM/EasyPTRE";
 
 // Variables
 var ogameVersion = "";
@@ -169,6 +171,7 @@ const ptreConfigSchema = [
     // Team
     {name: 'teamKey',                       label: 'PTRE Team Key',                       type: 'string', default: '',    legacy: 'TK'},
     {name: 'teamName',                      label: 'Team Name',                           type: 'string', default: '',    legacy: 'TeamName'},
+    {name: 'lastError',                     label: 'Last error sent by PTRE',             type: 'string', default: ''},
     {name: 'playerId',                      label: 'Player ID',                           type: 'number', default: -1,    legacy: 'PlayerID'},
     // Settings (EasyPTRE Settings menu)
     {name: 'improveAGRSpyTable',            label: 'Improve AGR Spy Table',               type: 'bool',   default: true,  legacy: 'ImproveAGRSpyTable'},

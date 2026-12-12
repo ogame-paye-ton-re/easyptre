@@ -74,6 +74,7 @@ function ptreRequest(url, options = {}) {
                     return;
                 }
                 consoleDebug('[HTTP] ' + method + ' ' + endpoint + ' -> ' + response.status + ' in ' + duration + ' ms');
+                handlePTREAlert(json);
                 resolve(json);
             },
             onerror: function() {

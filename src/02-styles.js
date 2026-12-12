@@ -703,8 +703,22 @@ ul.ptreList {
     0%, 100% { transform: scale(1); filter: drop-shadow(0 0 0 var(--ptre-title)); }
     50% { transform: scale(1.3); filter: drop-shadow(0 0 4px var(--ptre-title)); }
 }
-#optionPTRE {
-    position: relative;
+/* Error / update modes (same display): top right button background (OGame sprite) replaced by a plain color */
+#ptreTopRightMenuButton[data-state="error"],
+#ptreTopRightMenuButton[data-state="update"] {
+    background: var(--ptre-error) !important;
+    border-radius: 4px;
+    color: white !important;
+    font-weight: bold;
+}
+#ptreTopRightMenuButton[data-state="error"]:hover,
+#ptreTopRightMenuButton[data-state="update"]:hover {
+    filter: brightness(1.15);
+}
+/* Error / update modes: menu entry keeps OGame style, only its icon pulses (label color set by refreshMenuButton()) */
+#optionPTRE[data-state="error"] #ptreMenuImg,
+#optionPTRE[data-state="update"] #ptreMenuImg {
+    animation: ptreIconPulse 1.5s ease-in-out infinite;
 }
 #ptreTopRightMenuButton {
     position: fixed;
@@ -712,22 +726,6 @@ ul.ptreList {
     right: 10px;
     z-index: 10000;
     padding: 3px 0;
-    cursor: pointer;
-}
-#ptreMissingTKBadge {
-    position: absolute;
-    top: 2px;
-    right: 2px;
-    background-color: var(--ptre-error);
-    color: white;
-    border-radius: 50%;
-    width: 14px;
-    height: 14px;
-    font-size: 9px;
-    font-weight: bold;
-    text-align: center;
-    line-height: 14px;
-    z-index: 10000;
     cursor: pointer;
 }
 `);

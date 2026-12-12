@@ -356,7 +356,13 @@ function displayOverview() {
     const toolRows = [
         {label: 'Detected tool:', description: 'Other tools running', value: toolComment || '-'},
     ];
-    var divOV = ptreSection('Team', ptreInfoTable(teamRows), ptreButton('synctDataWithPTRE', '&#8635; SYNC DATA'));
+    var divOV = '';
+    const currentError = getCurrentError();
+    if (currentError != '') {
+        divOV += ptreMessageBlock('error', '<span class="ptreBold">ERROR:</span> ' + escapeHTML(currentError)
+            + '<br><span class="ptreSmall">Removed by the next successful sync or when the Team Key is changed.</span>');
+    }
+    divOV += ptreSection('Team', ptreInfoTable(teamRows), ptreButton('synctDataWithPTRE', '&#8635; SYNC DATA'));
     divOV += ptreSection('Synchronization', ptreInfoTable(syncRows));
     divOV += ptreSection('Tools', ptreInfoTable(toolRows));
 
@@ -497,6 +503,7 @@ function saveTeamKeyFromInput(input) {
         if (description) {
             description.innerHTML = getTeamKeyDescription(newTK);
         }
+        refreshMenuButton();
         flashMenuSaveIcon();
         showSavedMark(input);
         // New Team Key: get the Team name and Team data now (result displayed in a toast)

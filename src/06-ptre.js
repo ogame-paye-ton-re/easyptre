@@ -465,6 +465,7 @@ function syncWithPTRE({push = [], pull = [], mode = 'auto'} = {}) {
         .then(function(reponseDecode) {
             if (reponseDecode.code == 1) {
                 consoleDebug("[SYNC] " + reponseDecode.message_debug + " (" + reponseDecode.calculation_time_ms + " ms)");
+                setLastError('');
                 applySyncedData(reponseDecode, currentTime);
                 if (syncsTeamData) {
                     setConfig('lastTeamDataSync', currentTime);

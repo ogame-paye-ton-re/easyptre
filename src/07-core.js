@@ -348,12 +348,9 @@ function updateLastAvailableVersion(force = false) {
                     consoleDebug("[OPENJS] Last version: " + availableVersion);
                     GM_setValue(ptreLastAvailableVersion, availableVersion);
                     GM_setValue(ptreLastAvailableVersionRefresh, currentUnixTS);
+                    refreshMenuButton();
                     if (isNewerVersion(availableVersion, GM_info.script.version)) {
                         displayUpdateVersionMessage('<span class="ptreError">New version '+ availableVersion + ' is available. You need to update <a href="https://openuserjs.org/scripts/GeGe_GM/EasyPTRE" target="_blank">EasyPTRE</a> version.</span>');
-                        if (document.getElementById('ptreMenuName')) {
-                            document.getElementById('ptreMenuName').innerHTML = 'CLICK ME';
-                            document.getElementById('ptreMenuName').classList.add('ptreError');
-                        }
                         displayPTREPopUpMessage("New EasyPTRE version available. Please update it.", 'warning');
                         consoleDebug('[OPENJS] Version ' + availableVersion + ' is available');
                     } else {

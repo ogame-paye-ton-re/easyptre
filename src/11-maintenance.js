@@ -108,11 +108,17 @@ function setConfigs(values) {
             changed = true;
         }
     });
+    // Error sent by PTRE may come from the previous Team Key
+    const teamKeyChanged = (config.teamKey !== teamKeyBefore);
+    if (teamKeyChanged && config.lastError) {
+        config.lastError = '';
+        changed = true;
+    }
     if (changed) {
         GM_setValue(ptreConfig, config);
     }
     // Orion cache depends on the Team Key (team galaxy data)
-    if (Object.prototype.hasOwnProperty.call(values, 'teamKey') && config.teamKey !== teamKeyBefore) {
+    if (teamKeyChanged) {
         GM_deleteValue(ptreOrionCache);
     }
 }

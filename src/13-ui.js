@@ -103,3 +103,22 @@ function initPTRETooltips(container) {
         unsafeWindow.initTooltips(unsafeWindow.getTooltipSelector(container));
     }
 }
+
+// Sets the OGame tooltip (HTML) of an element, or removes it (html = '')
+// className: 'tooltip' | 'tooltipLeft' | 'tooltipRight' | 'tooltipBottom', container: selector of a parent of the element
+function setPTRETooltip(element, html, className, container) {
+    if (!element) {
+        return;
+    }
+    if (html == '') {
+        element.classList.remove(className);
+        element.removeAttribute('title');
+        element.removeAttribute('data-tooltip-title');
+        return;
+    }
+    element.classList.add(className);
+    // OGame moves the title to data-tooltip-title when the tooltip is initialized
+    element.title = html;
+    element.setAttribute('data-tooltip-title', html);
+    initPTRETooltips(container);
+}
