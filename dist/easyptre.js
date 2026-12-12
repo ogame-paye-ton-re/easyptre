@@ -26,11 +26,11 @@
 // ==/UserScript==
 
 // ****************************************
-// Build date: ven. 11 déc. 2026 18:08:09 CET
+// Build date: sam. 12 déc. 2026 11:32:41 CET
 // ****************************************
 
 // Generated from CHANGELOG.md by scripts/changelog-to-html.js
-const ptreChangelogHTML = "<div class=\"ptreSubTitle\">0.23.3 (2026-12-11)</div>- [Added] Orion: cache Orion results (30 minutes)<br>- [Changed] Reduce toast notifications<br>- [Fixed] Team name is reset when the Team Key is removed or changed, and displayed as soon as a new Team Key is saved<div class=\"ptreSubTitle\">0.23.2 (2026-12-05)</div>- [Added] Orion scanner: sort missions by MSU/Li or by MSU, and display delivery missions first (in the scanner tab)<br>- [Changed] Settings: saved automatically, no more SAVE button<br>- [Changed] Settings: rework Orion parameters<div class=\"ptreSubTitle\">0.23.1 (2026-12-04)</div>- [Added] Orion scanner and missions: danger badge on each anomaly (military top players in the system or within the systems range), hover or click it to display the anomaly details<br>- [Added] Orion: allies (yourself, your alliance members and your PTRE Team members with shared phalanx) are ignored in the danger level<div class=\"ptreSubTitle\">0.23.0 (2026-12-04)</div>- [Added] Menu: Previous button, to go back to the previous view<br>- [Changed] Sync: rework sync mechanism<br>- [Changed] PTRE Targets: Hot targets (recently spied by the Team) are listed with PTRE targets<div><hr></div><div class=\"ptreSubTitle\">0.22.1 (2026-12-03)</div>- [Added] Orion missions: transporters needed on delivery missions (Small and Large Cargo)<br>- [Added] Combat simulator (anomaly waves): EasyPTRE Orion Helper box, to keep only one ship type of your loaded fleet with a chosen amount<br>- [Changed] Orion: tab detection refactored, every tab is handled without page reload<br>- [Fixed] Orion scanner: MSU/Li badge tooltips were not always displayed<div class=\"ptreSubTitle\">0.22.0 (2026-12-01)</div>- [Added] Orion scanner: MSU per Lithium badge on each mission, colored according to a target set in the settings (default: 20, 0 = disabled)<br>- [Added] Configuration export / import<br>- [Added] Logs export<br>- [Changed] Configuration of each universe is now stored in a single key (<code>ptre-&lt;country&gt;-&lt;universe&gt;-Config</code>). It is migrated automatically the first time each universe is played with this version<br>- [Fixed] Orion: PTRE button was also displayed on our own coords on missions tab, it is now only displayed on the anomaly coords<div><hr></div><div class=\"ptreSubTitle\">0.21.1 (2026-11-25)</div>- [Changed] Galaxy toolbar: more compact, stats on their own line, pop-up legend displayed on hover or click<br>- [Fixed] OGInfinity was sometimes detected too late on the galaxy page: activities and galaxy events were sent by both EasyPTRE and OGI<div class=\"ptreSubTitle\">0.21.0 (2026-11-22)</div>- [Changed] Redesigned EasyPTRE panel: cleaner layout, adapts to small screens, can be moved (drag the title, double-click to reset), closes with Escape<br>- [Changed] New notifications: colored by type (success, warning, error), can be closed, stay displayed while hovered<br>- [Changed] Galaxy toolbar, galaxy pop-up and Orion pop-up redesigned with the same look<div><hr></div><div class=\"ptreSubTitle\">0.20.0 (2026-11-22)</div>- [Added] Inactive universes are automatically cleaned: galaxy data after 7 days of inactivity, every key (except Team Key) after 1 year<br>- [Added] TM Keys menu: option to also delete the Team Key when purging a universe<br>- [Added] Changelog is now available on <a href=\"https://github.com/ogame-paye-ton-re/easyptre/blob/master/CHANGELOG.md\" target=\"_blank\">GitHub</a><br>- [Changed] All calls to PTRE now use a single HTTP client: an error message is displayed instead of an endless &quot;Loading...&quot; when PTRE cannot be reached<br>- [Changed] Galaxy storage is written after 2 seconds of inactivity instead of after each system<br>- [Changed] Live check is paused while the OGame tab is hidden<br>- [Changed] Notifications: each message is removed independently<br>- [Removed] jQuery library<br>- [Removed] OGame V12 compatibility code<div><hr></div><div class=\"ptreSubTitle\">0.19.1 (2026-11-06)</div>- [Fixed] Orion: PTRE button moved to the lithium cost cell on scanner page<div class=\"ptreSubTitle\">0.19.0 (2026-11-06)</div>- [Added] Orion: PTRE button on scanner and missions anomalies, showing players of the system and the military top X within Y systems (settings)<div><hr></div><div class=\"ptreSubTitle\">0.18.1 (2026-11-05)</div>- [Fixed] Lifeform researches not saved anymore from fleet page (OGame changed the fleet API tooltip format)<div class=\"ptreSubTitle\">0.18.0 (2026-08-06)</div>- [Added] Integrate Fight Events module from <a href=\"https://www.expedetector.eu\" target=\"_blank\">Expedetector.eu</a><div><hr></div><div class=\"ptreSubTitle\">0.17.1 (2026-08-06)</div>- [Fixed] Missing menu reload for GEE and F&amp;P<div class=\"ptreSubTitle\">0.17.0 (2026-08-02)</div>- [Added] Full rework of the Galaxy Events Explorer (GEE)<br>- [Changed] Integrate Friends &amp; Phalanx to main menu<br>- [Changed] Rework menu icons<div><hr></div><div class=\"ptreSubTitle\">0.16.0 (2026-07-28)</div>- [Changed] Phalanx list sorted by coordinates<br>- [Fixed] OGame V13 compatibility (should still work on V12)<br>- [Fixed] Lifeform researches are now auto-injected into the simulator when you open a PTRE spy report link (from Discord / Website)<div><hr></div><div class=\"ptreSubTitle\">0.15.1 (2026-04-05)</div>- [Changed] Add pop-up button legend<br>- [Fixed] Disable galaxy pop-up button when no Team Key<div class=\"ptreSubTitle\">0.15.0 (2026-03-29)</div>- [Added] Ingame notes menu<br>- [Added] Improve Phalanx update (all at once)<br>- [Added] Move galaxy pop-up feature from Beta to release<br>- [Added] Setting to disable galaxy pop-up<br>- [Added] Tampermonkey Keys management menu<br>- [Changed] Refacto menus and design<br>- [Fixed] Galaxy pop-up conflict with OGLight<div><hr></div><div class=\"ptreSubTitle\">0.14.3 (2026-03-25)</div>- [Fixed] Add openuserjs.org to connect list<div class=\"ptreSubTitle\">0.14.2 (2026-03-22)</div>- [Added] In-memory cache during galaxy browsing<br>- [Added] Little alert when Team Key is missing or EasyPTRE is not up-to-date<br>- [Fixed] Timestamp management<br>- [Fixed] Several code cleaning and optimizations<div class=\"ptreSubTitle\">0.14.0 (2026-01-13)</div>- [Changed] Global code refacto and polish<div><hr></div><div class=\"ptreSubTitle\">0.13.3 (2026-01-13)</div>- [Fixed] Several bugfix and polish<div class=\"ptreSubTitle\">0.13.0 (2026-01-07)</div>- [Added] Sync galaxy events and recent targets from PTRE<br>- [Added] Highlight galaxy events and targets in galaxy view (beta)<br>- [Added] Improve galaxy pop-up (beta)<br>- [Added] Send debris fields alongside activities<br>- [Changed] Improve galaxy info storage<div><hr></div><div class=\"ptreSubTitle\">0.12.2 (2026-01-03)</div>- [Added] Ingame shared notes, linked to targets (beta)<div class=\"ptreSubTitle\">0.12.0 (2026-01-02)</div>- [Added] Improve galaxy view with recent targets highlighting and ranks (beta)<br>- [Added] Do Not Probe feature (beta)<br>- [Added] Setting: Toggle events on Overview page<br>- [Added] Setting: Miner mode (if you want to help your Team without every UX improvements)<br>- [Added] Setting: Beta mode (to get Tech Preview features in advance)<br>- [Added] Logs system (for debug)<br>- [Changed] Refacto targets display<br>- [Changed] A lot of background improvements<div><hr></div><div class=\"ptreSubTitle\">0.11.4 (2025-10-21)</div>- [Fixed] Phalanx purge and update<div class=\"ptreSubTitle\">0.11.3 (2025-10-20)</div>- [Added] Manual update procedure<br>- [Changed] Improve update visibility<div class=\"ptreSubTitle\">0.11.2 (2024-11-10)</div>- [Fixed] Galaxy pushs<div class=\"ptreSubTitle\">0.11.1 (2024-10-23)</div>- [Added] Buddies in Friends &amp; Phalanx feature<br>- [Added] Filters in Friends &amp; Phalanx feature<div class=\"ptreSubTitle\">0.11.0 (2024-10-21)</div>- [Added] Friends &amp; Phalanx feature<div><hr></div><div class=\"ptreSubTitle\">0.10.4 (2024-10-19)</div>- [Added] Changelog feature<br>- [Fixed] Some minor CSS issues<div class=\"ptreSubTitle\">0.10.3 (2024-10-18)</div>- [Added] Manage moon ID and relocation related to phalanx sharing<br>- [Changed] Rework global design<div class=\"ptreSubTitle\">0.10.2 (2024-10-17)</div>- [Fixed] Counter-spy timestamp after V12 update<div class=\"ptreSubTitle\">0.10.1 (2024-09-16)</div>- [Added] Allow removing Team Key from settings<div class=\"ptreSubTitle\">0.10.0 (2024-09-09)</div>- [Added] Galaxy events tracking and sharing (same feature as OGL/OGI but for AGR)<br>- [Added] Share Phalanx level with PTRE Team (AGR/OGL/OGI)<br>- [Added] PTRE Toolbar in galaxy view (AGR/OGL/OGI)<br>- [Added] New button to fetch events from Galaxy Event Explorer (AGR/OGL/OGI)<br>- [Added] New button to fetch closest friend Phalanx (AGR/OGL/OGI)<br>- [Added] Save lifeform researches to PTRE in order to send them from website to simulator (AGR/OGL/OGI)<br>- [Changed] Rework buttons and UI<div><hr></div><div class=\"ptreSubTitle\">0.8.0 (2024-06-28)</div>- [Added] Send counter spy messages as activities<br>- [Fixed] AGR spy table customization (following message page rework)<br>- [Fixed] Send spy report button in message page (following message page rework)<div><hr></div><div class=\"ptreSubTitle\">0.7.6 (2024-01-09)</div>- [Added] Import AGR custom lists to PTRE tracking list (in addition of basic lists)<br>- [Changed] Improve notification system (keep 5 sec history)<div class=\"ptreSubTitle\">0.7.5 (2023-12-25)</div>- [Added] Display target top fleet directly into EasyPTRE panel<br>- [Added] Help menu<div class=\"ptreSubTitle\">0.7.4 (2023-11-30)</div>- [Added] Sync AGR/PTRE targets list with teammates via PTRE (non-mandatory)<br>- [Added] Private targets list management system (in order to not share)<br>- [Added] Debug mode option<br>- [Added] Script will check, once a day, for updates and display a label<br>- [Fixed] Pushing activities when refreshing same system<br>- [Fixed] Remove AGR &quot;Traders&quot; from targets lists (&quot;Friends&quot; were already removed)<br>- [Fixed] Galaxy page detection (depending on from where player clicks)<br>- [Fixed] Add scrollbar to targets list<br>- [Fixed] Move EasyPTRE panel to right side in order to not overlap with AGR";
+const ptreChangelogHTML = "<div class=\"ptreSubTitle\">Unreleased (next version)</div>- [Added] Setup wizard, displayed the first time EasyPTRE runs on a universe: detected tools, Team Key, play style (Raider / Miner), Galaxy Pop-up, Beta Mode, Orion Helper and Simulator Helper<br>- [Added] Setup wizard: copy your settings from another universe, or restore a configuration backup<br>- [Added] Settings: button to run the setup wizard again<div><hr></div><div class=\"ptreSubTitle\">0.23.3 (2026-12-11)</div>- [Added] Orion: cache Orion results (30 minutes)<br>- [Changed] Reduce toast notifications<br>- [Fixed] Team name is reset when the Team Key is removed or changed, and displayed as soon as a new Team Key is saved<div class=\"ptreSubTitle\">0.23.2 (2026-12-05)</div>- [Added] Orion scanner: sort missions by MSU/Li or by MSU, and display delivery missions first (in the scanner tab)<br>- [Changed] Settings: saved automatically, no more SAVE button<br>- [Changed] Settings: rework Orion parameters<div class=\"ptreSubTitle\">0.23.1 (2026-12-04)</div>- [Added] Orion scanner and missions: danger badge on each anomaly (military top players in the system or within the systems range), hover or click it to display the anomaly details<br>- [Added] Orion: allies (yourself, your alliance members and your PTRE Team members with shared phalanx) are ignored in the danger level<div class=\"ptreSubTitle\">0.23.0 (2026-12-04)</div>- [Added] Menu: Previous button, to go back to the previous view<br>- [Changed] Sync: rework sync mechanism<br>- [Changed] PTRE Targets: Hot targets (recently spied by the Team) are listed with PTRE targets<div><hr></div><div class=\"ptreSubTitle\">0.22.1 (2026-12-03)</div>- [Added] Orion missions: transporters needed on delivery missions (Small and Large Cargo)<br>- [Added] Combat simulator (anomaly waves): EasyPTRE Orion Helper box, to keep only one ship type of your loaded fleet with a chosen amount<br>- [Changed] Orion: tab detection refactored, every tab is handled without page reload<br>- [Fixed] Orion scanner: MSU/Li badge tooltips were not always displayed<div class=\"ptreSubTitle\">0.22.0 (2026-12-01)</div>- [Added] Orion scanner: MSU per Lithium badge on each mission, colored according to a target set in the settings (default: 20, 0 = disabled)<br>- [Added] Configuration export / import<br>- [Added] Logs export<br>- [Changed] Configuration of each universe is now stored in a single key (<code>ptre-&lt;country&gt;-&lt;universe&gt;-Config</code>). It is migrated automatically the first time each universe is played with this version<br>- [Fixed] Orion: PTRE button was also displayed on our own coords on missions tab, it is now only displayed on the anomaly coords<div><hr></div><div class=\"ptreSubTitle\">0.21.1 (2026-11-25)</div>- [Changed] Galaxy toolbar: more compact, stats on their own line, pop-up legend displayed on hover or click<br>- [Fixed] OGInfinity was sometimes detected too late on the galaxy page: activities and galaxy events were sent by both EasyPTRE and OGI<div class=\"ptreSubTitle\">0.21.0 (2026-11-22)</div>- [Changed] Redesigned EasyPTRE panel: cleaner layout, adapts to small screens, can be moved (drag the title, double-click to reset), closes with Escape<br>- [Changed] New notifications: colored by type (success, warning, error), can be closed, stay displayed while hovered<br>- [Changed] Galaxy toolbar, galaxy pop-up and Orion pop-up redesigned with the same look<div><hr></div><div class=\"ptreSubTitle\">0.20.0 (2026-11-22)</div>- [Added] Inactive universes are automatically cleaned: galaxy data after 7 days of inactivity, every key (except Team Key) after 1 year<br>- [Added] TM Keys menu: option to also delete the Team Key when purging a universe<br>- [Added] Changelog is now available on <a href=\"https://github.com/ogame-paye-ton-re/easyptre/blob/master/CHANGELOG.md\" target=\"_blank\">GitHub</a><br>- [Changed] All calls to PTRE now use a single HTTP client: an error message is displayed instead of an endless &quot;Loading...&quot; when PTRE cannot be reached<br>- [Changed] Galaxy storage is written after 2 seconds of inactivity instead of after each system<br>- [Changed] Live check is paused while the OGame tab is hidden<br>- [Changed] Notifications: each message is removed independently<br>- [Removed] jQuery library<br>- [Removed] OGame V12 compatibility code<div><hr></div><div class=\"ptreSubTitle\">0.19.1 (2026-11-06)</div>- [Fixed] Orion: PTRE button moved to the lithium cost cell on scanner page<div class=\"ptreSubTitle\">0.19.0 (2026-11-06)</div>- [Added] Orion: PTRE button on scanner and missions anomalies, showing players of the system and the military top X within Y systems (settings)<div><hr></div><div class=\"ptreSubTitle\">0.18.1 (2026-11-05)</div>- [Fixed] Lifeform researches not saved anymore from fleet page (OGame changed the fleet API tooltip format)<div class=\"ptreSubTitle\">0.18.0 (2026-08-06)</div>- [Added] Integrate Fight Events module from <a href=\"https://www.expedetector.eu\" target=\"_blank\">Expedetector.eu</a><div><hr></div><div class=\"ptreSubTitle\">0.17.1 (2026-08-06)</div>- [Fixed] Missing menu reload for GEE and F&amp;P<div class=\"ptreSubTitle\">0.17.0 (2026-08-02)</div>- [Added] Full rework of the Galaxy Events Explorer (GEE)<br>- [Changed] Integrate Friends &amp; Phalanx to main menu<br>- [Changed] Rework menu icons<div><hr></div><div class=\"ptreSubTitle\">0.16.0 (2026-07-28)</div>- [Changed] Phalanx list sorted by coordinates<br>- [Fixed] OGame V13 compatibility (should still work on V12)<br>- [Fixed] Lifeform researches are now auto-injected into the simulator when you open a PTRE spy report link (from Discord / Website)<div><hr></div><div class=\"ptreSubTitle\">0.15.1 (2026-04-05)</div>- [Changed] Add pop-up button legend<br>- [Fixed] Disable galaxy pop-up button when no Team Key<div class=\"ptreSubTitle\">0.15.0 (2026-03-29)</div>- [Added] Ingame notes menu<br>- [Added] Improve Phalanx update (all at once)<br>- [Added] Move galaxy pop-up feature from Beta to release<br>- [Added] Setting to disable galaxy pop-up<br>- [Added] Tampermonkey Keys management menu<br>- [Changed] Refacto menus and design<br>- [Fixed] Galaxy pop-up conflict with OGLight<div><hr></div><div class=\"ptreSubTitle\">0.14.3 (2026-03-25)</div>- [Fixed] Add openuserjs.org to connect list<div class=\"ptreSubTitle\">0.14.2 (2026-03-22)</div>- [Added] In-memory cache during galaxy browsing<br>- [Added] Little alert when Team Key is missing or EasyPTRE is not up-to-date<br>- [Fixed] Timestamp management<br>- [Fixed] Several code cleaning and optimizations<div class=\"ptreSubTitle\">0.14.0 (2026-01-13)</div>- [Changed] Global code refacto and polish<div><hr></div><div class=\"ptreSubTitle\">0.13.3 (2026-01-13)</div>- [Fixed] Several bugfix and polish<div class=\"ptreSubTitle\">0.13.0 (2026-01-07)</div>- [Added] Sync galaxy events and recent targets from PTRE<br>- [Added] Highlight galaxy events and targets in galaxy view (beta)<br>- [Added] Improve galaxy pop-up (beta)<br>- [Added] Send debris fields alongside activities<br>- [Changed] Improve galaxy info storage<div><hr></div><div class=\"ptreSubTitle\">0.12.2 (2026-01-03)</div>- [Added] Ingame shared notes, linked to targets (beta)<div class=\"ptreSubTitle\">0.12.0 (2026-01-02)</div>- [Added] Improve galaxy view with recent targets highlighting and ranks (beta)<br>- [Added] Do Not Probe feature (beta)<br>- [Added] Setting: Toggle events on Overview page<br>- [Added] Setting: Miner mode (if you want to help your Team without every UX improvements)<br>- [Added] Setting: Beta mode (to get Tech Preview features in advance)<br>- [Added] Logs system (for debug)<br>- [Changed] Refacto targets display<br>- [Changed] A lot of background improvements<div><hr></div><div class=\"ptreSubTitle\">0.11.4 (2025-10-21)</div>- [Fixed] Phalanx purge and update<div class=\"ptreSubTitle\">0.11.3 (2025-10-20)</div>- [Added] Manual update procedure<br>- [Changed] Improve update visibility<div class=\"ptreSubTitle\">0.11.2 (2024-11-10)</div>- [Fixed] Galaxy pushs<div class=\"ptreSubTitle\">0.11.1 (2024-10-23)</div>- [Added] Buddies in Friends &amp; Phalanx feature<br>- [Added] Filters in Friends &amp; Phalanx feature<div class=\"ptreSubTitle\">0.11.0 (2024-10-21)</div>- [Added] Friends &amp; Phalanx feature<div><hr></div><div class=\"ptreSubTitle\">0.10.4 (2024-10-19)</div>- [Added] Changelog feature<br>- [Fixed] Some minor CSS issues<div class=\"ptreSubTitle\">0.10.3 (2024-10-18)</div>- [Added] Manage moon ID and relocation related to phalanx sharing<br>- [Changed] Rework global design<div class=\"ptreSubTitle\">0.10.2 (2024-10-17)</div>- [Fixed] Counter-spy timestamp after V12 update<div class=\"ptreSubTitle\">0.10.1 (2024-09-16)</div>- [Added] Allow removing Team Key from settings<div class=\"ptreSubTitle\">0.10.0 (2024-09-09)</div>- [Added] Galaxy events tracking and sharing (same feature as OGL/OGI but for AGR)<br>- [Added] Share Phalanx level with PTRE Team (AGR/OGL/OGI)<br>- [Added] PTRE Toolbar in galaxy view (AGR/OGL/OGI)<br>- [Added] New button to fetch events from Galaxy Event Explorer (AGR/OGL/OGI)<br>- [Added] New button to fetch closest friend Phalanx (AGR/OGL/OGI)<br>- [Added] Save lifeform researches to PTRE in order to send them from website to simulator (AGR/OGL/OGI)<br>- [Changed] Rework buttons and UI<div><hr></div><div class=\"ptreSubTitle\">0.8.0 (2024-06-28)</div>- [Added] Send counter spy messages as activities<br>- [Fixed] AGR spy table customization (following message page rework)<br>- [Fixed] Send spy report button in message page (following message page rework)<div><hr></div><div class=\"ptreSubTitle\">0.7.6 (2024-01-09)</div>- [Added] Import AGR custom lists to PTRE tracking list (in addition of basic lists)<br>- [Changed] Improve notification system (keep 5 sec history)<div class=\"ptreSubTitle\">0.7.5 (2023-12-25)</div>- [Added] Display target top fleet directly into EasyPTRE panel<br>- [Added] Help menu<div class=\"ptreSubTitle\">0.7.4 (2023-11-30)</div>- [Added] Sync AGR/PTRE targets list with teammates via PTRE (non-mandatory)<br>- [Added] Private targets list management system (in order to not share)<br>- [Added] Debug mode option<br>- [Added] Script will check, once a day, for updates and display a label<br>- [Fixed] Pushing activities when refreshing same system<br>- [Fixed] Remove AGR &quot;Traders&quot; from targets lists (&quot;Friends&quot; were already removed)<br>- [Fixed] Galaxy page detection (depending on from where player clicks)<br>- [Fixed] Add scrollbar to targets list<br>- [Fixed] Move EasyPTRE panel to right side in order to not overlap with AGR";
 
 // ****************************************
 // INIT
@@ -57,6 +57,7 @@ const ptreVersionCheckTimeout = 6*60*60;
 const ptreTechnosCheckTimeout = 3*60;
 const ptreDataSharingDelay = 200;
 const ptreImprovePageDelay = 200;
+const ptreOnboardingDelay = 1500; // Onboarding is displayed after other tools (OGL / OGI) are loaded, to detect them
 const ptreTargetListMaxSize = 300;
 const ptreLogsRetentionDuration = 15*24*60*60;
 const ptreLogsMaxEntries = 1000; // All universes
@@ -192,7 +193,8 @@ const ptreOrionCacheMaxEntries = 50;
 // A field missing from the stored object has its default value
 // Schema: name (field in the JSON), label (displayed to the user), type ('bool' | 'number' | 'string'),
 //   default, min / max (numbers are clamped), ts ('ig' | 'unix': timestamp type, display only),
-//   legacy (key suffix used before Config v2, only used by the migration, omitted for fields added after Config v2)
+//   legacy (key suffix used before Config v2, only used by the migration, omitted for fields added after Config v2),
+//   preference (player preference: copied from another universe by the onboarding)
 // ----------------------------------------
 const ptreConfigKeySuffix = "Config";
 const ptreConfigVersionKeySuffix = "ConfigVersion";
@@ -205,22 +207,23 @@ const ptreConfigSchema = [
     {name: 'teamName',                      label: 'Team Name',                           type: 'string', default: '',    legacy: 'TeamName'},
     {name: 'playerId',                      label: 'Player ID',                           type: 'number', default: -1,    legacy: 'PlayerID'},
     // Settings (EasyPTRE Settings menu)
-    {name: 'improveAGRSpyTable',            label: 'Improve AGR Spy Table',               type: 'bool',   default: true,  legacy: 'ImproveAGRSpyTable'},
-    {name: 'addBuddiesToFriendsAndPhalanx', label: 'Add Buddies to Friends & Phalanx feature', type: 'bool', default: true, legacy: 'AddBuddiesToFriendsAndPhalanx'},
-    {name: 'enableGalaxyPopup',             label: 'Enable Galaxy Pop-up',                type: 'bool',   default: true,  legacy: 'EnableGalaxyPopup'},
-    {name: 'toggleEventsOverview',          label: 'Toggle Events on Overview Page',      type: 'bool',   default: false, legacy: 'ToogleEventsOverview'},
-    {name: 'enableSimulatorHelper',         label: 'Enable Simulator Helper',             type: 'bool',   default: true},
-    {name: 'orionMilitaryTop',              label: 'Orion anomalies - Military top',      type: 'number', default: 30, min: 1, max: 200, legacy: 'OrionMilitaryTop'},
-    {name: 'orionSystemRange',              label: 'Orion anomalies - Systems range',     type: 'number', default: 10, min: 0, max: 50,  legacy: 'OrionSystemRange'},
-    {name: 'enableOrionHelper',             label: 'Enable Orion Helper',                 type: 'bool',   default: true},
-    {name: 'orionMsuTarget',                label: 'Orion Helper - MSU/Li target',        type: 'number', default: 20, min: 1, max: 1000},
-    {name: 'orionSortMsuLi',                label: 'Orion scanner - Sort by MSU/Li',      type: 'bool',   default: false},
-    {name: 'orionSortMsu',                  label: 'Orion scanner - Sort by MSU',         type: 'bool',   default: false},
-    {name: 'orionDeliveryFirst',            label: 'Orion scanner - Delivery missions first', type: 'bool', default: false},
-    {name: 'enableBetaMode',                label: 'Enable Beta Mode',                    type: 'bool',   default: false, legacy: 'EnableBetaMode'},
+    {name: 'improveAGRSpyTable',            label: 'Improve AGR Spy Table',               type: 'bool',   default: true,  legacy: 'ImproveAGRSpyTable', preference: true},
+    {name: 'addBuddiesToFriendsAndPhalanx', label: 'Add Buddies to Friends & Phalanx feature', type: 'bool', default: true, legacy: 'AddBuddiesToFriendsAndPhalanx', preference: true},
+    {name: 'enableGalaxyPopup',             label: 'Enable Galaxy Pop-up',                type: 'bool',   default: true,  legacy: 'EnableGalaxyPopup', preference: true},
+    {name: 'toggleEventsOverview',          label: 'Toggle Events on Overview Page',      type: 'bool',   default: false, legacy: 'ToogleEventsOverview', preference: true},
+    {name: 'enableSimulatorHelper',         label: 'Enable Simulator Helper',             type: 'bool',   default: true, preference: true},
+    {name: 'orionMilitaryTop',              label: 'Orion anomalies - Military top',      type: 'number', default: 30, min: 1, max: 200, legacy: 'OrionMilitaryTop', preference: true},
+    {name: 'orionSystemRange',              label: 'Orion anomalies - Systems range',     type: 'number', default: 10, min: 0, max: 50,  legacy: 'OrionSystemRange', preference: true},
+    {name: 'enableOrionHelper',             label: 'Enable Orion Helper',                 type: 'bool',   default: true, preference: true},
+    {name: 'orionMsuTarget',                label: 'Orion Helper - MSU/Li target',        type: 'number', default: 20, min: 1, max: 1000, preference: true},
+    {name: 'orionSortMsuLi',                label: 'Orion scanner - Sort by MSU/Li',      type: 'bool',   default: false, preference: true},
+    {name: 'orionSortMsu',                  label: 'Orion scanner - Sort by MSU',         type: 'bool',   default: false, preference: true},
+    {name: 'orionDeliveryFirst',            label: 'Orion scanner - Delivery missions first', type: 'bool', default: false, preference: true},
+    {name: 'enableBetaMode',                label: 'Enable Beta Mode',                    type: 'bool',   default: false, legacy: 'EnableBetaMode', preference: true},
     {name: 'enableConsoleDebug',            label: 'Enable Debug Mode',                   type: 'bool',   default: false, legacy: 'EnableConsoleDebug'},
-    {name: 'enableMinerMode',               label: 'Enable Miner Mode',                   type: 'bool',   default: false, legacy: 'EnableMinerMode'},
+    {name: 'enableMinerMode',               label: 'Enable Miner Mode',                   type: 'bool',   default: false, legacy: 'EnableMinerMode', preference: true},
     // Internal state
+    {name: 'onboardingPending',             label: 'Onboarding to display',               type: 'bool',   default: false}, // Set on a new universe (see migrateConfigToV2)
     {name: 'maxCounterSpyTsSeen',           label: 'Last counter-spy message pushed',     type: 'number', default: 0,     legacy: 'MaxCounterSpyTsSeen'},
     {name: 'lastGlobalSync',                label: 'Last Global Sync',                    type: 'number', default: 0, ts: 'ig',   legacy: 'LastGlobalSync'},
     {name: 'lastGlobalSyncAttempt',         label: 'Last Global Sync attempt',            type: 'number', default: 0, ts: 'ig'},
@@ -300,6 +303,11 @@ if (modeEasyPTRE == "ingame") {
     // Run on EVERY pages (Empire page is in standalone mode)
     consoleDebug("[INIT] Any page detected");
     setTimeout(improvePageAny, ptreImprovePageDelay);
+
+    // First launch on this universe: onboarding (until it is saved or skipped)
+    if (getConfig('onboardingPending')) {
+        setTimeout(displayOnboarding, ptreOnboardingDelay);
+    }
 
     // Global Sync (no need to run it if only browsing pages)
     const globalSyncDue = isGlobalSyncDue(ptreGlobalPTRESyncTimeout);
@@ -2528,6 +2536,8 @@ function displaySettings() {
             description: 'If you do not want every UX improvements, but you still want to help your Team.<br>This will disable some active features (Galaxy Toolbar, Galaxy pop-up).'
                 + (MinerModeOn ? '<br>' + small('Recommended: OFF.', 'ptreWarning') : ''),
             value: checkbox('enableMinerMode')},
+        {label: 'Setup wizard:', description: 'Run the first launch setup again (Team Key, play style, main features).',
+            value: ptreButton('ptreRunOnboarding', 'START')},
     ];
 
     var divPTRE = ptreSection('Team', ptreInfoTable(teamRows), small('Settings are saved automatically (some of them apply on next page load)'));
@@ -2552,6 +2562,9 @@ function displaySettings() {
         input.addEventListener('change', function() {
             saveSettingFromInput(input);
         });
+    });
+    document.getElementById('ptreRunOnboarding').addEventListener('click', function() {
+        displayOnboarding();
     });
 }
 
@@ -2754,25 +2767,30 @@ function saveTeamKeyFromInput(input) {
     const newTK = input.value;
     const description = document.getElementById('ptreTKDescription');
     if (newTK == '' || isValidTeamKey(newTK)) {
-        // Team name belongs to the previous Team Key: back to default until the next sync
-        const changed = (newTK != getConfig('teamKey'));
-        if (changed) {
-            setConfig('teamName', getConfigField('teamName').default);
-        }
-        setConfig('teamKey', newTK);
+        saveTeamKey(newTK);
         if (description) {
             description.innerHTML = getTeamKeyDescription(newTK);
         }
         flashMenuSaveIcon();
         showSavedMark(input);
-        // New Team Key: get the Team name and Team data now (result displayed in a toast)
-        if (changed && newTK != '') {
-            syncWithPTRE({pull: ptreSyncPullTeamData, mode: 'manual'});
-        }
     } else {
         if (description) {
             description.innerHTML = '<span class="ptreError">Wrong Team Key Format: not saved</span><br><span class="ptreSmall ptreError">Looks like: TM-????-????-????-????</span>';
         }
+    }
+}
+
+// Saves a Team Key (empty or valid, checked by the caller)
+function saveTeamKey(newTK) {
+    // Team name belongs to the previous Team Key: back to default until the next sync
+    const changed = (newTK != getConfig('teamKey'));
+    if (changed) {
+        setConfig('teamName', getConfigField('teamName').default);
+    }
+    setConfig('teamKey', newTK);
+    // New Team Key: get the Team name and Team data now (result displayed in a toast)
+    if (changed && newTK != '') {
+        syncWithPTRE({pull: ptreSyncPullTeamData, mode: 'manual'});
     }
 }
 
@@ -2801,10 +2819,196 @@ function flashMenuSaveIcon() {
     }
 }
 
+// ----------------------------------------
+// Onboarding (setup wizard)
+// Displayed on the first launch on a universe (onboardingPending, set by migrateConfigToV2), can be run again from Settings
+// Nothing is saved before the SAVE button. Skipping or closing it keeps the current settings
+// ----------------------------------------
+
+function displayOnboarding() {
+    ptreCurrentView = displayOnboarding;
+    setupMainBox('Welcome to EasyPTRE', null);
+
+    const pending = getConfig('onboardingPending');
+    const storedTK = getConfig('teamKey');
+    const otherUniverses = getOtherUniversesPreferences();
+    const small = (text, className = '') => '<span class="ptreSmall' + (className ? ' ' + className : '') + '">' + text + '</span>';
+    const checkbox = name => '<input id="ptreOnboarding-' + name + '" type="checkbox"' + (getConfig(name) ? ' checked' : '') + ' />';
+    const playStyle = (value, label, checked) => '<label><input type="radio" name="ptreOnboardingPlayStyle" value="' + value + '"' + (checked ? ' checked' : '') + ' /> ' + label + '</label>';
+
+    // Already used EasyPTRE
+    const previousRows = [];
+    const otherUniKeys = Object.keys(otherUniverses);
+    if (otherUniKeys.length > 0) {
+        previousRows.push({label: 'Copy settings from:', description: 'Settings of another universe (Team Key is not copied).<span id="ptreOnboardingCopyMessage"></span>',
+            value: '<select id="ptreOnboardingCopyFrom">' + otherUniKeys.map(uniKey => '<option value="' + uniKey + '">' + uniKey + '</option>').join('') + '</select>'
+                + ptreButton('ptreOnboardingCopy', 'COPY')});
+    }
+    previousRows.push({label: 'Restore a backup:', description: 'Import a configuration file exported from EasyPTRE.',
+        value: ptreButton('ptreOnboardingImport', 'IMPORT')});
+
+    const teamRows = [
+        {label: getConfigField('teamKey').label + ':',
+            description: 'Ask your teammates for it, or <a href="https://ptre.chez.gg?page=team" target="_blank">create your Team on PTRE</a>. You can add it later.<span id="ptreOnboardingTKStatus"></span>',
+            value: '<input id="ptreOnboardingTK" type="text" style="width:170px;" placeholder="TM-XXXX-XXXX-XXXX-XXXX">'},
+    ];
+
+    const featureRows = [
+        {label: 'Play style:', description: 'Miner: you do not want every UX improvement, but you still want to help your Team (no Galaxy Pop-up, no Galaxy Toolbar).',
+            value: playStyle('raider', 'Raider', !getConfig('enableMinerMode')) + '<br>' + playStyle('miner', 'Miner', getConfig('enableMinerMode'))},
+        {label: getConfigField('enableGalaxyPopup').label + ':', id: 'ptreOnboardingGalaxyPopupCell',
+            description: 'Add a PTRE icon close to players in galaxy view.<span id="ptreOnboardingGalaxyPopupHint"><br>' + small('Not available in Miner mode.', 'ptreWarning') + '</span>',
+            value: checkbox('enableGalaxyPopup')},
+        {label: getConfigField('enableBetaMode').label + ':', description: 'Get new features before their release: they are still being tested and may be unstable.',
+            value: checkbox('enableBetaMode')},
+        {label: getConfigField('enableOrionHelper').label + ':',
+            description: 'Gains optimization: MSU per Lithium badge on scanner results, transporters needed on delivery missions.<br>'
+                + small('Disable it if another tool already provides Orion optimizations.', 'ptreWarning'),
+            value: checkbox('enableOrionHelper')},
+        {label: getConfigField('enableSimulatorHelper').label + ':', description: 'Combat simulator: keep only one ship type of your loaded fleet, with a chosen amount (e.g. for Orion anomaly waves).',
+            value: checkbox('enableSimulatorHelper')},
+    ];
+
+    var content = '<div id="ptreOnboardingForm">';
+    content += ptreSection('Welcome', 'Configure EasyPTRE in a few seconds. Every setting can be changed later in Settings.<br><br>' + getOnboardingToolsMessage());
+    content += ptreSection('Already used EasyPTRE?', ptreInfoTable(previousRows));
+    content += ptreSection('Team', ptreInfoTable(teamRows));
+    content += ptreSection('Features', ptreInfoTable(featureRows));
+    content += '<div id="ptreOnboardingMessage"></div>';
+    content += '<div class="ptreSectionActions">' + ptreButton('ptreOnboardingSave', 'SAVE &amp; START') + ptreButton('ptreOnboardingSkip', pending ? 'SKIP' : 'CANCEL') + '</div>';
+    content += '</div>';
+    document.getElementById('ptreMainContent').innerHTML = content;
+
+    // Team Key: value set as text (not as HTML), hidden if already stored (displayed in clear on click)
+    const tkInput = document.getElementById('ptreOnboardingTK');
+    tkInput.value = storedTK;
+    if (storedTK != '') {
+        tkInput.type = 'password';
+        tkInput.addEventListener('click', function() {
+            tkInput.type = 'text';
+        });
+    }
+    const updateTKStatus = function() {
+        const tk = tkInput.value.trim();
+        var status = '';
+        if (tk != '') {
+            status = '<br>' + (isValidTeamKey(tk) ? small('\u2713 Valid format', 'ptreSuccess') : small('Invalid format. Looks like: TM-????-????-????-????', 'ptreError'));
+        }
+        updateHtmlById('ptreOnboardingTKStatus', status);
+    };
+    tkInput.addEventListener('input', updateTKStatus);
+    updateTKStatus();
+
+    // Miner: Galaxy Pop-up is disabled (the Raider choice is restored when switching back)
+    const popupInput = document.getElementById('ptreOnboarding-enableGalaxyPopup');
+    const popupRow = document.getElementById('ptreOnboardingGalaxyPopupCell').closest('tr');
+    const isMiner = () => document.querySelector('input[name="ptreOnboardingPlayStyle"]:checked').value === 'miner';
+    let popupChoice = getConfig('enableMinerMode') ? getConfigField('enableGalaxyPopup').default : popupInput.checked;
+    const updateGalaxyPopup = function() {
+        const miner = isMiner();
+        popupInput.disabled = miner;
+        popupInput.checked = miner ? false : popupChoice;
+        popupRow.style.opacity = miner ? '0.5' : '';
+        document.getElementById('ptreOnboardingGalaxyPopupHint').style.display = miner ? '' : 'none';
+    };
+    popupInput.addEventListener('change', function() {
+        popupChoice = popupInput.checked;
+    });
+    document.querySelectorAll('input[name="ptreOnboardingPlayStyle"]').forEach(function(radio) {
+        radio.addEventListener('change', updateGalaxyPopup);
+    });
+    updateGalaxyPopup();
+
+    // Copy: the form displays the copied values, other copied preferences are saved with the form
+    const formCheckboxes = ['enableBetaMode', 'enableOrionHelper', 'enableSimulatorHelper'];
+    let copiedPrefs = {};
+    let copiedFrom = '';
+    if (otherUniKeys.length > 0) {
+        document.getElementById('ptreOnboardingCopy').addEventListener('click', function() {
+            copiedFrom = document.getElementById('ptreOnboardingCopyFrom').value;
+            copiedPrefs = otherUniverses[copiedFrom];
+            document.querySelector('input[name="ptreOnboardingPlayStyle"][value="' + (copiedPrefs.enableMinerMode ? 'miner' : 'raider') + '"]').checked = true;
+            popupChoice = copiedPrefs.enableMinerMode ? getConfigField('enableGalaxyPopup').default : copiedPrefs.enableGalaxyPopup;
+            formCheckboxes.forEach(function(name) {
+                document.getElementById('ptreOnboarding-' + name).checked = copiedPrefs[name];
+            });
+            updateGalaxyPopup();
+            updateHtmlById('ptreOnboardingCopyMessage', '<br>' + small('Settings of ' + copiedFrom + ' copied: check them below, then save.', 'ptreSuccess'));
+        });
+    }
+    document.getElementById('ptreOnboardingImport').addEventListener('click', function() {
+        displayTamperMonkeyKeys();
+    });
+
+    document.getElementById('ptreOnboardingSave').addEventListener('click', function() {
+        const newTK = tkInput.value.trim();
+        if (newTK != '' && !isValidTeamKey(newTK)) {
+            updateHtmlById('ptreOnboardingMessage', ptreMessageBlock('error', 'Wrong Team Key format: fix it or leave it empty.'));
+            return;
+        }
+        const miner = isMiner();
+        const settings = Object.assign({}, copiedPrefs, {
+            enableMinerMode: miner,
+            enableGalaxyPopup: !miner && popupInput.checked,
+            onboardingPending: false,
+        });
+        formCheckboxes.forEach(function(name) {
+            settings[name] = document.getElementById('ptreOnboarding-' + name).checked;
+        });
+        setConfigs(settings);
+        saveTeamKey(newTK);
+        addToLogs('[ONBOARDING] Saved (' + (miner ? 'Miner' : 'Raider') + ' | Team Key: ' + (newTK != '' ? 'yes' : 'no')
+            + ' | Galaxy Pop-up: ' + settings.enableGalaxyPopup + ' | Beta: ' + settings.enableBetaMode
+            + ' | Orion Helper: ' + settings.enableOrionHelper + ' | Simulator Helper: ' + settings.enableSimulatorHelper
+            + (copiedFrom ? ' | Copied from ' + copiedFrom : '') + ')');
+        flashMenuSaveIcon();
+        displayOnboardingDone(newTK != '');
+    });
+    document.getElementById('ptreOnboardingSkip').addEventListener('click', function() {
+        if (getConfig('onboardingPending')) {
+            closePTREMenu();
+        } else {
+            displaySettings();
+        }
+    });
+}
+
+function displayOnboardingDone(hasTeamKey) {
+    var content = ptreMessageBlock('success', 'EasyPTRE is configured. Some settings apply on next page load.');
+    if (!hasTeamKey) {
+        content += ptreMessageBlock('warning', 'No Team Key: add it in Settings to share data with your Team.');
+    }
+    content += '<div class="ptreSectionActions">' + ptreButton('ptreOnboardingReload', 'RELOAD PAGE') + ptreButton('ptreOnboardingSettings', 'OPEN SETTINGS') + '</div>';
+    document.getElementById('ptreMainContent').innerHTML = content;
+    document.getElementById('ptreOnboardingReload').addEventListener('click', function() {
+        location.reload();
+    });
+    document.getElementById('ptreOnboardingSettings').addEventListener('click', function() {
+        displaySettings();
+    });
+}
+
+// Detected tools ("You are using ...")
+function getOnboardingToolsMessage() {
+    const toolNames = {AGR: 'AGR', OGL: 'OGLight', OGI: 'OGInfinity'};
+    const tools = getDetectedTools();
+    if (tools.length === 0) {
+        return ptreMessageBlock('info', 'You are using <span class="ptreBold">EasyPTRE</span> alone (no AGR / OGLight / OGInfinity detected): every EasyPTRE feature is enabled.');
+    }
+    var html = 'You are using <span class="ptreBold">' + tools.map(tool => toolNames[tool]).join(' + ') + '</span>.';
+    if (isOGLorOGIEnabled()) {
+        html += '<br>Some EasyPTRE features are disabled to leave priority to OGLight / OGInfinity: add your PTRE Team Key into OGLight / OGInfinity too.';
+    } else {
+        html += '<br>EasyPTRE works as a side-car of AGR: your AGR target list can be synced to PTRE.';
+    }
+    return ptreMessageBlock('info', html);
+}
+
 function displayHelp() {
     ptreCurrentView = displayHelp;
     setupMainBox('Help', 'Help');
     var content = '<div class="ptreCategoryTitle">Purpose</div>EasyPTRE works as a side-car of AGR in order to enable PTRE basic features. Once configured, you will be able to: <br>- Push and share spy reports<br>- Push counter spy messages as acivities<br>- Track targets galaxy activities and check results on PTRE website<br>- Track galaxy events (new moons, etc)<br>- Display player top fleet from PTRE<br>- Sync targets list with your Team';
+    content+= '<div class="ptreCategoryTitle">Setup wizard</div>The first time EasyPTRE runs on a universe, a setup wizard helps you configure it (Team Key, play style, main features). You can run it again from Settings.';
     content+= '<div class="ptreCategoryTitle">Team Key setting</div>To use it, you need to create a Team on <a href="https://ptre.chez.gg?page=team" target="_blank">PTRE website</a> and add Team Key to EasyPTRE settings.<br>PTRE Team Key should look like: TM-XXXX-XXXX-XXXX-XXXX. Create your Team or ask your teammates for it.';
     content+= '<div class="ptreCategoryTitle">Spy report push</div>You can push spy reports from the messages page or when opening a spy report. Spy report will be shared to your Team and over Discord (if <a href="https://ptre.chez.gg/?page=discord_integration" target="_blank">configuration</a> is done).';
     content+= '<div class="ptreCategoryTitle">Galaxy tracking</div>EasyPTRE will track galaxy modifications (new moon, destroyed planet, etc) when you browse it and send data to your PTRE Team.<br>You can also enable notifications on Discord (type "!ptre !gala") or check all events on the <a href="https://ptre.chez.gg/?page=galaxy_event_explorer" target="_blank">Galaxy Event Explorer</a>.<br>This feature is disabled if you use OGL or OGI, as it is directly integrated to those tools.';
@@ -3427,6 +3631,11 @@ function displayUpdateVersionMessage(message) {
 }
 
 function closePTREMenu() {
+    // Closing the onboarding form skips it
+    if (document.getElementById('ptreOnboardingForm') && getConfig('onboardingPending')) {
+        setConfig('onboardingPending', false);
+        addToLogs('[ONBOARDING] Skipped');
+    }
     var menu = document.getElementById('ptreMainWrapper');
     if (menu) {
         menu.remove();
@@ -5214,6 +5423,33 @@ function getUniverseTeamKey(prefix, allKeys) {
     return getUniverseConfig(prefix, allKeys).teamKey || '';
 }
 
+// Preferences (stored or default value) of the other universes: {"<country>-<universe>": {field: value}}
+// Only universes migrated to the current Config version (old keys are not read) with at least one stored preference
+function getOtherUniversesPreferences() {
+    const result = {};
+    const preferenceFields = ptreConfigSchema.filter(field => field.preference);
+    GM_listValues().sort().forEach(function(key) {
+        const match = key.match(/^ptre-([a-z]+)-(\d+)-(.+)$/);
+        if (!match || match[3] !== ptreConfigVersionKeySuffix || (match[1] === country && match[2] === String(universe))) {
+            return;
+        }
+        const uniKey = match[1] + '-' + match[2];
+        const prefix = 'ptre-' + uniKey + '-';
+        if (Number(GM_getValue(key, 0)) < ptreConfigVersionCurrent) {
+            return;
+        }
+        const config = sanitizeConfig(readStoredConfig(prefix + ptreConfigKeySuffix));
+        if (!preferenceFields.some(field => Object.prototype.hasOwnProperty.call(config, field.name))) {
+            return;
+        }
+        result[uniKey] = {};
+        preferenceFields.forEach(function(field) {
+            result[uniKey][field.name] = Object.prototype.hasOwnProperty.call(config, field.name) ? config[field.name] : field.default;
+        });
+    });
+    return result;
+}
+
 // Migrates the current universe config (one key per value) to a single Config object
 // Runs once per universe (ConfigVersion), each universe is migrated when it is played
 function migrateConfigToV2() {
@@ -5227,6 +5463,11 @@ function migrateConfigToV2() {
     const legacyKeys = getLegacyConfigKeys(ptrePerUniKeysPrefix, allKeys);
     // Config may already exist (written by another tab): its values are kept
     const config = Object.assign(readLegacyConfig(ptrePerUniKeysPrefix, allKeys), sanitizeConfig(readStoredConfig()));
+    // Nothing to migrate: EasyPTRE never ran on this universe
+    if (Object.keys(config).length === 0) {
+        config.onboardingPending = true;
+        console.log('[EasyPTRE] [ONBOARDING] New universe: onboarding will be displayed');
+    }
     GM_setValue(ptreConfig, config);
     GM_setValue(ptreConfigVersion, ptreConfigVersionCurrent);
     legacyKeys.forEach(key => GM_deleteValue(key));
@@ -5265,7 +5506,10 @@ function buildConfigExport(uniKeys) {
     const allKeys = GM_listValues();
     const universes = {};
     uniKeys.forEach(function(uniKey) {
-        universes[uniKey] = {configVersion: ptreConfigVersionCurrent, config: getUniverseConfig('ptre-' + uniKey + '-', allKeys)};
+        const config = getUniverseConfig('ptre-' + uniKey + '-', allKeys);
+        // An imported config must not display the onboarding again
+        delete config.onboardingPending;
+        universes[uniKey] = {configVersion: ptreConfigVersionCurrent, config: config};
     });
     const exportData = {tool: ptreToolName, type: 'config', version: GM_info.script.version, exportDate: new Date().toISOString(), global: {}, universes: universes};
     const panelPosition = GM_getValue(ptreMainPanelPosition, null);

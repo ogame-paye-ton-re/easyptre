@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 This file is also displayed ingame (EasyPTRE menu > Changelog): it is converted at build time by `scripts/changelog-to-html.js`.
 
+## [Unreleased]
+
+### Added
+- Setup wizard, displayed the first time EasyPTRE runs on a universe: detected tools, Team Key, play style (Raider / Miner), Galaxy Pop-up, Beta Mode, Orion Helper and Simulator Helper
+- Setup wizard: copy your settings from another universe, or restore a configuration backup
+- Settings: button to run the setup wizard again
+
 ## [0.23.3] - 2026-12-11
 
 ### Added

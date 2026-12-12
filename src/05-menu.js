@@ -262,6 +262,8 @@ function displaySettings() {
             description: 'If you do not want every UX improvements, but you still want to help your Team.<br>This will disable some active features (Galaxy Toolbar, Galaxy pop-up).'
                 + (MinerModeOn ? '<br>' + small('Recommended: OFF.', 'ptreWarning') : ''),
             value: checkbox('enableMinerMode')},
+        {label: 'Setup wizard:', description: 'Run the first launch setup again (Team Key, play style, main features).',
+            value: ptreButton('ptreRunOnboarding', 'START')},
     ];
 
     var divPTRE = ptreSection('Team', ptreInfoTable(teamRows), small('Settings are saved automatically (some of them apply on next page load)'));
@@ -286,6 +288,9 @@ function displaySettings() {
         input.addEventListener('change', function() {
             saveSettingFromInput(input);
         });
+    });
+    document.getElementById('ptreRunOnboarding').addEventListener('click', function() {
+        displayOnboarding();
     });
 }
 
@@ -488,25 +493,30 @@ function saveTeamKeyFromInput(input) {
     const newTK = input.value;
     const description = document.getElementById('ptreTKDescription');
     if (newTK == '' || isValidTeamKey(newTK)) {
-        // Team name belongs to the previous Team Key: back to default until the next sync
-        const changed = (newTK != getConfig('teamKey'));
-        if (changed) {
-            setConfig('teamName', getConfigField('teamName').default);
-        }
-        setConfig('teamKey', newTK);
+        saveTeamKey(newTK);
         if (description) {
             description.innerHTML = getTeamKeyDescription(newTK);
         }
         flashMenuSaveIcon();
         showSavedMark(input);
-        // New Team Key: get the Team name and Team data now (result displayed in a toast)
-        if (changed && newTK != '') {
-            syncWithPTRE({pull: ptreSyncPullTeamData, mode: 'manual'});
-        }
     } else {
         if (description) {
             description.innerHTML = '<span class="ptreError">Wrong Team Key Format: not saved</span><br><span class="ptreSmall ptreError">Looks like: TM-????-????-????-????</span>';
         }
+    }
+}
+
+// Saves a Team Key (empty or valid, checked by the caller)
+function saveTeamKey(newTK) {
+    // Team name belongs to the previous Team Key: back to default until the next sync
+    const changed = (newTK != getConfig('teamKey'));
+    if (changed) {
+        setConfig('teamName', getConfigField('teamName').default);
+    }
+    setConfig('teamKey', newTK);
+    // New Team Key: get the Team name and Team data now (result displayed in a toast)
+    if (changed && newTK != '') {
+        syncWithPTRE({pull: ptreSyncPullTeamData, mode: 'manual'});
     }
 }
 
@@ -535,10 +545,196 @@ function flashMenuSaveIcon() {
     }
 }
 
+// ----------------------------------------
+// Onboarding (setup wizard)
+// Displayed on the first launch on a universe (onboardingPending, set by migrateConfigToV2), can be run again from Settings
+// Nothing is saved before the SAVE button. Skipping or closing it keeps the current settings
+// ----------------------------------------
+
+function displayOnboarding() {
+    ptreCurrentView = displayOnboarding;
+    setupMainBox('Welcome to EasyPTRE', null);
+
+    const pending = getConfig('onboardingPending');
+    const storedTK = getConfig('teamKey');
+    const otherUniverses = getOtherUniversesPreferences();
+    const small = (text, className = '') => '<span class="ptreSmall' + (className ? ' ' + className : '') + '">' + text + '</span>';
+    const checkbox = name => '<input id="ptreOnboarding-' + name + '" type="checkbox"' + (getConfig(name) ? ' checked' : '') + ' />';
+    const playStyle = (value, label, checked) => '<label><input type="radio" name="ptreOnboardingPlayStyle" value="' + value + '"' + (checked ? ' checked' : '') + ' /> ' + label + '</label>';
+
+    // Already used EasyPTRE
+    const previousRows = [];
+    const otherUniKeys = Object.keys(otherUniverses);
+    if (otherUniKeys.length > 0) {
+        previousRows.push({label: 'Copy settings from:', description: 'Settings of another universe (Team Key is not copied).<span id="ptreOnboardingCopyMessage"></span>',
+            value: '<select id="ptreOnboardingCopyFrom">' + otherUniKeys.map(uniKey => '<option value="' + uniKey + '">' + uniKey + '</option>').join('') + '</select>'
+                + ptreButton('ptreOnboardingCopy', 'COPY')});
+    }
+    previousRows.push({label: 'Restore a backup:', description: 'Import a configuration file exported from EasyPTRE.',
+        value: ptreButton('ptreOnboardingImport', 'IMPORT')});
+
+    const teamRows = [
+        {label: getConfigField('teamKey').label + ':',
+            description: 'Ask your teammates for it, or <a href="https://ptre.chez.gg?page=team" target="_blank">create your Team on PTRE</a>. You can add it later.<span id="ptreOnboardingTKStatus"></span>',
+            value: '<input id="ptreOnboardingTK" type="text" style="width:170px;" placeholder="TM-XXXX-XXXX-XXXX-XXXX">'},
+    ];
+
+    const featureRows = [
+        {label: 'Play style:', description: 'Miner: you do not want every UX improvement, but you still want to help your Team (no Galaxy Pop-up, no Galaxy Toolbar).',
+            value: playStyle('raider', 'Raider', !getConfig('enableMinerMode')) + '<br>' + playStyle('miner', 'Miner', getConfig('enableMinerMode'))},
+        {label: getConfigField('enableGalaxyPopup').label + ':', id: 'ptreOnboardingGalaxyPopupCell',
+            description: 'Add a PTRE icon close to players in galaxy view.<span id="ptreOnboardingGalaxyPopupHint"><br>' + small('Not available in Miner mode.', 'ptreWarning') + '</span>',
+            value: checkbox('enableGalaxyPopup')},
+        {label: getConfigField('enableBetaMode').label + ':', description: 'Get new features before their release: they are still being tested and may be unstable.',
+            value: checkbox('enableBetaMode')},
+        {label: getConfigField('enableOrionHelper').label + ':',
+            description: 'Gains optimization: MSU per Lithium badge on scanner results, transporters needed on delivery missions.<br>'
+                + small('Disable it if another tool already provides Orion optimizations.', 'ptreWarning'),
+            value: checkbox('enableOrionHelper')},
+        {label: getConfigField('enableSimulatorHelper').label + ':', description: 'Combat simulator: keep only one ship type of your loaded fleet, with a chosen amount (e.g. for Orion anomaly waves).',
+            value: checkbox('enableSimulatorHelper')},
+    ];
+
+    var content = '<div id="ptreOnboardingForm">';
+    content += ptreSection('Welcome', 'Configure EasyPTRE in a few seconds. Every setting can be changed later in Settings.<br><br>' + getOnboardingToolsMessage());
+    content += ptreSection('Already used EasyPTRE?', ptreInfoTable(previousRows));
+    content += ptreSection('Team', ptreInfoTable(teamRows));
+    content += ptreSection('Features', ptreInfoTable(featureRows));
+    content += '<div id="ptreOnboardingMessage"></div>';
+    content += '<div class="ptreSectionActions">' + ptreButton('ptreOnboardingSave', 'SAVE &amp; START') + ptreButton('ptreOnboardingSkip', pending ? 'SKIP' : 'CANCEL') + '</div>';
+    content += '</div>';
+    document.getElementById('ptreMainContent').innerHTML = content;
+
+    // Team Key: value set as text (not as HTML), hidden if already stored (displayed in clear on click)
+    const tkInput = document.getElementById('ptreOnboardingTK');
+    tkInput.value = storedTK;
+    if (storedTK != '') {
+        tkInput.type = 'password';
+        tkInput.addEventListener('click', function() {
+            tkInput.type = 'text';
+        });
+    }
+    const updateTKStatus = function() {
+        const tk = tkInput.value.trim();
+        var status = '';
+        if (tk != '') {
+            status = '<br>' + (isValidTeamKey(tk) ? small('\u2713 Valid format', 'ptreSuccess') : small('Invalid format. Looks like: TM-????-????-????-????', 'ptreError'));
+        }
+        updateHtmlById('ptreOnboardingTKStatus', status);
+    };
+    tkInput.addEventListener('input', updateTKStatus);
+    updateTKStatus();
+
+    // Miner: Galaxy Pop-up is disabled (the Raider choice is restored when switching back)
+    const popupInput = document.getElementById('ptreOnboarding-enableGalaxyPopup');
+    const popupRow = document.getElementById('ptreOnboardingGalaxyPopupCell').closest('tr');
+    const isMiner = () => document.querySelector('input[name="ptreOnboardingPlayStyle"]:checked').value === 'miner';
+    let popupChoice = getConfig('enableMinerMode') ? getConfigField('enableGalaxyPopup').default : popupInput.checked;
+    const updateGalaxyPopup = function() {
+        const miner = isMiner();
+        popupInput.disabled = miner;
+        popupInput.checked = miner ? false : popupChoice;
+        popupRow.style.opacity = miner ? '0.5' : '';
+        document.getElementById('ptreOnboardingGalaxyPopupHint').style.display = miner ? '' : 'none';
+    };
+    popupInput.addEventListener('change', function() {
+        popupChoice = popupInput.checked;
+    });
+    document.querySelectorAll('input[name="ptreOnboardingPlayStyle"]').forEach(function(radio) {
+        radio.addEventListener('change', updateGalaxyPopup);
+    });
+    updateGalaxyPopup();
+
+    // Copy: the form displays the copied values, other copied preferences are saved with the form
+    const formCheckboxes = ['enableBetaMode', 'enableOrionHelper', 'enableSimulatorHelper'];
+    let copiedPrefs = {};
+    let copiedFrom = '';
+    if (otherUniKeys.length > 0) {
+        document.getElementById('ptreOnboardingCopy').addEventListener('click', function() {
+            copiedFrom = document.getElementById('ptreOnboardingCopyFrom').value;
+            copiedPrefs = otherUniverses[copiedFrom];
+            document.querySelector('input[name="ptreOnboardingPlayStyle"][value="' + (copiedPrefs.enableMinerMode ? 'miner' : 'raider') + '"]').checked = true;
+            popupChoice = copiedPrefs.enableMinerMode ? getConfigField('enableGalaxyPopup').default : copiedPrefs.enableGalaxyPopup;
+            formCheckboxes.forEach(function(name) {
+                document.getElementById('ptreOnboarding-' + name).checked = copiedPrefs[name];
+            });
+            updateGalaxyPopup();
+            updateHtmlById('ptreOnboardingCopyMessage', '<br>' + small('Settings of ' + copiedFrom + ' copied: check them below, then save.', 'ptreSuccess'));
+        });
+    }
+    document.getElementById('ptreOnboardingImport').addEventListener('click', function() {
+        displayTamperMonkeyKeys();
+    });
+
+    document.getElementById('ptreOnboardingSave').addEventListener('click', function() {
+        const newTK = tkInput.value.trim();
+        if (newTK != '' && !isValidTeamKey(newTK)) {
+            updateHtmlById('ptreOnboardingMessage', ptreMessageBlock('error', 'Wrong Team Key format: fix it or leave it empty.'));
+            return;
+        }
+        const miner = isMiner();
+        const settings = Object.assign({}, copiedPrefs, {
+            enableMinerMode: miner,
+            enableGalaxyPopup: !miner && popupInput.checked,
+            onboardingPending: false,
+        });
+        formCheckboxes.forEach(function(name) {
+            settings[name] = document.getElementById('ptreOnboarding-' + name).checked;
+        });
+        setConfigs(settings);
+        saveTeamKey(newTK);
+        addToLogs('[ONBOARDING] Saved (' + (miner ? 'Miner' : 'Raider') + ' | Team Key: ' + (newTK != '' ? 'yes' : 'no')
+            + ' | Galaxy Pop-up: ' + settings.enableGalaxyPopup + ' | Beta: ' + settings.enableBetaMode
+            + ' | Orion Helper: ' + settings.enableOrionHelper + ' | Simulator Helper: ' + settings.enableSimulatorHelper
+            + (copiedFrom ? ' | Copied from ' + copiedFrom : '') + ')');
+        flashMenuSaveIcon();
+        displayOnboardingDone(newTK != '');
+    });
+    document.getElementById('ptreOnboardingSkip').addEventListener('click', function() {
+        if (getConfig('onboardingPending')) {
+            closePTREMenu();
+        } else {
+            displaySettings();
+        }
+    });
+}
+
+function displayOnboardingDone(hasTeamKey) {
+    var content = ptreMessageBlock('success', 'EasyPTRE is configured. Some settings apply on next page load.');
+    if (!hasTeamKey) {
+        content += ptreMessageBlock('warning', 'No Team Key: add it in Settings to share data with your Team.');
+    }
+    content += '<div class="ptreSectionActions">' + ptreButton('ptreOnboardingReload', 'RELOAD PAGE') + ptreButton('ptreOnboardingSettings', 'OPEN SETTINGS') + '</div>';
+    document.getElementById('ptreMainContent').innerHTML = content;
+    document.getElementById('ptreOnboardingReload').addEventListener('click', function() {
+        location.reload();
+    });
+    document.getElementById('ptreOnboardingSettings').addEventListener('click', function() {
+        displaySettings();
+    });
+}
+
+// Detected tools ("You are using ...")
+function getOnboardingToolsMessage() {
+    const toolNames = {AGR: 'AGR', OGL: 'OGLight', OGI: 'OGInfinity'};
+    const tools = getDetectedTools();
+    if (tools.length === 0) {
+        return ptreMessageBlock('info', 'You are using <span class="ptreBold">EasyPTRE</span> alone (no AGR / OGLight / OGInfinity detected): every EasyPTRE feature is enabled.');
+    }
+    var html = 'You are using <span class="ptreBold">' + tools.map(tool => toolNames[tool]).join(' + ') + '</span>.';
+    if (isOGLorOGIEnabled()) {
+        html += '<br>Some EasyPTRE features are disabled to leave priority to OGLight / OGInfinity: add your PTRE Team Key into OGLight / OGInfinity too.';
+    } else {
+        html += '<br>EasyPTRE works as a side-car of AGR: your AGR target list can be synced to PTRE.';
+    }
+    return ptreMessageBlock('info', html);
+}
+
 function displayHelp() {
     ptreCurrentView = displayHelp;
     setupMainBox('Help', 'Help');
     var content = '<div class="ptreCategoryTitle">Purpose</div>EasyPTRE works as a side-car of AGR in order to enable PTRE basic features. Once configured, you will be able to: <br>- Push and share spy reports<br>- Push counter spy messages as acivities<br>- Track targets galaxy activities and check results on PTRE website<br>- Track galaxy events (new moons, etc)<br>- Display player top fleet from PTRE<br>- Sync targets list with your Team';
+    content+= '<div class="ptreCategoryTitle">Setup wizard</div>The first time EasyPTRE runs on a universe, a setup wizard helps you configure it (Team Key, play style, main features). You can run it again from Settings.';
     content+= '<div class="ptreCategoryTitle">Team Key setting</div>To use it, you need to create a Team on <a href="https://ptre.chez.gg?page=team" target="_blank">PTRE website</a> and add Team Key to EasyPTRE settings.<br>PTRE Team Key should look like: TM-XXXX-XXXX-XXXX-XXXX. Create your Team or ask your teammates for it.';
     content+= '<div class="ptreCategoryTitle">Spy report push</div>You can push spy reports from the messages page or when opening a spy report. Spy report will be shared to your Team and over Discord (if <a href="https://ptre.chez.gg/?page=discord_integration" target="_blank">configuration</a> is done).';
     content+= '<div class="ptreCategoryTitle">Galaxy tracking</div>EasyPTRE will track galaxy modifications (new moon, destroyed planet, etc) when you browse it and send data to your PTRE Team.<br>You can also enable notifications on Discord (type "!ptre !gala") or check all events on the <a href="https://ptre.chez.gg/?page=galaxy_event_explorer" target="_blank">Galaxy Event Explorer</a>.<br>This feature is disabled if you use OGL or OGI, as it is directly integrated to those tools.';
@@ -1161,6 +1357,11 @@ function displayUpdateVersionMessage(message) {
 }
 
 function closePTREMenu() {
+    // Closing the onboarding form skips it
+    if (document.getElementById('ptreOnboardingForm') && getConfig('onboardingPending')) {
+        setConfig('onboardingPending', false);
+        addToLogs('[ONBOARDING] Skipped');
+    }
     var menu = document.getElementById('ptreMainWrapper');
     if (menu) {
         menu.remove();

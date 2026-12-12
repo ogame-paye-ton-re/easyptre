@@ -23,6 +23,7 @@ const ptreVersionCheckTimeout = 6*60*60;
 const ptreTechnosCheckTimeout = 3*60;
 const ptreDataSharingDelay = 200;
 const ptreImprovePageDelay = 200;
+const ptreOnboardingDelay = 1500; // Onboarding is displayed after other tools (OGL / OGI) are loaded, to detect them
 const ptreTargetListMaxSize = 300;
 const ptreLogsRetentionDuration = 15*24*60*60;
 const ptreLogsMaxEntries = 1000; // All universes
@@ -158,7 +159,8 @@ const ptreOrionCacheMaxEntries = 50;
 // A field missing from the stored object has its default value
 // Schema: name (field in the JSON), label (displayed to the user), type ('bool' | 'number' | 'string'),
 //   default, min / max (numbers are clamped), ts ('ig' | 'unix': timestamp type, display only),
-//   legacy (key suffix used before Config v2, only used by the migration, omitted for fields added after Config v2)
+//   legacy (key suffix used before Config v2, only used by the migration, omitted for fields added after Config v2),
+//   preference (player preference: copied from another universe by the onboarding)
 // ----------------------------------------
 const ptreConfigKeySuffix = "Config";
 const ptreConfigVersionKeySuffix = "ConfigVersion";
@@ -171,22 +173,23 @@ const ptreConfigSchema = [
     {name: 'teamName',                      label: 'Team Name',                           type: 'string', default: '',    legacy: 'TeamName'},
     {name: 'playerId',                      label: 'Player ID',                           type: 'number', default: -1,    legacy: 'PlayerID'},
     // Settings (EasyPTRE Settings menu)
-    {name: 'improveAGRSpyTable',            label: 'Improve AGR Spy Table',               type: 'bool',   default: true,  legacy: 'ImproveAGRSpyTable'},
-    {name: 'addBuddiesToFriendsAndPhalanx', label: 'Add Buddies to Friends & Phalanx feature', type: 'bool', default: true, legacy: 'AddBuddiesToFriendsAndPhalanx'},
-    {name: 'enableGalaxyPopup',             label: 'Enable Galaxy Pop-up',                type: 'bool',   default: true,  legacy: 'EnableGalaxyPopup'},
-    {name: 'toggleEventsOverview',          label: 'Toggle Events on Overview Page',      type: 'bool',   default: false, legacy: 'ToogleEventsOverview'},
-    {name: 'enableSimulatorHelper',         label: 'Enable Simulator Helper',             type: 'bool',   default: true},
-    {name: 'orionMilitaryTop',              label: 'Orion anomalies - Military top',      type: 'number', default: 30, min: 1, max: 200, legacy: 'OrionMilitaryTop'},
-    {name: 'orionSystemRange',              label: 'Orion anomalies - Systems range',     type: 'number', default: 10, min: 0, max: 50,  legacy: 'OrionSystemRange'},
-    {name: 'enableOrionHelper',             label: 'Enable Orion Helper',                 type: 'bool',   default: true},
-    {name: 'orionMsuTarget',                label: 'Orion Helper - MSU/Li target',        type: 'number', default: 20, min: 1, max: 1000},
-    {name: 'orionSortMsuLi',                label: 'Orion scanner - Sort by MSU/Li',      type: 'bool',   default: false},
-    {name: 'orionSortMsu',                  label: 'Orion scanner - Sort by MSU',         type: 'bool',   default: false},
-    {name: 'orionDeliveryFirst',            label: 'Orion scanner - Delivery missions first', type: 'bool', default: false},
-    {name: 'enableBetaMode',                label: 'Enable Beta Mode',                    type: 'bool',   default: false, legacy: 'EnableBetaMode'},
+    {name: 'improveAGRSpyTable',            label: 'Improve AGR Spy Table',               type: 'bool',   default: true,  legacy: 'ImproveAGRSpyTable', preference: true},
+    {name: 'addBuddiesToFriendsAndPhalanx', label: 'Add Buddies to Friends & Phalanx feature', type: 'bool', default: true, legacy: 'AddBuddiesToFriendsAndPhalanx', preference: true},
+    {name: 'enableGalaxyPopup',             label: 'Enable Galaxy Pop-up',                type: 'bool',   default: true,  legacy: 'EnableGalaxyPopup', preference: true},
+    {name: 'toggleEventsOverview',          label: 'Toggle Events on Overview Page',      type: 'bool',   default: false, legacy: 'ToogleEventsOverview', preference: true},
+    {name: 'enableSimulatorHelper',         label: 'Enable Simulator Helper',             type: 'bool',   default: true, preference: true},
+    {name: 'orionMilitaryTop',              label: 'Orion anomalies - Military top',      type: 'number', default: 30, min: 1, max: 200, legacy: 'OrionMilitaryTop', preference: true},
+    {name: 'orionSystemRange',              label: 'Orion anomalies - Systems range',     type: 'number', default: 10, min: 0, max: 50,  legacy: 'OrionSystemRange', preference: true},
+    {name: 'enableOrionHelper',             label: 'Enable Orion Helper',                 type: 'bool',   default: true, preference: true},
+    {name: 'orionMsuTarget',                label: 'Orion Helper - MSU/Li target',        type: 'number', default: 20, min: 1, max: 1000, preference: true},
+    {name: 'orionSortMsuLi',                label: 'Orion scanner - Sort by MSU/Li',      type: 'bool',   default: false, preference: true},
+    {name: 'orionSortMsu',                  label: 'Orion scanner - Sort by MSU',         type: 'bool',   default: false, preference: true},
+    {name: 'orionDeliveryFirst',            label: 'Orion scanner - Delivery missions first', type: 'bool', default: false, preference: true},
+    {name: 'enableBetaMode',                label: 'Enable Beta Mode',                    type: 'bool',   default: false, legacy: 'EnableBetaMode', preference: true},
     {name: 'enableConsoleDebug',            label: 'Enable Debug Mode',                   type: 'bool',   default: false, legacy: 'EnableConsoleDebug'},
-    {name: 'enableMinerMode',               label: 'Enable Miner Mode',                   type: 'bool',   default: false, legacy: 'EnableMinerMode'},
+    {name: 'enableMinerMode',               label: 'Enable Miner Mode',                   type: 'bool',   default: false, legacy: 'EnableMinerMode', preference: true},
     // Internal state
+    {name: 'onboardingPending',             label: 'Onboarding to display',               type: 'bool',   default: false}, // Set on a new universe (see migrateConfigToV2)
     {name: 'maxCounterSpyTsSeen',           label: 'Last counter-spy message pushed',     type: 'number', default: 0,     legacy: 'MaxCounterSpyTsSeen'},
     {name: 'lastGlobalSync',                label: 'Last Global Sync',                    type: 'number', default: 0, ts: 'ig',   legacy: 'LastGlobalSync'},
     {name: 'lastGlobalSyncAttempt',         label: 'Last Global Sync attempt',            type: 'number', default: 0, ts: 'ig'},
@@ -266,6 +269,11 @@ if (modeEasyPTRE == "ingame") {
     // Run on EVERY pages (Empire page is in standalone mode)
     consoleDebug("[INIT] Any page detected");
     setTimeout(improvePageAny, ptreImprovePageDelay);
+
+    // First launch on this universe: onboarding (until it is saved or skipped)
+    if (getConfig('onboardingPending')) {
+        setTimeout(displayOnboarding, ptreOnboardingDelay);
+    }
 
     // Global Sync (no need to run it if only browsing pages)
     const globalSyncDue = isGlobalSyncDue(ptreGlobalPTRESyncTimeout);
