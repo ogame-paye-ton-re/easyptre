@@ -173,6 +173,33 @@ function getUniverseTeamKey(prefix, allKeys) {
     return getUniverseConfig(prefix, allKeys).teamKey || '';
 }
 
+// Preferences (stored or default value) of the other universes: {"<country>-<universe>": {field: value}}
+// Only universes migrated to the current Config version (old keys are not read) with at least one stored preference
+function getOtherUniversesPreferences() {
+    const result = {};
+    const preferenceFields = ptreConfigSchema.filter(field => field.preference);
+    GM_listValues().sort().forEach(function(key) {
+        const match = key.match(/^ptre-([a-z]+)-(\d+)-(.+)$/);
+        if (!match || match[3] !== ptreConfigVersionKeySuffix || (match[1] === country && match[2] === String(universe))) {
+            return;
+        }
+        const uniKey = match[1] + '-' + match[2];
+        const prefix = 'ptre-' + uniKey + '-';
+        if (Number(GM_getValue(key, 0)) < ptreConfigVersionCurrent) {
+            return;
+        }
+        const config = sanitizeConfig(readStoredConfig(prefix + ptreConfigKeySuffix));
+        if (!preferenceFields.some(field => Object.prototype.hasOwnProperty.call(config, field.name))) {
+            return;
+        }
+        result[uniKey] = {};
+        preferenceFields.forEach(function(field) {
+            result[uniKey][field.name] = Object.prototype.hasOwnProperty.call(config, field.name) ? config[field.name] : field.default;
+        });
+    });
+    return result;
+}
+
 // Migrates the current universe config (one key per value) to a single Config object
 // Runs once per universe (ConfigVersion), each universe is migrated when it is played
 function migrateConfigToV2() {
@@ -186,6 +213,11 @@ function migrateConfigToV2() {
     const legacyKeys = getLegacyConfigKeys(ptrePerUniKeysPrefix, allKeys);
     // Config may already exist (written by another tab): its values are kept
     const config = Object.assign(readLegacyConfig(ptrePerUniKeysPrefix, allKeys), sanitizeConfig(readStoredConfig()));
+    // Nothing to migrate: EasyPTRE never ran on this universe
+    if (Object.keys(config).length === 0) {
+        config.onboardingPending = true;
+        console.log('[EasyPTRE] [ONBOARDING] New universe: onboarding will be displayed');
+    }
     GM_setValue(ptreConfig, config);
     GM_setValue(ptreConfigVersion, ptreConfigVersionCurrent);
     legacyKeys.forEach(key => GM_deleteValue(key));
@@ -224,7 +256,10 @@ function buildConfigExport(uniKeys) {
     const allKeys = GM_listValues();
     const universes = {};
     uniKeys.forEach(function(uniKey) {
-        universes[uniKey] = {configVersion: ptreConfigVersionCurrent, config: getUniverseConfig('ptre-' + uniKey + '-', allKeys)};
+        const config = getUniverseConfig('ptre-' + uniKey + '-', allKeys);
+        // An imported config must not display the onboarding again
+        delete config.onboardingPending;
+        universes[uniKey] = {configVersion: ptreConfigVersionCurrent, config: config};
     });
     const exportData = {tool: ptreToolName, type: 'config', version: GM_info.script.version, exportDate: new Date().toISOString(), global: {}, universes: universes};
     const panelPosition = GM_getValue(ptreMainPanelPosition, null);
