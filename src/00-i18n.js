@@ -40,18 +40,9 @@ function getI18nText(key) {
 }
 
 // Translated text (HTML) of a key, with {name} placeholders replaced by params values (not escaped: escape untrusted values before)
-// Plurals: if params.count is a number, '<key>.one' / '<key>.other' (Intl.PluralRules categories) are used when defined
+// No plural forms: write texts where a number does not change any word ("Targets: {count}", "{count} min ago")
 function t(key, params) {
-    let text;
-    if (params && typeof params.count === 'number') {
-        text = getI18nText(key + '.' + new Intl.PluralRules(ptreLang).select(params.count));
-        if (text === undefined) {
-            text = getI18nText(key + '.other');
-        }
-    }
-    if (text === undefined) {
-        text = getI18nText(key);
-    }
+    let text = getI18nText(key);
     if (text === undefined) {
         console.log('[EasyPTRE] Missing translation: ' + key);
         return key;
