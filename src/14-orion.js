@@ -135,8 +135,9 @@ function addOrionDeliveryTransporters() {
         line.dataset.ptreOrionKey = key;
         const box = document.createElement('span');
         box.className = 'ptreOrionTransportersBox tooltip';
-        box.title = 'EasyPTRE: transporters needed for the biggest wave (' + biggest.number + ')<br>Wave cargo: ' + biggest.cargo.toLocaleString()
-            + needed.map(ship => '<br>' + ptreShipNames[ship.id] + ': ' + ship.amount.toLocaleString() + ' (' + cargo[ship.id].toLocaleString() + ' each)').join('');
+        box.title = t('orion.transporters.title', {wave: biggest.number})
+            + '<br>' + t('orion.transporters.waveCargo', {cargo: biggest.cargo.toLocaleString()})
+            + needed.map(ship => '<br>' + t('orion.transporters.ship', {ship: getShipName(ship.id), amount: ship.amount.toLocaleString(), cargo: cargo[ship.id].toLocaleString()})).join('');
         box.innerHTML = '<img src="' + imgPTREOK + '" width="16" height="16">'
             + needed.map(ship => '<technology-icon regular ' + ptreOrionTransporterIcons[ship.id] + ' sq20></technology-icon>'
                 + '<span>' + ship.amount.toLocaleString() + '</span>').join('');
@@ -386,7 +387,7 @@ function createOrionInfosButton(coords) {
     const btn = document.createElement('img');
     btn.className = 'ptreOrionButton ptreIconAnim';
     // No title: hovering already displays the anomaly infos popup
-    btn.setAttribute('aria-label', 'EasyPTRE: anomaly infos');
+    btn.setAttribute('aria-label', t('orion.button.label'));
     btn.src = imgPTREOK;
     btn.width = 16;
     btn.height = 16;
@@ -441,7 +442,7 @@ function addOrionDangerBadge(coords, container, before) {
     icon.height = 12;
     const text = document.createElement('span');
     text.className = {danger: 'ptreError', warning: 'ptreWarning', safe: 'ptreSuccess'}[level];
-    text.textContent = level;
+    text.textContent = {danger: t('orion.danger.danger'), warning: t('orion.danger.warning'), safe: t('orion.danger.safe')}[level];
     badge.append(icon, text);
     bindOrionInfosPopUp(badge, coords, icon);
     container.insertBefore(badge, before);
@@ -451,7 +452,7 @@ function addOrionDangerBadge(coords, container, before) {
 function createOrionDisableInfo() {
     const info = document.createElement('span');
     info.className = 'tooltip ptreToolbarTitle';
-    info.title = 'EasyPTRE Orion Helper: it can be disabled<br>in EasyPTRE settings (Enable Orion Helper).';
+    info.title = t('orion.helper.disableInfo');
     info.innerHTML = '&#9432;';
     return info;
 }
@@ -566,24 +567,24 @@ function improveOrionScannerResults() {
             box.appendChild(badge);
         };
         if (rewards.hasPremium) {
-            addBadge('Premium item', 'ptreWarning', 'EasyPTRE: Premium item in possible rewards');
+            addBadge(t('orion.badge.premium'), 'ptreWarning', t('orion.badge.premiumTooltip'));
         }
         if (rewards.hasLithium) {
-            addBadge('Lithium', 'ptreWarning', 'EasyPTRE: Lithium in possible rewards' + (rewards.lithium ? '<br>Lithium reward: ' + rewards.lithium.toLocaleString() : ''));
+            addBadge(t('orion.badge.lithium'), 'ptreWarning', t('orion.badge.lithiumTooltip')
+                + (rewards.lithium ? '<br>' + t('orion.badge.lithiumReward', {amount: rewards.lithium.toLocaleString()}) : ''));
         }
         if (rewards.randomShips) {
-            addBadge('Random ships', 'ptreWarning', 'EasyPTRE: Random ships in possible rewards: ' + escapeHTML(rewards.randomShips)
-                + '<br>Unknown types: not counted in MSU/Li');
+            addBadge(t('orion.badge.randomShips'), 'ptreWarning', t('orion.badge.randomShipsTooltip', {ships: escapeHTML(rewards.randomShips)}));
         }
         if (!isNaN(ratio)) {
-            addBadge(ratio.toFixed(2) + ' MSU/Li' + (isNaN(hours) ? '' : ' (' + hours + 'h)'),
+            const costText = Math.round(cost).toLocaleString();
+            addBadge(isNaN(hours) ? t('orion.badge.msuLi', {ratio: ratio.toFixed(2)}) : t('orion.badge.msuLiHours', {ratio: ratio.toFixed(2), hours: hours}),
                 ratio >= target ? 'ptreSuccess' : ratio >= target * 0.75 ? 'ptreWarning' : 'ptreError',
-                'MSU: ' + Math.round(rewards.msu).toLocaleString()
-                + '<br>Lithium cost: ' + Math.round(cost).toLocaleString()
-                + (isNaN(hours) ? '' : ' (' + hours + 'h of production: ' + prod.toLocaleString() + '/h)')
-                + (rewards.lithium ? '<br>Lithium reward: ' + rewards.lithium.toLocaleString() : '')
-                + (rewards.randomShips ? '<br>Random ships: not counted' : '')
-                + '<br>Target: ' + target + ' MSU/Li (EasyPTRE settings)');
+                t('orion.msu.msu', {msu: Math.round(rewards.msu).toLocaleString()})
+                + '<br>' + (isNaN(hours) ? t('orion.msu.cost', {cost: costText}) : t('orion.msu.costHours', {cost: costText, hours: hours, prod: prod.toLocaleString()}))
+                + (rewards.lithium ? '<br>' + t('orion.badge.lithiumReward', {amount: rewards.lithium.toLocaleString()}) : '')
+                + (rewards.randomShips ? '<br>' + t('orion.msu.randomShips') : '')
+                + '<br>' + t('orion.msu.target', {target: target}));
         }
         if (box.childElementCount > 0) {
             box.appendChild(createOrionDisableInfo());
@@ -599,9 +600,9 @@ function improveOrionScannerResults() {
 
 // Scanner sort options (Orion Helper feature), saved in config: also in EasyPTRE settings
 const ptreOrionSortOptions = [
-    {name: 'orionSortMsuLi', label: 'Sort by MSU/Li'},
-    {name: 'orionSortMsu', label: 'Sort by MSU'},
-    {name: 'orionDeliveryFirst', label: 'Delivery missions first'},
+    {name: 'orionSortMsuLi', labelKey: 'orion.sort.msuLi'},
+    {name: 'orionSortMsu', labelKey: 'orion.sort.msu'},
+    {name: 'orionDeliveryFirst', labelKey: 'orion.sort.deliveryFirst'},
 ];
 
 // Settings to save for a sort option: both sorts are exclusive, enabling one disables the other
@@ -645,7 +646,7 @@ function addOrionScannerSortBar() {
                 updateOrionScannerSortBar();
                 sortOrionScannerResults();
             });
-            label.append(input, option.label);
+            label.append(input, t(option.labelKey));
             bar.appendChild(label);
         });
         bar.appendChild(createOrionDisableInfo());
@@ -714,10 +715,10 @@ function openPTREOrionPopUp(coords, html, anchor, pinned) {
     panel.id = 'ptreOrionPopUp';
     panel.className = 'ptrePopup';
     // Anomaly content is HTML from PTRE, displayed as-is
-    panel.innerHTML = '<div class="ptrePopupHeader"><span class="ptrePopupTitle">EasyPTRE Orion Box</span>'
-        + '<div id="btnCloseOrionPopUp" class="button btn_blue ptreHeaderBtn" title="Close">&#10005; Close</div></div>'
-        + '<div class="ptrePopupBody">' + ptreSection('Anomaly [' + coords + ']', html) + '</div>'
-        + '<div class="ptrePopupFooter ptreSmall">Hover an anomaly PTRE icon to preview its infos. Click it to pin this pop-up (or replace the pinned one).</div>';
+    panel.innerHTML = '<div class="ptrePopupHeader"><span class="ptrePopupTitle">' + t('orion.popup.title') + '</span>'
+        + '<div id="btnCloseOrionPopUp" class="button btn_blue ptreHeaderBtn" title="' + t('orion.popup.close') + '">&#10005; ' + t('orion.popup.close') + '</div></div>'
+        + '<div class="ptrePopupBody">' + ptreSection(t('orion.popup.anomaly', {coords: coords}), html) + '</div>'
+        + '<div class="ptrePopupFooter ptreSmall">' + t('orion.popup.footer') + '</div>';
     document.body.appendChild(panel);
     anchor.classList.add('ptreIconActive');
 

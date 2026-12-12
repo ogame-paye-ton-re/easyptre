@@ -46,7 +46,7 @@ const ptreBorderStyleDnpList = "3px solid red"; // For player part of the Do Not
 const ptreShipNames = {202:"Small Cargo",203:"Large Cargo",204:"Light Fighter",205:"Heavy Fighter",206:"Cruiser",207:"Battleship",208:"Colony Ship",209:"Recycler",210:"Espionage Probe",211:"Bomber",212:"Solar Satellite",213:"Destroyer",214:"Deathstar",215:"Battlecruiser",217:"Crawler",218:"Reaper",219:"Pathfinder"};
 const ptreToolName = 'EasyPTRE';
 const ptreID = "ptre-id";
-const ptreMissingTKMessage = "NO PTRE TEAM KEY: Add a Team Key via EasyPTRE settings";
+const ptreMissingTKMessage = t('init.missingTeamKey');
 const ptreTeamKeyRejectedCodes = [21]; // PTRE return codes of a Team Key unknown by PTRE: Team name is removed
 const ptreUpdateUrl = "https://openuserjs.org/scripts/GeGe_GM/EasyPTRE";
 
@@ -240,7 +240,8 @@ var imgSupPlayer = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAMAAA
 var galaxyContentLinkTest = "https:\/\/"+server+"\/game\/index.php?page=ingame&component=galaxy&action=fetchGalaxyContent&ajax=1&asJson=1";
 var urlToScriptMetaInfos = 'https://openuserjs.org/meta/GeGe_GM/EasyPTRE.meta.js';
 var ptreCommonUrlParams = '?tool=' + ptreToolName + '&country=' + country + '&univers=' + universe;
-var ptreEasyPTREUrlParams = ptreCommonUrlParams + '&version=' + GM_info.script.version + '&current_player_id=' + currentPlayerID + '&ptre_id=' + GM_getValue(ptreID, '');
+// ui_lang: language of EasyPTRE texts (not 'lang': PTRE system/lang.php would change the PTRE website language cookie)
+var ptreEasyPTREUrlParams = ptreCommonUrlParams + '&version=' + GM_info.script.version + '&current_player_id=' + currentPlayerID + '&ptre_id=' + GM_getValue(ptreID, '') + '&ui_lang=' + ptreLang;
 // Common endpoints (with OGL / OGI / EasyPTRE)
 var urlPTREImportSR = 'https://ptre.chez.gg/scripts/oglight_import.php?tool=' + ptreToolName;
 var urlPTREPushActivity = 'https://ptre.chez.gg/scripts/oglight_import_player_activity.php' + ptreCommonUrlParams;
@@ -365,7 +366,7 @@ if (modeEasyPTRE == "ptre") {
             if (json != '') {
                 const tab = parsePlayerResearchs(json, "tab");
                 const lastRefreshUnix = getConfig('lastTechnosRefreshUnix');
-                const lastRefreshLabel = '<div>Last EasyPTRE update: ' + getUnixTSLabel(lastRefreshUnix) + '</div>';
+                const lastRefreshLabel = '<div>' + t('init.lastEasyPTREUpdate', {date: getUnixTSLabel(lastRefreshUnix)}) + '</div>';
                 document.getElementById("tech_from_easyptre").innerHTML = lastRefreshLabel + tab;
                 console.log("[EasyPTRE] [LF] Updating lifeforms page");
             } else {
@@ -384,7 +385,7 @@ if (modeEasyPTRE == "ptre") {
             var prefill = parsePlayerResearchs(json, "prefill");
             hrefValue = hrefValue.replace("replaceme", prefill);
             linkElement.setAttribute("href", hrefValue);
-            document.getElementById("simulator_comment").innerHTML = "Your researches has been detected by EasyPTRE and will be sent to the simulator";
+            document.getElementById("simulator_comment").innerHTML = t('init.simulator.researchDetected');
             console.log("[EasyPTRE] [SR] Updating simulator link");
         } else {
             console.log("[EasyPTRE] [SR] No lifeforms data saved");
@@ -410,7 +411,7 @@ if (modeEasyPTRE == "ptre") {
                         continueBtn.href = simUrlBase + '/en?SR_KEY=' + srKey + '#prefill=' + prefill;
                     }
                     if (updateDiv) {
-                        updateDiv.innerHTML = 'Last EasyPTRE update: ' + getUnixTSLabel(getConfig('lastTechnosRefreshUnix'));
+                        updateDiv.innerHTML = t('init.lastEasyPTREUpdate', {date: getUnixTSLabel(getConfig('lastTechnosRefreshUnix'))});
                     }
                     if (techsDiv) {
                         techsDiv.innerHTML = parsePlayerResearchs(techsJSON, 'tab');
@@ -422,9 +423,10 @@ if (modeEasyPTRE == "ptre") {
             } else {
                 if (techsDiv) {
                     var fleetUrl = 'https://s'+universe+'-'+country+'.ogame.gameforge.com/game/index.php?page=ingame&component=fleetdispatch';
+                    const fleetLink = '<a href="'+fleetUrl+'" target="_blank" style="color: var(--clr-primary);">' + t('init.simulator.fleetPageLink') + '</a>';
                     techsDiv.innerHTML = '<div class="ptre-warning">'
-                        + '&#9888; EasyPTRE is installed, but no lifeform data cached for <b>'+country+'-'+universe+'</b>.<br>'
-                        + 'Visit your <a href="'+fleetUrl+'" target="_blank" style="color: var(--clr-primary);">ingame Fleet page</a> for that universe to pre-fill the simulator with your researches.'
+                        + '&#9888; ' + t('init.simulator.noLifeformData', {universe: country+'-'+universe}) + '<br>'
+                        + t('init.simulator.visitFleetPage', {link: fleetLink})
                         + '</div>';
                 }
                 console.log("[EasyPTRE] [SIM] No local techs cached for "+country+"-"+universe);

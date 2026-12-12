@@ -117,8 +117,8 @@ function improvePageGalaxy() {
         // Add PTRE Toolbar (not if miner mode)
         // Counters (ptreGalaxyActivityCount, ptreGalaxyEventCount, ptreTrackedPlayerCount) are updated while browsing the galaxy
         const pushStatus = (id, sentByEasyPTRE) => sentByEasyPTRE
-            ? '<span id="' + id + '" class="ptreSuccess" title="Sent by EasyPTRE">yes</span>'
-            : '<span id="' + id + '" class="ptreWarning" title="Sent by OGL/OGI">no</span>';
+            ? '<span id="' + id + '" class="ptreSuccess" title="' + t('page.toolbar.sentByEasyPTRE') + '">' + t('common.yes') + '</span>'
+            : '<span id="' + id + '" class="ptreWarning" title="' + t('page.toolbar.sentByOGLOGI') + '">' + t('common.no') + '</span>';
         const legendItem = (className, label) => '<span class="ptreLegendItem"><img class="ptreLegendIcon ' + className + '" src="' + imgPTREOK + '">' + label + '</span>';
 
         var tempContent = '';
@@ -128,32 +128,33 @@ function improvePageGalaxy() {
         tempContent += '<div class="ptreToolbarRow">';
         tempContent += '<span class="ptreToolbarTitle">EasyPTRE</span>';
         tempContent += '<span class="ptreSectionActions">'
-            + ptreButton('ptreGalaxyPhalanxButton', '&#128101; FRIENDS & PHALANX')
-            + ptreButton('ptreGalaxyGEEButton', '&#128225; GALAXY EVENTS')
-            + ptreButton('ptreGalaxyFightEventsButton', '&#9876; FIGHT EVENTS') + '</span>';
+            + ptreButton('ptreGalaxyPhalanxButton', '&#128101; ' + t('page.toolbar.friendsPhalanx'))
+            + ptreButton('ptreGalaxyGEEButton', '&#128225; ' + t('page.toolbar.galaxyEvents'))
+            + ptreButton('ptreGalaxyFightEventsButton', '&#9876; ' + t('page.toolbar.fightEvents')) + '</span>';
         tempContent += '</div>';
         // Without Team Key, nothing is sent and there is no pop-up: no stats nor legend
         if (ptreStoredTK != '') {
             tempContent += '<div class="ptreToolbarRow">';
-            tempContent += '<span>Activities: ' + pushStatus('ptreGalaxyActivityCount', ptrePushActivities === true)
-                + ' | Galaxy Events: ' + pushStatus('ptreGalaxyEventCount', ptreSendGalaEvents === true);
+            tempContent += '<span>' + t('page.toolbar.pushStatus', {activities: pushStatus('ptreGalaxyActivityCount', ptrePushActivities === true),
+                events: pushStatus('ptreGalaxyEventCount', ptreSendGalaEvents === true)});
             if (ptrePushActivities === true) {
-                tempContent += '<span id="ptreTrackedPlayerBlock"> | Targets: <span id="ptreTrackedPlayerCount" class="ptreSuccess">?</span></span>';
+                tempContent += '<span id="ptreTrackedPlayerBlock"> | ' + t('page.toolbar.targets', {count: '<span id="ptreTrackedPlayerCount" class="ptreSuccess">?</span>'}) + '</span>';
             }
             tempContent += '</span>';
             if (ptreDisplayGalaPopup === true) {
                 // Displayed on hover (desktop) or click (mobile)
-                tempContent += '<span id="ptreLegendToggle" class="ptreLegendToggle"><span class="ptreToolbarTitle">&#9432; Pop-up legend</span>'
+                tempContent += '<span id="ptreLegendToggle" class="ptreLegendToggle"><span class="ptreToolbarTitle">&#9432; ' + t('page.toolbar.legend') + '</span>'
                     + '<span class="ptreLegendPopup">'
-                    + legendItem('ptreLegend-hot', 'Hot target')
-                    + legendItem('ptreLegend-event', 'Galaxy Event')
-                    + legendItem('ptreLegend-dnp', 'Do Not Probe')
-                    + legendItem('', 'Nothing') + '</span></span>';
+                    + legendItem('ptreLegend-hot', t('page.toolbar.legendHot'))
+                    + legendItem('ptreLegend-event', t('page.toolbar.legendEvent'))
+                    + legendItem('ptreLegend-dnp', t('page.toolbar.legendDnp'))
+                    + legendItem('', t('page.toolbar.legendNothing')) + '</span></span>';
             }
             tempContent += '</div>';
         }
-        tempContent += '<div class="ptreToolbarFooter ptreSmall">Galaxy Popup: ' + galaxyPopupMode + ' | Beta Mode: ' + betaMode + ' | Miner Mode: ' + minerMode
-            + ' | Detected tools: <span id="ptreDetectedTools">' + (detectedTools.length > 0 ? detectedTools.join(', ') : 'none') + '</span></div>';
+        const yesNo = value => (value ? t('common.yes') : t('common.no'));
+        tempContent += '<div class="ptreToolbarFooter ptreSmall">' + t('page.toolbar.footer', {popup: yesNo(galaxyPopupMode), beta: yesNo(betaMode), miner: yesNo(minerMode),
+            tools: '<span id="ptreDetectedTools">' + (detectedTools.length > 0 ? detectedTools.join(', ') : t('common.none')) + '</span>'}) + '</div>';
 
         var tempDiv = document.createElement("div");
         tempDiv.innerHTML = tempContent;
@@ -204,8 +205,8 @@ function leaveGalaxyPushesToOGLorOGI() {
         const elem = document.getElementById(id);
         if (elem) {
             elem.className = 'ptreWarning';
-            elem.title = 'Sent by OGL/OGI';
-            elem.textContent = 'no';
+            elem.title = t('page.toolbar.sentByOGLOGI');
+            elem.textContent = t('common.no');
         }
     });
     document.getElementById('ptreTrackedPlayerBlock')?.remove();
@@ -416,7 +417,7 @@ function addPTREStuffsToMessagesPage() {
                     if (currentPlayerID !== rawMessageData.getAttribute('data-raw-targetplayerid')) {
                         // This is a Spy Report
                         var spanBtnPTRE = document.createElement("span"); // Create new div
-                        spanBtnPTRE.innerHTML = '<a class="tooltip" target="ptre" title="Send to PTRE"><img id="sendRE-' + apiKeyRE + '" apikey="' + apiKeyRE + '" style="cursor:pointer;" class="mouseSwitch" src="' + imgPTRE + '" height="26" width="26"></a>';
+                        spanBtnPTRE.innerHTML = '<a class="tooltip" target="ptre" title="' + t('page.messages.sendToPTRE') + '"><img id="sendRE-' + apiKeyRE + '" apikey="' + apiKeyRE + '" style="cursor:pointer;" class="mouseSwitch" src="' + imgPTRE + '" height="26" width="26"></a>';
                         spanBtnPTRE.className = 'ptreMessageButton';
                         current_message.getElementsByClassName("msg_actions")[0].getElementsByTagName("message-footer-actions")[0].appendChild(spanBtnPTRE);
                         document.getElementById('sendRE-' + apiKeyRE).addEventListener("click", function (event) {
@@ -441,7 +442,7 @@ function addPTREStuffsToMessagesPage() {
                         var jsonLune;
                         const message_ts = Number(rawMessageData.dataset.rawTimestamp);
                         const spy_message_ts = message_ts * 1000;
-                        var alreadySentLabel = "";
+                        var alreadySent = false;
 
                         if (message_ts > maxCounterSpyTsSeen) {
                             if (message_ts > maxCounterSpyTsSeenNow) {
@@ -477,12 +478,12 @@ function addPTREStuffsToMessagesPage() {
                             };
                             tabActiPos.push(jsonActiPos);
                         } else {
-                            alreadySentLabel = " already";
+                            alreadySent = true;
                         }
 
                         // Add button
                         var spanBtnPTRE2 = document.createElement("span"); // Create new div
-                        spanBtnPTRE2.innerHTML = '<a class="tooltip" target="ptre" title="Counter Spy' + alreadySentLabel + ' sent to PTRE"><img style="cursor:pointer;" class="mouseSwitch" src="' + imgPTREOK + '" height="26" width="26"></a>';
+                        spanBtnPTRE2.innerHTML = '<a class="tooltip" target="ptre" title="' + (alreadySent ? t('page.messages.counterSpyAlreadySent') : t('page.messages.counterSpySent')) + '"><img style="cursor:pointer;" class="mouseSwitch" src="' + imgPTREOK + '" height="26" width="26"></a>';
                         spanBtnPTRE2.className = 'ptreMessageButton';
                         current_message.getElementsByClassName("msg_actions")[0].getElementsByTagName("message-footer-actions")[0].appendChild(spanBtnPTRE2);
                     }
@@ -531,18 +532,18 @@ function openPTREGalaxyActions(galaxy, system, pos, playerId, playerName) {
 
     const button = document.getElementById('ptreActionPos-' + galaxy + ":" + system + ":" + pos);
     if (button) {
-        var dnpButtonLabel = "DNP";
+        var dnpButtonLabel = t('page.galaxyBox.dnpButton');
         var targetComment = "";
 
         // If it our player
         if (playerId == Number(currentPlayerID)) {
-            targetComment+= '<span class="ptreSuccess">This is you, but you already know that, right?</span><br>';
+            targetComment+= '<span class="ptreSuccess">' + t('page.galaxyBox.itsYou') + '</span><br>';
         }
 
         // Lookup in galaxy events
         const galaEventsList = GM_getValue(ptreGalaxyEventsPos, []);
         if (galaEventsList.includes(galaxy+":"+system+":"+pos)) {
-            targetComment+= '<span class="ptreWarning">This position has changed recently!</span><br>';
+            targetComment+= '<span class="ptreWarning">' + t('page.galaxyBox.positionChanged') + '</span><br>';
         }
 
         // Get players to highlight
@@ -550,37 +551,37 @@ function openPTREGalaxyActions(galaxy, system, pos, playerId, playerName) {
         if (highlightedPlayersList[playerId]) {
             if (highlightedPlayersList[playerId]["status"] == "dnp") {
                 const duration = round((highlightedPlayersList[playerId]["ts"] - currentTime) / 60);
-                targetComment+= '<span class="ptreError">Do Not Probe ' + playerName + ' for ' + duration + ' min</span><br>';
-                dnpButtonLabel = "DNP (+)";
+                targetComment+= '<span class="ptreError">' + t('page.galaxyBox.dnp', {player: playerName, minutes: duration}) + '</span><br>';
+                dnpButtonLabel = t('page.galaxyBox.dnpButtonMore');
             } else if (highlightedPlayersList[playerId]["status"] == "hot") {
-                targetComment+= '<span class="ptreSuccess">' + playerName + ' Recently spied and shared to PTRE</span><br>';
+                targetComment+= '<span class="ptreSuccess">' + t('page.galaxyBox.hot', {player: playerName}) + '</span><br>';
             }
         }
 
         // Create panel
         const posKey = galaxy + ':' + system + ':' + pos;
-        var body = ptreSection('Informations', '<div id="ptreGalaxyActionsContent">[' + posKey + '] - <b>' + playerName + '</b> - <a href="' + buildPTRELinkToPlayer(playerId) + '" target="_blank">PTRE Profile</a> - <a href="' + buildPTRELinkToAdvancedActivityTable(playerId) + '" target="_blank">Activity Table</a>'
+        var body = ptreSection(t('page.galaxyBox.info'), '<div id="ptreGalaxyActionsContent">[' + posKey + '] - <b>' + playerName + '</b> - <a href="' + buildPTRELinkToPlayer(playerId) + '" target="_blank">' + t('page.galaxyBox.profile') + '</a> - <a href="' + buildPTRELinkToAdvancedActivityTable(playerId) + '" target="_blank">' + t('page.galaxyBox.activityTable') + '</a>'
             + (targetComment != '' ? '<br><br>' + targetComment : '') + '</div>');
-        body += ptreSection('New Galaxy Events', '<div id="ptreGalaxyPosEvent-' + posKey + '"></div>');
+        body += ptreSection(t('page.galaxyBox.newEvents'), '<div id="ptreGalaxyPosEvent-' + posKey + '"></div>');
         if (playerId > 0) {
-            body += ptreSection('Actions', '<div class="ptreSectionActions">'
-                + ptreButton('btnGetPlayerInfos2' + playerId, 'FLEET')
-                + ptreButton('btnManageList', 'ADD TO LIST')
-                + ptreButton('synctTargetsWithPTREViaGalaxy', 'SYNC TARGETS')
+            body += ptreSection(t('page.galaxyBox.actions'), '<div class="ptreSectionActions">'
+                + ptreButton('btnGetPlayerInfos2' + playerId, t('page.galaxyBox.fleet'))
+                + ptreButton('btnManageList', t('page.galaxyBox.addToList'))
+                + ptreButton('synctTargetsWithPTREViaGalaxy', t('page.galaxyBox.syncTargets'))
                 + ptreButton('btnDNP', dnpButtonLabel) + '</div>');
-            body += ptreSection('Shared notes (shared with PTRE Team)',
+            body += ptreSection(t('page.galaxyBox.notes'),
                 '<div id="ptreGalaxyPlayerNoteStatus-' + playerId + '" class="ptreSmall"></div>'
                 + '<textarea name="note" class="ptreNoteTextarea" id="ptreGalaxyPlayerNote-' + playerId + '" rows="4"></textarea>',
-                ptreButton('savePlayerNote', 'SAVE NOTE'));
-            body += ptreSection('Points and Ranks, last days', '<div id="ptreGalaxyPlayerRanksPopUp"><div id="ptreGalaxyPlayerRanksPlaceholder-' + playerId + '" class="ptreSmall">Highscores will be loaded after a 2 secs delay...</div></div>');
+                ptreButton('savePlayerNote', t('page.galaxyBox.saveNote')));
+            body += ptreSection(t('page.galaxyBox.ranks'), '<div id="ptreGalaxyPlayerRanksPopUp"><div id="ptreGalaxyPlayerRanksPlaceholder-' + playerId + '" class="ptreSmall">' + t('page.galaxyBox.ranksDelay') + '</div></div>');
         } else {
-            body += ptreSection('Deep space', 'Nothing here...');
+            body += ptreSection(t('page.galaxyBox.deepSpace'), t('page.galaxyBox.nothingHere'));
         }
         const panel = document.createElement('div');
         panel.id = 'ptreGalaxyPopUp';
         panel.className = 'ptrePopup';
-        panel.innerHTML = '<div class="ptrePopupHeader"><span class="ptrePopupTitle">EasyPTRE Galaxy Box</span>'
-            + '<div id="btnCloseGalaxyActions" class="button btn_blue ptreHeaderBtn" title="Close">&#10005; Close</div></div>'
+        panel.innerHTML = '<div class="ptrePopupHeader"><span class="ptrePopupTitle">' + t('page.galaxyBox.title') + '</span>'
+            + '<div id="btnCloseGalaxyActions" class="button btn_blue ptreHeaderBtn" title="' + t('page.galaxyBox.close') + '">&#10005; ' + t('page.galaxyBox.close') + '</div></div>'
             + '<div class="ptrePopupBody">' + body + '</div>';
 
         // Position panel next to button
@@ -626,7 +627,7 @@ function openPTREGalaxyActions(galaxy, system, pos, playerId, playerName) {
             const btnManageList = document.getElementById('btnManageList');
             if (btnManageList) {
                 if (isPlayerInTheList(playerId, 'PTRE')) {
-                    btnManageList.innerHTML = "REMOVE FROM LIST";
+                    btnManageList.innerHTML = t('page.galaxyBox.removeFromList');
                     btnManageList.addEventListener("click", function (event) {
                         var retSupp = deletePlayerFromList(playerId, 'PTRE');
                         displayPTREPopUpMessage(retSupp);

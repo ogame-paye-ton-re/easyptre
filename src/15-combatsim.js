@@ -101,23 +101,23 @@ function displayCombatSimBox() {
     }
     box.classList.toggle('ptreMinimized', ptreCombatSimBoxMinimized);
     if (ptreCombatSimBoxMinimized) {
-        box.innerHTML = '<img class="ptreButton ptreCombatSimToggle" src="' + imgPTRE + '" width="26" height="26" title="Show EasyPTRE Simulator Helper">';
+        box.innerHTML = '<img class="ptreButton ptreCombatSimToggle" src="' + imgPTRE + '" width="26" height="26" title="' + t('simulator.box.show') + '">';
         box.querySelector('.ptreCombatSimToggle').addEventListener('click', toggleCombatSimBox);
         return;
     }
     const fleet = ptreCombatSimFleet;
-    let loadStep = 'Load your fleet: reload button next to your planet (Attacker side)';
+    let loadStep = t('simulator.step.load');
     let shipTable = '';
     if (fleet) {
         const total = Object.values(fleet).reduce((sum, amount) => sum + amount, 0);
-        loadStep += ' <span class="ptreSuccess">&#10004; ' + total.toLocaleString() + ' ships</span>';
+        loadStep += ' <span class="ptreSuccess">&#10004; ' + t('simulator.step.loadedShips', {count: total, amount: total.toLocaleString()}) + '</span>';
         const types = ptreCombatSimShipTypes.filter(type => fleet[type.id] > 0);
         if (types.length === 0) {
-            shipTable = '<div class="ptreWarning">None of these ship types in your fleet</div>';
+            shipTable = '<div class="ptreWarning">' + t('simulator.noShipType') + '</div>';
         } else {
             // Columns: ship types (icon and available amount), rows: amounts
             shipTable = '<table class="ptreCombatSimTable"><tr><th></th>'
-                + types.map(type => '<th title="' + ptreShipNames[type.id] + '"><technology-icon regular ' + type.icon + ' sq28 bordered></technology-icon>'
+                + types.map(type => '<th title="' + getShipName(type.id) + '"><technology-icon regular ' + type.icon + ' sq28 bordered></technology-icon>'
                     + '<div class="ptreSmall">' + fleet[type.id].toLocaleString() + '</div></th>').join('')
                 + '</tr>'
                 + ptreCombatSimAmounts.map(row => '<tr><th>' + row.label + '</th>' + types.map(type => {
@@ -133,12 +133,12 @@ function displayCombatSimBox() {
         }
     }
     box.innerHTML = '<div class="ptrePopupHeader"><span class="ptrePopupTitle">EasyPTRE Simulator Helper</span>'
-        + '<div class="button btn_blue ptreHeaderBtn ptreCombatSimToggle" title="Minimize">&#8211;</div></div>'
+        + '<div class="button btn_blue ptreHeaderBtn ptreCombatSimToggle" title="' + t('simulator.box.minimize') + '">&#8211;</div></div>'
         + '<div class="ptrePopupBody"><ol class="ptreList">'
         + '<li>' + loadStep + '</li>'
-        + '<li>Select your ship type and amount' + shipTable + '</li>'
-        + '<li>Save</li>'
-        + '<li>Simulate until no loss</li>'
+        + '<li>' + t('simulator.step.select') + shipTable + '</li>'
+        + '<li>' + t('simulator.step.save') + '</li>'
+        + '<li>' + t('simulator.step.simulate') + '</li>'
         + '</ol></div>';
     box.querySelector('.ptreCombatSimToggle').addEventListener('click', toggleCombatSimBox);
     box.querySelectorAll('.ptreCombatSimShip').forEach(btn => {

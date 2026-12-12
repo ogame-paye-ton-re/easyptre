@@ -24,8 +24,8 @@ function displayPTREPopUpMessage(message, type = 'info') {
     const toast = document.createElement('div');
     toast.className = 'ptreToast ptreToast-' + type;
     toast.innerHTML = '<span class="ptreToastIcon">' + icons[type] + '</span>'
-        + '<div class="ptreToastBody"><span class="ptreNotificationTitle">PTRE: </span>' + message + '</div>'
-        + '<span class="ptreToastClose" title="Close">&#10005;</span>';
+        + '<div class="ptreToastBody"><span class="ptreNotificationTitle">' + t('notif.toast.title') + ' </span>' + message + '</div>'
+        + '<span class="ptreToastClose" title="' + t('notif.toast.close') + '">&#10005;</span>';
     container.appendChild(toast);
 
     let timer = null;
@@ -53,7 +53,7 @@ function displayPTREPopUpMessage(message, type = 'info') {
 // Display message under galaxy view
 function displayGalaxyMiniMessage(message) {
     if (document.getElementById("fleetstatusrow")) {
-        document.getElementById("fleetstatusrow").innerHTML = '<div class="success">PTRE: ' + message + '</div>';
+        document.getElementById("fleetstatusrow").innerHTML = '<div class="success">' + t('notif.galaxy.message', {message: message}) + '</div>';
     } else {
         console.log("[EasyPTRE] Error. Cant display: " + message);
     }
@@ -72,7 +72,7 @@ function cleanGalaxyMiniMessage() {
 function getCurrentError() {
     const teamKey = getConfig('teamKey');
     if (teamKey != '' && !isValidTeamKey(teamKey)) {
-        return 'Invalid Team Key format: update it in EasyPTRE settings (looks like TM-XXXX-XXXX-XXXX-XXXX).';
+        return t('notif.error.invalidTeamKey');
     }
     return getConfig('lastError');
 }
@@ -91,11 +91,11 @@ function refreshMenuButton() {
     const error = getCurrentError();
     const state = (error != '') ? 'error' : (isUpdateAvailable() ? 'update' : '');
     const tooltip = (state == 'error')
-        ? '<span class="ptreError">EasyPTRE error:</span> ' + escapeHTML(error) + '<br>Click for details.'
-        : (state == 'update' ? 'New EasyPTRE version ' + escapeHTML(GM_getValue(ptreLastAvailableVersion, '')) + ' is available.<br>Click the PTRE icon to update.' : '');
+        ? t('notif.menu.errorTooltip', {error: escapeHTML(error)})
+        : (state == 'update' ? t('notif.menu.updateTooltip', {version: escapeHTML(GM_getValue(ptreLastAvailableVersion, ''))}) : '');
     tab.dataset.state = state;
     const menuName = document.getElementById('ptreMenuName');
-    menuName.textContent = (state == 'error') ? 'ERROR' : (state == 'update' ? 'UPDATE ME' : ptreToolName);
+    menuName.textContent = (state == 'error') ? t('notif.menu.error') : (state == 'update' ? t('notif.menu.update') : ptreToolName);
     menuName.classList.toggle('ptreError', state != '');
     document.getElementById('ptreMenuIcon').href = (state == 'update') ? ptreUpdateUrl : 'https://ptre.chez.gg';
     setPTRETooltip(document.getElementById('ptreMenuText'), tooltip, 'tooltipRight', '#optionPTRE');

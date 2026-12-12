@@ -5,7 +5,17 @@ All notable changes to EasyPTRE are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-This file is also displayed ingame (EasyPTRE menu > Changelog): it is converted at build time by `scripts/changelog-to-html.js`.
+Its last 10 versions are also displayed ingame (EasyPTRE menu > Changelog): converted at build time by `scripts/changelog-to-html.js`.
+
+## [0.25.0] - 2026-12-12
+
+### Added
+- EasyPTRE in French: language in Settings (Auto: OGame language, English by default)
+
+### Changed
+- Help: the full guide is on the PTRE website (EasyPTRE guide button)
+- Changelog: only the last 10 versions ingame (full changelog on GitHub)
+- Shorter and clearer texts
 
 ## [0.24.0] - 2026-12-12
 
