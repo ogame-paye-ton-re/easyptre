@@ -11,6 +11,7 @@ Its last 10 versions are also displayed ingame (EasyPTRE menu > Changelog): conv
 
 ### Added
 - EasyPTRE in Brazilian Portuguese (Auto on Brazilian and Portuguese servers)
+- EasyPTRE in Spanish (Auto on Spanish and Latin American servers)
 
 ## [0.25.0] - 2026-12-12
 
