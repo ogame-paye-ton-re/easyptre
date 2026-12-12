@@ -334,7 +334,7 @@
     "targets.agr.desc": "Basée sur vos listes AGR (cibles : {count})",
     "targets.agr.empty": "Aucune cible AGR.",
     "targets.ptre.title": "Liste de cibles de l'équipe PTRE",
-    "targets.ptre.desc": "Partagée avec votre équipe ({targets} cibles, {hot} <span class=\"ptreSuccess\">HOT</span> : espionnées récemment par votre équipe)",
+    "targets.ptre.desc": "Partagée avec votre équipe (cibles : {targets}, <span class=\"ptreSuccess\">HOT</span> espionnées récemment par votre équipe : {hot})",
     "targets.ptre.empty": "Aucune cible PTRE : synchronisez les cibles pour récupérer la liste de votre équipe.",
     "targets.ptre.hot": "HOT",
     "targets.ptre.hotTitle": "Espionnée récemment et partagée avec PTRE par votre équipe",
