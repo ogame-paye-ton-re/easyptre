@@ -107,7 +107,7 @@ function getElapsedTimeLabel(currentTS, ts) {
         return '<span class="ptreWarning">' + t('tools.time.hoursAgo', {count: hours}) + '</span>';
     }
     const days = Number(round(nbMin/(24*60), 1));
-    return '<span class="ptreError">' + t('tools.time.daysAgo', {count: days, days: days.toLocaleString(ptreLang)}) + '</span>';
+    return '<span class="ptreError">' + t('tools.time.daysAgo', {days: days.toLocaleString(ptreLang)}) + '</span>';
 }
 
 function getLastUpdateLabel(ts) {

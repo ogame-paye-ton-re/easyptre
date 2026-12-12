@@ -36,28 +36,18 @@ if (!data.en) {
     process.exit(1);
 }
 
-const pluralRegex = /\.(zero|one|two|few|many|other)$/;
-const placeholders = text => new Set(String(text).match(/\{\w+\}/g) || []);
+const placeholders = text => (String(text).match(/\{\w+\}/g) || []).sort().join(',');
 const enKeys = Object.keys(data.en);
 Object.keys(data).filter(lang => lang !== 'en').forEach(function(lang) {
     const dict = data[lang];
-    const missing = enKeys.filter(k => !(k in dict) && !(pluralRegex.test(k) && k.replace(pluralRegex, '.other') in dict));
+    const missing = enKeys.filter(k => !(k in dict));
     if (missing.length > 0) {
         warn(lang + '.json: ' + missing.length + ' missing key(s), English is displayed: ' + missing.join(', '));
     }
     Object.keys(dict).forEach(function(key) {
-        // Plural forms: categories depend on the language, compared with the English '.other' form
-        const isPlural = pluralRegex.test(key);
-        const enKey = isPlural ? key.replace(pluralRegex, '.other') : key;
-        if (!(enKey in data.en)) {
+        if (!(key in data.en)) {
             error(lang + '.json: unknown key "' + key + '" (not in en.json)');
-            return;
-        }
-        const translated = placeholders(dict[key]);
-        const reference = placeholders(data.en[enKey]);
-        const unknown = [...translated].filter(p => !reference.has(p));
-        const dropped = [...reference].filter(p => !translated.has(p));
-        if (unknown.length > 0 || (!isPlural && dropped.length > 0)) {
+        } else if (placeholders(dict[key]) !== placeholders(data.en[key])) {
             error(lang + '.json: "' + key + '" placeholders differ from en.json');
         }
     });
@@ -79,7 +69,7 @@ fs.readdirSync(srcDir).filter(f => f.endsWith('.js')).forEach(function(file) {
     const code = fs.readFileSync(path.join(srcDir, file), 'utf8');
     // Keys passed as values (e.g. {labelKey: 'orion.sort.msu'}): any string literal equal to a key
     for (const m of code.matchAll(/'([a-z][A-Za-z0-9]*(?:\.[A-Za-z0-9]+)+)'/g)) {
-        if (m[1] in data.en || (m[1] + '.other') in data.en) {
+        if (m[1] in data.en) {
             used.add(m[1]);
         }
     }
@@ -92,13 +82,12 @@ fs.readdirSync(srcDir).filter(f => f.endsWith('.js')).forEach(function(file) {
     }
 });
 used.forEach(function(key) {
-    if (!(key in data.en) && !((key + '.other') in data.en)) {
+    if (!(key in data.en)) {
         error('src/: key "' + key + '" is not defined in en.json');
     }
 });
 const unused = enKeys.filter(function(key) {
-    const base = key.replace(pluralRegex, '');
-    return !used.has(key) && !used.has(base) && ![...usedPrefixes].some(p => key.startsWith(p)) && key !== 'language.name';
+    return !used.has(key) && ![...usedPrefixes].some(p => key.startsWith(p)) && key !== 'language.name';
 });
 if (unused.length > 0) {
     warn('en.json: ' + unused.length + ' unused key(s): ' + unused.join(', '));

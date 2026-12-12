@@ -264,7 +264,7 @@ function updateGalaxyBoxWithPlayerRanks(playerId) {
                                 diff = "+" + setNumber(Number(rank.total_score) - Number(previousRank.total_score));
                             }
                         }
-                        const when = (i == 0) ? t('sync.ranks.midnight') : t('sync.ranks.daysAgo', {count: i});
+                        const when = (i == 0) ? t('sync.ranks.midnight') : t('tools.time.daysAgo', {days: i});
                         return [{html: when, align: 'center'}, {html: t('sync.ranks.points', {points: setNumber(rank.total_score)}), align: 'right'},
                             {html: '<span class="' + classR + '">' + diff + '</span>', align: 'right'}, {html: '#' + rank.total_rank, align: 'center'}];
                     });

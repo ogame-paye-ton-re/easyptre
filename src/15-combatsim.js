@@ -110,7 +110,7 @@ function displayCombatSimBox() {
     let shipTable = '';
     if (fleet) {
         const total = Object.values(fleet).reduce((sum, amount) => sum + amount, 0);
-        loadStep += ' <span class="ptreSuccess">&#10004; ' + t('simulator.step.loadedShips', {count: total, amount: total.toLocaleString()}) + '</span>';
+        loadStep += ' <span class="ptreSuccess">&#10004; ' + t('simulator.step.loadedShips', {amount: total.toLocaleString()}) + '</span>';
         const types = ptreCombatSimShipTypes.filter(type => fleet[type.id] > 0);
         if (types.length === 0) {
             shipTable = '<div class="ptreWarning">' + t('simulator.noShipType') + '</div>';
