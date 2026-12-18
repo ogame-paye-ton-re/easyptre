@@ -563,8 +563,8 @@ function flashMenuSaveIcon() {
 function displayHelp() {
     ptreCurrentView = displayHelp;
     setupMainBox(t('help.title'), 'Help');
-    // Full guide on the PTRE website (languages of the website: fr, en, es, pt)
-    const guideUrl = 'https://ptre.chez.gg/?page=easyptre_help&lang=' + (['fr', 'en', 'es', 'pt'].includes(ptreLang) ? ptreLang : 'en');
+    // Full guide on the PTRE website (languages of the website: fr, en, es, br)
+    const guideUrl = 'https://ptre.chez.gg/?page=easyptre_help&lang=' + (['fr', 'en', 'es', 'br'].includes(ptreLang) ? ptreLang : 'en');
     var content = ptreSection(t('help.purposeTitle'), t('help.purpose'), ptreButton('ptreHelpGuideButton', t('help.guideButton')));
     content += ptreSection(t('help.teamKeyTitle'), t('help.teamKey', {url: 'https://ptre.chez.gg/?page=team'}));
     content += ptreSection(t('help.moreTitle'), t('help.more', {url: 'https://discord.gg/WsJGC9G'}));

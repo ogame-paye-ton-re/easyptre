@@ -7,7 +7,8 @@
 const ptreLanguageKey = 'ptre-Language'; // Global (per browser): 'auto' or a language code of ptreI18nData
 const ptreDefaultLanguage = 'en';
 // OGame language codes that are not language codes
-const ptreOGameLanguageAliases = {br: 'pt', mx: 'es', ar: 'es', us: 'en'};
+// pt (Portugal servers): Brazilian Portuguese until a Portugal translation exists
+const ptreOGameLanguageAliases = {pt: 'br', mx: 'es', ar: 'es', us: 'en'};
 
 // Language of the game ('auto' setting): OGame meta tag, browser language outside of OGame
 function getAutoPTRELanguage() {
