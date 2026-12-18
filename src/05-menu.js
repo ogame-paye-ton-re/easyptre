@@ -3,7 +3,6 @@
 // ****************************************
 
 // Main panel navigation: [navKey, icon, label, function] (null = separator)
-// Debug views (Galaxy, Logs, TM Keys) stay in English
 function getMainPanelNavItems() {
     const items = [
         ['Overview', '&#127760;', t('nav.overview'), displayOverview],
@@ -25,10 +24,10 @@ function getMainPanelNavItems() {
         ['ToolsCompatibility', '&#129513;', t('nav.toolsCompat'), displayToolsCompatibility],
         ['Changelog', '&#128221;', t('nav.changelog'), displayChangelog],
         null,
-        ['Galaxy', '&#128506;', 'Galaxy', displayGalaxyTracking],
+        ['Galaxy', '&#128506;', t('nav.galaxy'), displayGalaxyTracking],
         ['Updates', '&#128640;', t('nav.updates'), displayUpdateBox],
-        ['Logs', '&#128220;', 'Logs', displayLogs],
-        ['TMKeys', '&#128273;', 'TM Keys', displayTamperMonkeyKeys]
+        ['Logs', '&#128220;', t('nav.logs'), displayLogs],
+        ['TMKeys', '&#128273;', t('nav.tmKeys'), displayTamperMonkeyKeys]
     );
     return items;
 }
@@ -547,7 +546,7 @@ function showSavedMark(input) {
     }
     const mark = document.createElement('span');
     mark.className = 'ptreSavedMark';
-    mark.textContent = '\u2713 Saved';
+    mark.textContent = '\u2713 ' + t('settings.saved');
     input.insertAdjacentElement('afterend', mark);
     setTimeout(() => mark.remove(), 2000);
 }
@@ -621,7 +620,7 @@ function displayToolsCompatibility() {
 // Logs of the current universe, or of every universes (ptreLogsShowAllUniverses)
 function displayLogs() {
     ptreCurrentView = displayLogs;
-    setupMainBox('Logs', 'Logs');
+    setupMainBox(t('nav.logs'), 'Logs');
 
     const currentUni = country + "-" + universe;
     const logsJSON = GM_getValue(ptreLogsList, '');
@@ -639,17 +638,16 @@ function displayLogs() {
         row.push('<span class="ptreSmall">' + elem.log + '</span>');
         return row;
     });
-    const header = ptreLogsShowAllUniverses ? ['Date', 'Universe', 'Log'] : ['Date', 'Log'];
+    const header = ptreLogsShowAllUniverses ? [t('logs.col.date'), t('logs.col.universe'), t('logs.col.log')] : [t('logs.col.date'), t('logs.col.log')];
 
-    var actions = ptreButton('toggleLogsScope', ptreLogsShowAllUniverses ? 'CURRENT UNIVERSE' : 'ALL UNIVERSES (' + allCount + ')');
-    actions += ptreButton('exportLogs', 'EXPORT');
+    var actions = ptreButton('toggleLogsScope', ptreLogsShowAllUniverses ? t('logs.btn.currentUniverse') : t('logs.btn.allUniverses', {count: allCount}));
+    actions += ptreButton('exportLogs', t('logs.btn.export'));
     if (!ptreLogsShowAllUniverses) {
-        actions += ptreButton('purgeLogs', 'PURGE LOGS');
+        actions += ptreButton('purgeLogs', t('logs.btn.purge'));
     }
-    const title = ptreLogsShowAllUniverses ? 'Logs - all universes' : 'Logs - ' + currentUni;
-    var content = ptreSection(title, 'Internal logs only (errors, migrations, etc) for debug purposes if you share it with developer.<br>'
-        + 'Logs are kept ' + (ptreLogsRetentionDuration/(24*60*60)) + ' days (' + ptreLogsMaxEntries + ' entries max, all universes). Export contains the logs of every universes.<br><br>'
-        + ptreTable(rows, {id: 'logTable', header: header, empty: '<span class="ptreWarning">No logs.</span>'}),
+    const title = ptreLogsShowAllUniverses ? t('logs.title.all') : t('logs.title.universe', {universe: currentUni});
+    var content = ptreSection(title, t('logs.desc', {days: ptreLogsRetentionDuration/(24*60*60), max: ptreLogsMaxEntries})
+        + ptreTable(rows, {id: 'logTable', header: header, empty: '<span class="ptreWarning">' + t('logs.empty') + '</span>'}),
         actions);
 
     document.getElementById('ptreMainContent').innerHTML = content;
@@ -670,14 +668,14 @@ function displayLogs() {
 
 function displayGalaxyTracking() {
     ptreCurrentView = displayGalaxyTracking;
-    setupMainBox('Galaxy', 'Galaxy');
+    setupMainBox(t('nav.galaxy'), 'Galaxy');
 
     var details = '';
     if (isOGLorOGIEnabled()) {
-        details += ptreMessageBlock('warning', 'OGLight or OGInfinity is enabled: EasyPTRE is not managing galaxy pushs.<br>EasyPTRE still get Galaxy events to highlight updated positions.');
+        details += ptreMessageBlock('warning', t('galaxy.warn.oglOgi'));
     }
-    details += 'Retention: ' + ptreGalaxyStorageRetention + ' days<br>';
-    details += 'Last Public API Update: ' + getLastUpdateLabel(getConfig('galaxyAPIUpdateIGTS')) + '<br><br>';
+    details += t('galaxy.retention', {days: ptreGalaxyStorageRetention}) + '<br>';
+    details += t('galaxy.lastApi', {date: getLastUpdateLabel(getConfig('galaxyAPIUpdateIGTS'))}) + '<br><br>';
 
     const allGalaxyKeys = GM_listValues().filter(key => key.includes(ptreGalaxyData)).sort();
     const rows = allGalaxyKeys.map(function(key) {
@@ -689,17 +687,18 @@ function displayGalaxyTracking() {
         const cachedCount = inCache ? Object.keys(ptreGalaxyCache[gala]).length : '-';
         let statusLabel;
         if (!inCache) {
-            statusLabel = '<span class="ptreWarning">not loaded</span>';
+            statusLabel = '<span class="ptreWarning">' + t('galaxy.status.notLoaded') + '</span>';
         } else if (cachedCount === storedCount) {
-            statusLabel = '<span class="ptreSuccess">in sync</span>';
+            statusLabel = '<span class="ptreSuccess">' + t('galaxy.status.inSync') + '</span>';
         } else {
-            statusLabel = '<span class="ptreWarning">cache ahead (+' + (cachedCount - storedCount) + ')</span>';
+            statusLabel = '<span class="ptreWarning">' + t('galaxy.status.cacheAhead', {count: cachedCount - storedCount}) + '</span>';
         }
         return [{html: 'G' + gala, align: 'center'}, {html: storedCount, align: 'center'}, {html: cachedCount, align: 'center'}, {html: statusLabel, align: 'center'}];
     });
-    details += ptreTable(rows, {header: ['Galaxy', 'Systems in storage', 'Systems in cache', 'Cache status'], empty: '<span class="ptreWarning">No galaxy data in storage</span>'});
+    details += ptreTable(rows, {header: [t('galaxy.col.galaxy'), t('galaxy.col.stored'), t('galaxy.col.cached'), t('galaxy.col.status')],
+        empty: '<span class="ptreWarning">' + t('galaxy.empty') + '</span>'});
 
-    var distribution = 'X => 10/10 systems recently updated<br>+ => some systems recently updated<br><br>';
+    var distribution = t('galaxy.distribution.legend');
     distribution += '<div class="ptreMonospace">';
     for (var gala = 1; gala <= 15; gala++) {
         var galaxyKey = ptreGalaxyData + gala;
@@ -726,13 +725,13 @@ function displayGalaxyTracking() {
                 line += '-';
             }
         }
-        distribution += `<div>Galaxy ${String(gala).padStart(2, ' ')} | ${line}</div>`;
+        distribution += '<div>' + t('galaxy.distribution.row', {gala: String(gala).padStart(2, ' '), line: line}) + '</div>';
     }
     distribution += '</div>';
 
-    var content = ptreSection('Galaxy details', details);
-    content += ptreSection('Distribution', distribution);
-    content += ptreSection('Reset galaxy data', 'Deletes galaxy data of this universe from local storage.', ptreButton('purgeGalaxyTracking', 'PURGE DATA'));
+    var content = ptreSection(t('galaxy.section.details'), details);
+    content += ptreSection(t('galaxy.section.distribution'), distribution);
+    content += ptreSection(t('galaxy.section.reset'), t('galaxy.reset.desc'), ptreButton('purgeGalaxyTracking', t('galaxy.btn.purge')));
     document.getElementById('ptreMainContent').innerHTML = content;
 
     // Action: Purge Galaxy Tracking
@@ -956,10 +955,10 @@ function displaySharedData() {
 
 function validatePurgeGalaxyTracking() {
     ptreCurrentView = validatePurgeGalaxyTracking;
-    setupMainBox('Delete Galaxy data?', 'Galaxy');
-    var content = ptreMessageBlock('error', 'This will delete galaxy data from local storage.');
-    content += 'It is recommended to delete this data only if you have issues with the galaxy feature<br>or if you have not played this universe for a long time.<br><br>';
-    content += ptreButton('purgeGalaxyTracking', 'PURGE DATA, REALLY?');
+    setupMainBox(t('galaxy.purge.title'), 'Galaxy');
+    var content = ptreMessageBlock('error', t('galaxy.purge.warning'));
+    content += t('galaxy.purge.advice');
+    content += ptreButton('purgeGalaxyTracking', t('galaxy.purge.confirm'));
     document.getElementById('ptreMainContent').innerHTML = content;
 
     // Action: Purge Galaxy Tracking
@@ -1014,7 +1013,7 @@ function displayAllSharedNotes() {
 // Key format: "ptre-" + country + "-" + universe + "-"
 function displayTamperMonkeyKeys() {
     ptreCurrentView = displayTamperMonkeyKeys;
-    setupMainBox('Tampermonkey Keys', 'TMKeys');
+    setupMainBox(t('tmkeys.title'), 'TMKeys');
 
     const allKeys = GM_listValues();
     const uniMap = {};
@@ -1031,7 +1030,7 @@ function displayTamperMonkeyKeys() {
         }
     });
 
-    var content = ptreSection('Garbage Collection', 'Last run: ' + getUnixTSLabel(GM_getValue(ptreLastGarbageCollection, 0)) + ' (every ' + (ptreGarbageCollectionTimeout/3600) + 'h)');
+    var content = ptreSection(t('tmkeys.gc.title'), t('tmkeys.gc.desc', {date: getUnixTSLabel(GM_getValue(ptreLastGarbageCollection, 0)), hours: ptreGarbageCollectionTimeout/3600}));
 
     const uniKeys = Object.keys(uniMap).sort();
     const uniRows = uniKeys.map(function(uniKey) {
@@ -1039,37 +1038,37 @@ function displayTamperMonkeyKeys() {
         const isCurrent = (entry.country === country && entry.universe === universe);
         const hasTK = getUniverseTeamKey('ptre-' + uniKey + '-', allKeys) !== '';
         const label = entry.country + '-' + entry.universe
-            + (hasTK ? ' <span class="ptreSuccess">(TK exists)</span>' : ' <span class="ptreWarning">(TK missing)</span>')
-            + (isCurrent ? ' <span class="ptreError">(current)</span>' : '');
+            + (hasTK ? ' <span class="ptreSuccess">' + t('tmkeys.tkExists') + '</span>' : ' <span class="ptreWarning">' + t('tmkeys.tkMissing') + '</span>')
+            + (isCurrent ? ' <span class="ptreError">' + t('tmkeys.current') + '</span>' : '');
         const lastGC = Number(GM_getValue('ptre-' + uniKey + '-' + ptreLastGarbageCollectionKeySuffix, 0));
         const inactivitySince = Number(GM_getValue('ptre-' + uniKey + '-' + ptreInactivitySinceKeySuffix, 0));
-        var activityLabel = 'unknown';
+        var activityLabel = t('tmkeys.unknown');
         if (lastGC > 0) {
             activityLabel = getUnixTSLabel(lastGC);
         } else if (inactivitySince > 0) {
-            activityLabel = 'unknown<br><span class="ptreSmall">(tracked since ' + getUnixTSLabel(inactivitySince) + ')</span>';
+            activityLabel = t('tmkeys.trackedSince', {date: getUnixTSLabel(inactivitySince)});
         }
         return [label, {html: activityLabel, align: 'center'}, {html: entry.keys.length, align: 'center'},
-            {html: ptreButton('exportUniConfig_' + entry.country + '_' + entry.universe, 'EXPORT')
-                + ptreButton('purgeUniKeys_' + entry.country + '_' + entry.universe, 'PURGE'), align: 'center'}];
+            {html: ptreButton('exportUniConfig_' + entry.country + '_' + entry.universe, t('tmkeys.btn.export'))
+                + ptreButton('purgeUniKeys_' + entry.country + '_' + entry.universe, t('tmkeys.btn.purge')), align: 'center'}];
     });
-    content += ptreSection('Tampermonkey Keys per Universe',
-        'All stored keys grouped by universe. The Team Key (TK) is preserved when purging.<br>'
-        + 'Other universes are automatically cleaned by Garbage Collection: galaxy data after ' + ptreGalaxyStorageRetention + ' days of inactivity, every key (except TK) after ' + ptreInactiveUniverseFullPurgeDays + ' days.<br><br>'
-        + ptreTable(uniRows, {header: ['Universe', 'Last activity<br><span class="ptreSmall">(last GC)</span>', 'Keys', 'Action'], empty: '<span class="ptreWarning">No per-universe keys found.</span>'}));
+    content += ptreSection(t('tmkeys.perUniverse.title'),
+        t('tmkeys.perUniverse.desc', {galaxyDays: ptreGalaxyStorageRetention, fullDays: ptreInactiveUniverseFullPurgeDays})
+        + ptreTable(uniRows, {header: [t('tmkeys.col.universe'), t('tmkeys.col.activity'), t('tmkeys.col.keys'), t('tmkeys.col.action')],
+            empty: '<span class="ptreWarning">' + t('tmkeys.perUniverse.empty') + '</span>'}));
 
     // Configuration backup
-    content += ptreSection('Configuration backup',
-        'Export saves the configuration (settings, Team Key, sync dates) of every universe in a file. Data (galaxy, targets, lists...) is not exported.<br>'
-        + '<span class="ptreWarning">The file contains your Team Key(s): do not share it.</span><br>'
-        + 'Import restores the configuration from an exported file: you choose the universes to restore.'
+    content += ptreSection(t('tmkeys.backup.title'),
+        t('tmkeys.backup.exportDesc')
+        + '<span class="ptreWarning">' + t('tmkeys.backup.warning') + '</span><br>'
+        + t('tmkeys.backup.importDesc')
         + '<div id="ptreConfigImportMessage"></div><input type="file" id="ptreConfigImportFile" accept=".json,application/json" style="display:none;">',
-        ptreButton('exportAllConfig', 'EXPORT ALL') + ptreButton('importConfig', 'IMPORT'));
+        ptreButton('exportAllConfig', t('tmkeys.btn.exportAll')) + ptreButton('importConfig', t('tmkeys.btn.import')));
 
     // Current universe configuration
-    content += ptreSection('Current universe configuration (' + country + '-' + universe + ')',
-        'Stored in key <span class="ptreSmall">' + escapeHTML(ptreConfig) + '</span>. A value not stored uses its default value.<br><br>'
-        + ptreTable(getConfigRows(readStoredConfig()), {header: ['Setting', 'Value', 'Source']}));
+    content += ptreSection(t('tmkeys.config.title', {universe: country + '-' + universe}),
+        t('tmkeys.config.desc', {key: escapeHTML(ptreConfig)})
+        + ptreTable(getConfigRows(readStoredConfig()), {header: [t('tmkeys.config.col.setting'), t('tmkeys.config.col.value'), t('tmkeys.config.col.source')]}));
 
     document.getElementById('ptreMainContent').innerHTML = content;
 
@@ -1126,15 +1125,17 @@ function getConfigRows(storedConfig) {
         } else {
             valueHtml = value === '' ? '-' : escapeHTML(value);
         }
-        return [field.label + '<br><span class="ptreSmall">' + field.name + '</span>', {html: valueHtml, align: 'center'},
-            {html: isStored ? 'stored' : '<span class="ptreSmall">default</span>', align: 'center'}];
+        // Settings fields have a translation (config.<name>), internal fields keep their schema label
+        const label = ptreI18nData[ptreDefaultLanguage]['config.' + field.name] !== undefined ? t('config.' + field.name) : field.label;
+        return [label + '<br><span class="ptreSmall">' + field.name + '</span>', {html: valueHtml, align: 'center'},
+            {html: isStored ? t('tmkeys.config.stored') : '<span class="ptreSmall">' + t('tmkeys.config.default') + '</span>', align: 'center'}];
     });
 }
 
 // Import: choose the universes to restore from a parsed export file (see parseConfigImport)
 function displayConfigImport(importData) {
     ptreCurrentView = () => displayConfigImport(importData);
-    setupMainBox('Import configuration', 'TMKeys');
+    setupMainBox(t('tmkeys.import.title'), 'TMKeys');
     const allKeys = GM_listValues();
     const uniKeys = Object.keys(importData.universes).sort();
     const rows = uniKeys.map(function(uniKey) {
@@ -1142,18 +1143,18 @@ function displayConfigImport(importData) {
         const isCurrent = (uniKey === country + '-' + universe);
         const hasConfig = allKeys.some(k => k.startsWith('ptre-' + uniKey + '-'));
         return [{html: '<input type="checkbox" class="ptreConfigImportUni" value="' + uniKey + '" checked>', align: 'center'},
-            uniKey + (isCurrent ? ' <span class="ptreError">(current)</span>' : ''),
+            uniKey + (isCurrent ? ' <span class="ptreError">' + t('tmkeys.current') + '</span>' : ''),
             {html: Object.keys(config).length, align: 'center'},
-            {html: config.teamKey ? '<span class="ptreSuccess">yes</span>' : '<span class="ptreWarning">no</span>', align: 'center'},
-            {html: hasConfig ? '<span class="ptreWarning">replaced</span>' : 'new universe', align: 'center'}];
+            {html: config.teamKey ? '<span class="ptreSuccess">' + t('tmkeys.import.yes') + '</span>' : '<span class="ptreWarning">' + t('tmkeys.import.no') + '</span>', align: 'center'},
+            {html: hasConfig ? '<span class="ptreWarning">' + t('tmkeys.import.replaced') + '</span>' : t('tmkeys.import.newUniverse'), align: 'center'}];
     });
-    var content = ptreMessageBlock('warning', 'The configuration of the selected universes will be REPLACED (values not in the file get their default value). Data (galaxy, targets, lists...) is not modified.');
-    content += 'File exported on ' + escapeHTML(importData.exportDate) + ' by EasyPTRE ' + escapeHTML(importData.version) + '.<br><br>';
-    content += ptreTable(rows, {header: ['', 'Universe', 'Values', 'Team Key', 'Current config']});
+    var content = ptreMessageBlock('warning', t('tmkeys.import.warning'));
+    content += t('tmkeys.import.exportedOn', {date: escapeHTML(importData.exportDate), version: escapeHTML(importData.version)});
+    content += ptreTable(rows, {header: ['', t('tmkeys.col.universe'), t('tmkeys.import.col.values'), 'Team Key', t('tmkeys.import.col.currentConfig')]});
     if (importData.global.mainPanelPosition) {
-        content += '<br><label><input type="checkbox" id="ptreConfigImportGlobal" checked> Also restore the EasyPTRE panel position</label>';
+        content += '<br><label><input type="checkbox" id="ptreConfigImportGlobal" checked> ' + t('tmkeys.import.alsoPanel') + '</label>';
     }
-    content += '<br><br><div class="ptreSectionActions">' + ptreButton('confirmConfigImport', 'IMPORT') + ptreButton('cancelConfigImport', 'CANCEL') + '</div>';
+    content += '<br><br><div class="ptreSectionActions">' + ptreButton('confirmConfigImport', t('tmkeys.btn.import')) + ptreButton('cancelConfigImport', t('tmkeys.btn.cancel')) + '</div>';
     document.getElementById('ptreMainContent').innerHTML = content;
 
     document.getElementById('confirmConfigImport').addEventListener('click', function() {
@@ -1167,7 +1168,7 @@ function displayConfigImport(importData) {
         }
         addToLogs('[CONFIG] Imported config (' + (selected.length > 0 ? selected.join(', ') : 'no universe') + ')');
         displayTamperMonkeyKeys();
-        updateHtmlById('ptreConfigImportMessage', ptreMessageBlock('success', 'Configuration imported (' + selected.length + ' universe(s)). Reload the page to apply it.'));
+        updateHtmlById('ptreConfigImportMessage', ptreMessageBlock('success', t('tmkeys.import.done', {count: selected.length})));
     });
     document.getElementById('cancelConfigImport').addEventListener('click', function() {
         displayTamperMonkeyKeys();
