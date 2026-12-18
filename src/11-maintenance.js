@@ -488,7 +488,7 @@ function runGarbageCollection() {
 
 function validatePurgeTamperMonkeyKeys(targetCountry, targetUniverse, keys) {
     ptreCurrentView = () => validatePurgeTamperMonkeyKeys(targetCountry, targetUniverse, keys);
-    setupMainBox('Delete keys for ' + targetCountry + '-' + targetUniverse + '?', 'TMKeys');
+    setupMainBox(t('tmkeys.purge.title', {universe: targetCountry + '-' + targetUniverse}), 'TMKeys');
     const prefix = 'ptre-' + targetCountry + '-' + targetUniverse + '-';
     const tkKey = prefix + 'TK'; // Universe not migrated to Config v2 yet
     const configKey = prefix + ptreConfigKeySuffix;
@@ -506,20 +506,20 @@ function validatePurgeTamperMonkeyKeys(targetCountry, targetUniverse, keys) {
     };
 
     var content = ptreMessageBlock('error', '<span id="purgeUniKeysSummary"></span>');
-    content += '<label><input type="checkbox" id="purgeUniKeysWithTK"> Also delete the Team Key (TK): every key of this universe will be deleted</label><br><br>';
-    content += '<div class="ptreSectionActions">' + ptreButton('confirmPurgeUniKeys', 'PURGE, REALLY?') + ptreButton('cancelPurgeUniKeys', 'CANCEL') + '</div>';
-    content += ptreSection('Keys to delete', '<ul id="purgeUniKeysList" class="ptreList"></ul>');
+    content += '<label><input type="checkbox" id="purgeUniKeysWithTK"> ' + t('tmkeys.purge.withTK') + '</label><br><br>';
+    content += '<div class="ptreSectionActions">' + ptreButton('confirmPurgeUniKeys', t('tmkeys.purge.confirm')) + ptreButton('cancelPurgeUniKeys', t('tmkeys.btn.cancel')) + '</div>';
+    content += ptreSection(t('tmkeys.purge.keysTitle'), '<ul id="purgeUniKeysList" class="ptreList"></ul>');
 
     document.getElementById('ptreMainContent').innerHTML = content;
 
     const refreshPurgeDetails = function() {
         const keysToDelete = getKeysToDelete();
-        var summary = 'This will delete ' + keysToDelete.length + ' key(s) for universe ' + targetCountry + '-' + targetUniverse + '. ';
-        summary += isTKPreserved() ? 'The Team Key (TK) will be preserved.' : 'The Team Key (TK) will be DELETED.';
+        var summary = t('tmkeys.purge.summary', {count: keysToDelete.length, universe: targetCountry + '-' + targetUniverse});
+        summary += isTKPreserved() ? t('tmkeys.purge.tkKept') : t('tmkeys.purge.tkDeleted');
         document.getElementById('purgeUniKeysSummary').textContent = summary;
         var listHtml = keysToDelete.map(k => '<li>' + escapeHTML(k) + '</li>').join('');
         if (isTKPreserved() && keepConfigTK) {
-            listHtml += '<li>' + escapeHTML(configKey) + ' (reset: only the Team Key is kept)</li>';
+            listHtml += '<li>' + escapeHTML(configKey) + t('tmkeys.purge.configReset') + '</li>';
         }
         document.getElementById('purgeUniKeysList').innerHTML = listHtml;
     };
