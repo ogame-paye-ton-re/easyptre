@@ -26,7 +26,7 @@
 // ==/UserScript==
 
 // ****************************************
-// Build date: dim. 20 déc. 2026 16:49:55 CET
+// Build date: dim. 20 déc. 2026 16:54:40 CET
 // ****************************************
 
 // Generated from CHANGELOG.md by scripts/changelog-to-html.js
@@ -3432,7 +3432,8 @@ function getConfigRows(storedConfig) {
         const value = isStored ? storedConfig[field.name] : field.default;
         var valueHtml;
         if (field.name === 'teamKey') {
-            valueHtml = value ? escapeHTML(String(value).slice(0, 3)) + '****' + escapeHTML(String(value).slice(-4)) : '-';
+            // Never displayed, not even partially: only tells whether a Team Key is set
+            valueHtml = value ? '****' : '-';
         } else if (field.type === 'bool') {
             valueHtml = value ? '<span class="ptreSuccess">ON</span>' : 'OFF';
         } else if (field.ts && value > 0) {
