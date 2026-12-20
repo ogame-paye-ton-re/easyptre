@@ -258,7 +258,7 @@
     "settings.features.buddiesDesc": "Never shared nor stored by PTRE. <a href=\"{url}\">Update</a>.<br>(Last update: {date})",
     "settings.features.galaxyPopupDesc": "Adds a PTRE icon next to players in the galaxy.",
     "settings.features.galaxyPopupMinerMode": "Disable Miner Mode to enable it.",
-    "settings.features.toggleEventsDesc": "Works well with the OGame option \"Always show events\" set to \"Hide\".",
+    "settings.features.toggleEventsDesc": "Requires the OGame option \"Always show events\" set to \"Hide\".",
     "settings.features.simulatorHelperDesc": "Combat simulator: keep only one ship type of your loaded fleet, with a chosen amount (e.g. for Orion anomaly waves).",
     "settings.orion.title": "Orion",
     "settings.orion.militaryTopDesc": "Show players of the universe military top X ({range}).",

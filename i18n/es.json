@@ -258,7 +258,7 @@
     "settings.features.buddiesDesc": "Nunca compartida ni guardada por PTRE. <a href=\"{url}\">Actualizar</a>.<br>(Última actualización: {date})",
     "settings.features.galaxyPopupDesc": "Añade un icono PTRE junto a los jugadores en la galaxia.",
     "settings.features.galaxyPopupMinerMode": "Desactiva el Miner Mode para activarlo.",
-    "settings.features.toggleEventsDesc": "Funciona bien con la opción de OGame \"Mostrar siempre los eventos\" en \"Ocultar\".",
+    "settings.features.toggleEventsDesc": "Requiere la opción de OGame \"Mostrar siempre los eventos\" en \"Ocultar\".",
     "settings.features.simulatorHelperDesc": "Simulador de batalla: conserva solo un tipo de nave de tu flota cargada, con la cantidad elegida (p. ej. para las oleadas de las anomalías Orion).",
     "settings.orion.title": "Orion",
     "settings.orion.militaryTopDesc": "Mostrar los jugadores del top militar X del universo ({range}).",

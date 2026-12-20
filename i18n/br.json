@@ -258,7 +258,7 @@
     "settings.features.buddiesDesc": "A lista não é compartilhada nem armazenada pelo PTRE. <a href=\"{url}\">Atualizar</a>.<br>(Última atualização: {date})",
     "settings.features.galaxyPopupDesc": "Adiciona um ícone do PTRE ao lado dos jogadores na visão de galáxia.",
     "settings.features.galaxyPopupMinerMode": "Desative o Modo Mineiro para poder ligar esta opção.",
-    "settings.features.toggleEventsDesc": "Funciona bem com a opção do OGame \"Sempre mostrar eventos\" definida como \"Ocultar\".",
+    "settings.features.toggleEventsDesc": "Requer a opção do OGame \"Sempre mostrar eventos\" definida como \"Ocultar\".",
     "settings.features.simulatorHelperDesc": "Simulador de combate: mantém só um tipo de nave da frota carregada, na quantidade escolhida (ex.: para as ondas das anomalias de Órion).",
     "settings.orion.title": "Órion",
     "settings.orion.militaryTopDesc": "Mostra os jogadores do top militar X do universo ({range}).",
