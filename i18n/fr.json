@@ -43,7 +43,7 @@
     "orion.badge.lithium": "Lithium",
     "orion.badge.lithiumTooltip": "EasyPTRE : Lithium dans les récompenses possibles",
     "orion.badge.lithiumReward": "Récompense en Lithium : {amount}",
-    "orion.badge.randomShips": "Vaisseaux aléatoires",
+    "orion.badge.randomShips": "Vaisseaux",
     "orion.badge.randomShipsTooltip": "EasyPTRE : vaisseaux aléatoires dans les récompenses possibles : {ships}<br>Types inconnus : non comptés dans le MSU/Li",
     "orion.badge.msuLi": "{ratio} MSU/Li",
     "orion.badge.msuLiHours": "{ratio} MSU/Li ({hours} h)",
