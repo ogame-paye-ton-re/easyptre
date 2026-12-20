@@ -7,11 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Its last 10 versions are also displayed ingame (EasyPTRE menu > Changelog): converted at build time by `scripts/changelog-to-html.js`.
 
-## [Unreleased]
+## [0.25.1] - 2026-12-20
 
 ### Added
-- EasyPTRE in Brazilian Portuguese (Auto on Brazilian and Portuguese servers)
-- EasyPTRE in Spanish (Auto on Spanish and Latin American servers)
+- EasyPTRE in Spanish and Brazilian Portuguese (Auto: OGame language)
+
+### Changed
 - Logs, Galaxy and TM Keys views translated
 
 ## [0.25.0] - 2026-12-12
