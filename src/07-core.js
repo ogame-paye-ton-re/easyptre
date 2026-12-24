@@ -116,6 +116,8 @@ function improveGalaxyTable() {
     var additionnalSSInfos = {};
     var activitiesInfos = {};
     var activitiesToSend = 0;
+    const anomaliesInSystem = [];
+    let allRowsFound = true;
     const imgSize = 16;
 
     const start = performance.now();
@@ -158,6 +160,11 @@ function improveGalaxyTable() {
         // Browse every rows
         const row = document.getElementById('galaxyRow' + pos);
         if (row) {
+            // Orion anomaly
+            const anomaly = parseGalaxyAnomaly(row, pos);
+            if (anomaly) {
+                anomaliesInSystem.push(anomaly);
+            }
             // Planet ID
             const planetDiv = row.querySelector('.cellPlanet .microplanet');
             if (planetDiv) {
@@ -299,6 +306,7 @@ function improveGalaxyTable() {
                 }
             }
         } else {
+            allRowsFound = false;
             consoleDebug("[GALAXY] No galaxy row " + pos);
         }
     }
@@ -314,6 +322,12 @@ function improveGalaxyTable() {
     // Manage Galaxy updates only if configured
     if (ptreSendGalaEvents === true) {
         processGalaxyUpdates(galaxy, system, newSystemToStore, additionnalSSInfos);
+    }
+
+    // Orion anomalies: also sent with OGL / OGI (they do not send them)
+    // Incomplete table: anomalies missing from it would be seen as gone
+    if (allRowsFound) {
+        processGalaxyAnomalies(galaxy, system, anomaliesInSystem);
     }
 
     const end = performance.now();

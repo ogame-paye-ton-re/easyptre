@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Its last 10 versions are also displayed ingame (EasyPTRE menu > Changelog): converted at build time by `scripts/changelog-to-html.js`.
 
+## [Unreleased]
+
+### Added
+- Orion anomalies seen in the galaxy are shared with your Team: Discord notification of new anomalies (except your own) and Anomalies HeatMap on PTRE
+
 ## [0.25.1] - 2026-12-20
 
 ### Added

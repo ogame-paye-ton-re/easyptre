@@ -79,6 +79,7 @@ function improvePageOrionMissions() {
         }
     });
     addOrionDeliveryTransporters();
+    saveOwnOrionAnomalies();
 }
 
 // NPC transporters cargo (no bonus) and technology-icon attribute of our transporters
@@ -736,4 +737,126 @@ function openPTREOrionPopUp(coords, html, anchor, pinned) {
     document.addEventListener('click', clickHandler);
     document.getElementById('btnCloseOrionPopUp').addEventListener('click', cleanupOrionBox);
     ptreOrionPopUpState = {anchor: anchor, pinned: pinned, cleanup: cleanupOrionBox};
+}
+
+// ----------------------------------------
+// Orion anomalies seen in the galaxy, sent to PTRE (api_anomalies_import.php)
+// - galaxy page: anomalies of the displayed system, only when they changed since the last push (new, gone, became ours)
+// - missions tab: ids of our own anomalies, kept locally only (never sent): galaxy pushes flag them "own" (no Discord notification)
+// ----------------------------------------
+
+// Anomaly of a galaxy row: {id, pos, pvp, level, stars, name, despawn_in} or null
+// Classes and numbers only (language independent), except the name displayed by the game
+function parseGalaxyAnomaly(row, pos) {
+    const anomalyDiv = row.querySelector('.cellAnomaly .microanomaly[data-anomaly-id]');
+    if (!anomalyDiv) {
+        return null;
+    }
+    const id = Number(anomalyDiv.dataset.anomalyId);
+    const level = parseInt((row.querySelector('.cellAnomaly .anomalyLevel')?.textContent || '').replace(/\D/g, ''), 10);
+    if (!(id > 0) || !(level >= 0)) {
+        return null;
+    }
+    // Tooltip content may be moved out of the row by the game: found by its id
+    const tooltip = document.getElementById(anomalyDiv.getAttribute('rel')) || anomalyDiv;
+    return {
+        id: id,
+        pos: pos,
+        pvp: anomalyDiv.classList.contains('anomalyPvp') ? 1 : 0,
+        level: level,
+        stars: ((tooltip.querySelector('.anomalyStars')?.textContent || '').match(/★/g) || []).length,
+        name: (tooltip.querySelector('.spaceObjectName')?.textContent || '').trim().slice(0, 50),
+        despawn_in: parseAnomalyDespawn(tooltip.querySelector('.anomalyDespawn')?.textContent || ''),
+    };
+}
+
+// "Disappears in: 1h:54m:02s" (translated label and units): numbers read from the right (s, m, h, d)
+// Returns seconds, -1 if unknown
+function parseAnomalyDespawn(text) {
+    const numbers = (text.match(/\d+/g) || []).map(Number).reverse();
+    const units = [1, 60, 60*60, 24*60*60];
+    if (numbers.length === 0 || numbers.length > units.length) {
+        return -1;
+    }
+    const seconds = numbers.reduce((total, value, index) => total + value * units[index], 0);
+    return seconds > 0 ? seconds : -1;
+}
+
+// Anomalies already sent to PTRE, by system: {"g:s": {"<anomaly id>": {end: IG TS of its end, own: 0|1}}} (expired ones removed)
+function readAnomaliesSeen(currentTime) {
+    const stored = GM_getValue(ptreAnomaliesSeen, {});
+    const seen = {};
+    Object.keys(stored).forEach(systemKey => {
+        const ids = Object.keys(stored[systemKey] || {}).filter(id => stored[systemKey][id]?.end > currentTime);
+        if (ids.length > 0) {
+            seen[systemKey] = Object.fromEntries(ids.map(id => [id, stored[systemKey][id]]));
+        }
+    });
+    return seen;
+}
+
+// Stored cache is read just before writing (other tabs)
+function writeAnomaliesSeen(systemKey, entries, currentTime) {
+    const seen = readAnomaliesSeen(currentTime);
+    if (Object.keys(entries).length > 0) {
+        seen[systemKey] = entries;
+    } else {
+        delete seen[systemKey];
+    }
+    if (Object.keys(seen).length > 0) {
+        GM_setValue(ptreAnomaliesSeen, seen);
+    } else {
+        GM_deleteValue(ptreAnomaliesSeen);
+    }
+}
+
+function processGalaxyAnomalies(galaxy, system, anomalies) {
+    const teamKey = getConfig('teamKey');
+    if (teamKey == '') {
+        return;
+    }
+    const systemKey = Number(galaxy) + ':' + Number(system);
+    const currentTime = getIGCurrentTS();
+    const previous = readAnomaliesSeen(currentTime)[systemKey] || {};
+    const ownIds = getAccountData('ownAnomalyIds');
+    const list = anomalies.map(anomaly => Object.assign({}, anomaly, {own: ownIds.includes(anomaly.id) ? 1 : 0}));
+    const currentIds = list.map(anomaly => String(anomaly.id));
+    const newIds = currentIds.filter(id => !(id in previous));
+    const goneIds = Object.keys(previous).filter(id => !currentIds.includes(id));
+    // Sent before we knew it was ours (missions tab displayed later)
+    const becameOwnIds = list.filter(anomaly => anomaly.own === 1 && previous[anomaly.id] && previous[anomaly.id].own !== 1).map(anomaly => anomaly.id);
+    if (newIds.length === 0 && goneIds.length === 0 && becameOwnIds.length === 0) {
+        return;
+    }
+    consoleDebug("[ANOMALIES] [" + systemKey + "] " + list.length + " anomalies (new: " + newIds.length + ", gone: " + goneIds.length + ", became own: " + becameOwnIds.length + "): sending to PTRE");
+
+    ptreRequest(urlPTREPushAnomalies, {body: {teamkey: teamKey, player_id: Number(currentPlayerID), systems: {[systemKey]: list}}})
+        .then(function(reponseDecode) {
+            if (reponseDecode.code == 1) {
+                console.log("[EasyPTRE] [ANOMALIES] [FROM PTRE] " + reponseDecode.message);
+                // Not sent again before their end (or a change in the system)
+                const entries = {};
+                list.forEach(anomaly => {
+                    entries[anomaly.id] = {end: currentTime + (anomaly.despawn_in > 0 ? anomaly.despawn_in : ptreAnomalySeenDefaultDuration), own: anomaly.own};
+                });
+                writeAnomaliesSeen(systemKey, entries, currentTime);
+            } else {
+                addToLogs('[ANOMALIES PUSH] ' + reponseDecode.message);
+            }
+        })
+        .catch(function() {
+            // Already logged by ptreRequest, sent again on next display of the system
+        });
+}
+
+// Missions tab: anomaly ids of our missions, kept locally only (scanner results are not real anomalies until investigated)
+// Read by processGalaxyAnomalies() to flag our anomalies seen in the galaxy
+function saveOwnOrionAnomalies() {
+    const ids = [...new Set(Array.from(document.querySelectorAll('.anomalyMission[data-space-object-id]'), mission => Number(mission.dataset.spaceObjectId)).filter(id => id > 0))]
+        .slice(0, ptreOwnAnomaliesMax);
+    const stored = getAccountData('ownAnomalyIds');
+    if (ids.length !== stored.length || ids.some(id => !stored.includes(id))) {
+        setAccountData({ownAnomalyIds: ids});
+        consoleDebug("[ANOMALIES] Own anomalies (missions tab): " + ids.length);
+    }
 }

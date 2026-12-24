@@ -152,6 +152,10 @@ const ptreOrionCacheKeySuffix = "OrionCache";
 const ptreOrionCache = ptrePerUniKeysPrefix + ptreOrionCacheKeySuffix; // Object, PTRE infos of Orion anomalies (see 14-orion.js)
 const ptreOrionCacheDuration = 30*60; // Unix seconds
 const ptreOrionCacheMaxEntries = 50;
+const ptreAnomaliesSeenKeySuffix = "AnomaliesSeen";
+const ptreAnomaliesSeen = ptrePerUniKeysPrefix + ptreAnomaliesSeenKeySuffix; // Object, Orion anomalies sent to PTRE per system (see 14-orion.js)
+const ptreAnomalySeenDefaultDuration = 60*60; // IG seconds, when the end of an anomaly is unknown
+const ptreOwnAnomaliesMax = 20;
 
 // ----------------------------------------
 // Per-universe configuration
@@ -220,6 +224,7 @@ const ptreAccountDataDefaults = {
     lithiumHourlyProdUpdate: 0,         // IG TS
     shipsCargo: {},                     // {shipId: cargo capacity per ship, bonuses included}
     shipsCargoUpdate: 0,                // IG TS
+    ownAnomalyIds: [],                  // Anomaly ids of our Orion missions (never modify the returned array)
 };
 
 // Config v2 migration: must run before any getConfig()
@@ -247,6 +252,7 @@ var urlPTREImportSR = 'https://ptre.chez.gg/scripts/oglight_import.php?tool=' + 
 var urlPTREPushActivity = 'https://ptre.chez.gg/scripts/oglight_import_player_activity.php' + ptreCommonUrlParams;
 var urlPTREGetPlayerInfos = 'https://ptre.chez.gg/scripts/oglight_get_player_infos.php' + ptreCommonUrlParams;
 var urlPTREPushGalaUpdate = 'https://ptre.chez.gg/scripts/api_galaxy_import_infos.php' + ptreCommonUrlParams;
+var urlPTREPushAnomalies = 'https://ptre.chez.gg/scripts/api_anomalies_import.php' + ptreCommonUrlParams;
 var urlPTREGetRanks = 'https://ptre.chez.gg/scripts/api_get_ranks.php' + ptreCommonUrlParams;
 // EasyPTRE specific endpoints
 var urlPTRESyncDataV2 = 'https://ptre.chez.gg/scripts/api_sync_data_v2.php' + ptreEasyPTREUrlParams; // Every data sync (see syncWithPTRE)

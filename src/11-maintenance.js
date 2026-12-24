@@ -117,9 +117,10 @@ function setConfigs(values) {
     if (changed) {
         GM_setValue(ptreConfig, config);
     }
-    // Orion cache depends on the Team Key (team galaxy data)
+    // Orion cache depends on the Team Key (team galaxy data), anomalies already sent too
     if (teamKeyChanged) {
         GM_deleteValue(ptreOrionCache);
+        GM_deleteValue(ptreAnomaliesSeen);
     }
 }
 
@@ -294,6 +295,7 @@ function importUniverseConfig(uniKey, config) {
     GM_setValue(prefix + ptreConfigVersionKeySuffix, ptreConfigVersionCurrent);
     // Team Key may have changed
     GM_deleteValue(prefix + ptreOrionCacheKeySuffix);
+    GM_deleteValue(prefix + ptreAnomaliesSeenKeySuffix);
     // Universe not migrated yet: its old keys would never be migrated
     getLegacyConfigKeys(prefix, GM_listValues()).forEach(key => GM_deleteValue(key));
     if (prefix === ptrePerUniKeysPrefix) {
@@ -477,6 +479,10 @@ function runGarbageCollection() {
     if (GM_getValue(ptreOrionCache, null) !== null && Object.keys(readOrionCache()).length === 0) {
         GM_deleteValue(ptreOrionCache);
         consoleDebug("[GC] Orion cache expired: removed");
+    }
+    if (modeEasyPTRE == "ingame" && GM_getValue(ptreAnomaliesSeen, null) !== null && Object.keys(readAnomaliesSeen(getIGCurrentTS())).length === 0) {
+        GM_deleteValue(ptreAnomaliesSeen);
+        consoleDebug("[GC] Anomalies seen cache expired: removed");
     }
 
     // ----------------------------------------
