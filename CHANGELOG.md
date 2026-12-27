@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Its last 10 versions are also displayed ingame (EasyPTRE menu > Changelog): converted at build time by `scripts/changelog-to-html.js`.
 
+## [Unreleased]
+
+### Fixed
+- Orion scanner: results order is no longer changed when Orion Helper is disabled (sort of another tool kept)
+
 ## [0.26.0] - 2026-12-24
 
 ### Added

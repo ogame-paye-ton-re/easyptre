@@ -666,9 +666,10 @@ function updateOrionScannerSortBar() {
 // Sorts the scanner results (DOM order only): delivery missions first, then MSU/Li or MSU (highest first)
 // Game order is kept in data-ptre-orion-index to restore it when sort options are disabled
 // Cards are moved only if the order changes: the page observer is triggered once, the next call changes nothing
+// Orion Helper disabled: order never touched (another tool, like OGLight, may sort the results)
 function sortOrionScannerResults() {
     const holder = document.getElementById('scannerResultHolder');
-    if (!holder) {
+    if (!holder || !getConfig('enableOrionHelper')) {
         return;
     }
     const cards = Array.from(holder.querySelectorAll(':scope > .scannerResultCard'));
@@ -678,10 +679,9 @@ function sortOrionScannerResults() {
             card.dataset.ptreOrionIndex = nextIndex++;
         }
     });
-    const helper = getConfig('enableOrionHelper');
-    const byRatio = helper && getConfig('orionSortMsuLi');
-    const byMsu = helper && getConfig('orionSortMsu');
-    const deliveryFirst = helper && getConfig('orionDeliveryFirst');
+    const byRatio = getConfig('orionSortMsuLi');
+    const byMsu = getConfig('orionSortMsu');
+    const deliveryFirst = getConfig('orionDeliveryFirst');
     // Mission type from its class (language independent)
     const isDelivery = card => card.querySelector('.scannerResultRow:not(.header) .scannerResultTypeIcon.delivery') !== null;
     const sortValue = card => {
